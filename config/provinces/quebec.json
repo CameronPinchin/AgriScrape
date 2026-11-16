@@ -1,0 +1,24 @@
+{
+  "province_name": "Quebec",
+  "province_code": "QC",
+  "authority": "Ministère de l'Agriculture, des Pêcheries et de l'Alimentation du Québec (MAPAQ)",
+  "entry_points": [
+    "https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere"
+  ],
+  "discovery_keywords": [
+    "programme", "programmes", "financement", "aide financière", "aide-financiere",
+    "financiere", "aide", "subvention", "subventions", "initiative", "prime",
+    "incitatif", "remboursement", "admissibilité", "admissibilite", "agriculture",
+    "agroalimentaire", "agricole", "ferme", "producteur", "relève", "releve",
+    "transformation alimentaire"
+  ],
+  "document_type_keywords": {
+    "guidelines": ["directives", "modalites", "modalités", "guide", "normes", "programme"],
+    "application_form": ["formulaire", "demande", "inscription", "presenter-une-demande"],
+    "faq": ["faq", "foire-aux-questions", "questions-frequentes"],
+    "news_release": ["communique", "communiques", "salle-de-presse", "nouvelles", "actualites"]
+  },
+  "section_filters": ["Aide financière en agriculture"],
+  "excluded_document_types": ["faq", "news_release"],
+  "allowed_domains": ["quebec.ca", "mapaq.gouv.qc.ca", "cdn-contenu.quebec.ca", "fadq.qc.ca"]
+}

@@ -1,0 +1,29 @@
+{
+  "province_name": "Ontario",
+  "province_code": "ON",
+  "authority": "Ontario Ministry of Agriculture, Food and Agribusiness (OMAFA)",
+  "entry_points": [
+    "https://www.ontario.ca/page/sustainable-canadian-agricultural-partnership"
+  ],
+  "discovery_keywords": [
+    "program", "programs", "funding", "fund", "grant", "grants",
+    "initiative", "cost-share", "cost share", "incentive",
+    "guidelines", "application", "eligibility", "biosecurity",
+    "agri-food", "agricultural", "sustainable cap"
+  ],
+  "document_type_keywords": {
+    "guidelines": ["guideline", "guidelines"],
+    "application_form": ["application", "apply-now", "how-to-apply"],
+    "faq": ["faq", "frequently-asked"],
+    "news_release": ["newsroom", "news-release", "/news/"]
+  },
+  "section_filters": [],
+  "excluded_document_types": ["faq", "news_release"],
+  "allowed_domains": [
+    "ontario.ca",
+    "agricorp.com",
+    "ontariosoilcrop.org",
+    "adaptcouncil.org",
+    "conservationontario.ca"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "province_name": "Newfoundland and Labrador",
+  "province_code": "NL",
+  "authority": "Department of Forestry, Agriculture and Lands",
+  "entry_points": [
+    "https://www.gov.nl.ca/fal/programs-and-funding/programs/",
+    "https://www.gov.nl.ca/fal/sustainablecap/"
+  ],
+  "discovery_keywords": [
+    "program", "programs", "funding", "grant", "grants", "fund",
+    "application", "eligibility", "agriculture", "agrifoods", "farm",
+    "farmer", "food", "food safety", "research", "business risk management",
+    "insurance", "apiculture", "livestock", "plants", "land development",
+    "infrastructure", "community garden", "vegetable transplant",
+    "equipment leasing", "limestone", "sustainable cap",
+    "sustainable canadian agricultural partnership", "initiative", "agrirecovery"
+  ],
+  "document_type_keywords": {
+    "guidelines": ["guide", "guideline", "guidelines", "program-guide", "program guide"],
+    "application_form": ["application", "apply", "application-form", "fillable", "booking-form", "information-form"],
+    "faq": ["faq", "frequently-asked-questions"],
+    "news_release": ["news", "news-release", "media-release"]
+  },
+  "section_filters": [],
+  "excluded_document_types": ["faq", "news_release"],
+  "allowed_domains": ["gov.nl.ca"]
+}

@@ -1,0 +1,80 @@
+{
+  "province_name": "Saskatchewan",
+  "province_code": "SK",
+  "authority": "Saskatchewan Ministry of Agriculture",
+  "entry_points": [
+  "https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers",
+  "https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations"
+  ],
+  "discovery_keywords": [
+    "program",
+    "programs",
+    "funding",
+    "fund",
+    "grant",
+    "grants",
+    "rebate",
+    "initiative",
+    "cost-share",
+    "cost share",
+    "incentive",
+    "application",
+    "guidelines",
+    "eligibility",
+    "agriculture",
+    "agricultural",
+    "farm",
+    "farmer",
+    "ranch",
+    "rancher",
+    "biosecurity",
+    "animal health",
+    "water infrastructure",
+    "irrigation",
+    "resilient agricultural landscapes",
+    "environmental",
+    "sustainable cap",
+    "sustainable canadian agricultural partnership"
+  ],
+  "document_type_keywords": {
+    "guidelines": [
+      "guideline",
+      "guidelines",
+      "program-guide",
+      "program guide",
+      "guidebook"
+    ],
+    "application_form": [
+      "application",
+      "apply",
+      "apply-now",
+      "how-to-apply",
+      "intake"
+    ],
+    "faq": [
+      "faq",
+      "frequently-asked-questions"
+    ],
+    "news_release": [
+      "news-release",
+      "news",
+      "media-release"
+    ]
+  },
+  "section_filters": [
+  "Sustainable Canadian Agricultural Partnership",
+  "Programs for Farmers and Ranchers",
+  "Programs for Agri-Businesses or Industry Organizations",
+  "Agribusiness, Farmers and Ranchers",
+  "Agriculture"
+  ],
+  "excluded_document_types": [
+    "faq",
+    "news_release"
+  ],
+  "allowed_domains": [
+    "saskatchewan.ca",
+    "www.saskatchewan.ca",
+    "www.saskatchewan.ca/business/agriculture-natural-resources-and-industry"
+  ]
+}
