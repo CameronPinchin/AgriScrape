@@ -146,7 +146,10 @@ def _looks_like_link_list(text: str) -> bool:
 SITE_NOTICE = re.compile(
     r"scheduled maintenance|maintenance will take place|may be (temporarily|intermittently) unavailable|"
     r"entretien syst|professionally translated|have been translated|official translation|google\S* translate|"
-    r"we use cookies|enable javascript",
+    r"we use cookies|enable javascript|"
+    # saskatchewan.ca machine-translation disclaimer
+    r"software-based translation|translation should not be considered exact|"
+    r"incorrect or offensive language|does not warrant the accuracy",
     re.IGNORECASE,
 )
 
@@ -159,6 +162,9 @@ PAGE_METADATA = re.compile(
 )
 
 
+TITLE_ECHO_EXTRA_CHARS = 40
+
+
 def _is_real_intro_paragraph(text: str, title: str) -> bool:
     """A real intro paragraph is reasonably long, isn't a breadcrumb, isn't
     a sidebar link-list, isn't a site-wide notice, and isn't just an echo of
@@ -169,6 +175,10 @@ def _is_real_intro_paragraph(text: str, title: str) -> bool:
         return False
     if PAGE_METADATA.match(text):
         return False
+    if CONTACT_PARAGRAPH.match(text) or HOW_TO_PARAGRAPH.search(text):
+        return False
+    if DETAIL_LEAD_IN.match(text):
+        return False
     if _looks_like_breadcrumb(text):
         return False
     if _looks_like_link_list(text):
@@ -176,13 +186,77 @@ def _is_real_intro_paragraph(text: str, title: str) -> bool:
     # Title echo: the paragraph is basically the title again (BC's bug).
     t_norm = re.sub(r"\s+", " ", text).strip().lower()
     title_norm = re.sub(r"\s+", " ", title).strip().lower()
-    if title_norm and (t_norm == title_norm or t_norm in title_norm or title_norm in t_norm):
+    # A paragraph that names the program in a full sentence ("The Farm Water
+    # Program helps producers...") is a real intro, not an echo.
+    if title_norm and (t_norm == title_norm or t_norm in title_norm
+                       or (title_norm in t_norm and len(t_norm) < len(title_norm) + TITLE_ECHO_EXTRA_CHARS)):
         return False
     # Needs a real sentence structure: a lowercase-word-then-period, i.e.
     # actual prose rather than a fragment list.
     if not re.search(r"[a-z]\.(?:\s|$)", text) and len(text.split()) < 12:
         return False
     return True
+
+
+INTRO_LIST_MAX_ITEMS = 8
+
+
+def _with_following_list(paragraph, text: str) -> str:
+    """A paragraph that introduces a list ("SARM will deliver the following
+    programs to rural municipalities:") keeps the list's items, or the
+    description ends on a colon with nothing after it."""
+    if not text.rstrip().endswith(":"):
+        return text
+    nxt = paragraph.find_next_sibling()
+    if nxt is None or nxt.name not in ("ul", "ol"):
+        return text
+    items = [li.get_text(" ", strip=True) for li in nxt.find_all("li", recursive=False)]
+    items = [item for item in items if item][:INTRO_LIST_MAX_ITEMS]
+    # Items often carry their own "; and" / "." endings.
+    items = [re.sub(r"(;\s*(and|or|et|ou)?|[.,])\s*$", "", item, flags=re.IGNORECASE).strip() for item in items]
+    items = [item for item in items if item]
+    if not items:
+        return text
+    return text.rstrip() + " " + "; ".join(items) + "."
+
+
+# Intake status at the top of quebec.ca program pages, and the English
+# equivalents. True and worth keeping, but it does not describe the program.
+INTAKE_NOTICE = re.compile(
+    r"\b(d[ée]p[oô]ts? (des|de) (projets|demandes)|p[ée]riode d['’]inscription|date limite pour d[ée]poser|(projets|demandes) peuvent [eê]tre d[ée]pos[ée]s|"
+    r"appel de projets|enveloppe budg[ée]taire .{0,80}[ée]puis[ée]e|aucune nouvelle demande|"
+    r"[ée]puisement des cr[ée]dits|applications? (are|is) (now )?(open|closed|being accepted)|"
+    r"intake (is|has) (now )?(open|closed)|(budget|funding) (has been|is) (fully )?(exhausted|allocated|committed)|"
+    r"no (new|further) applications|(is )?(now )?closed to (new )?applications|"
+    r"(applications|funding) (are|is) no longer (being )?accepted|no longer accepting applications)\b",
+    re.IGNORECASE,
+)
+MAX_INTAKE_NOTICES = 2
+# Paragraphs that open the eligibility or expense details ("To be eligible,
+# you must be a: farm ...") belong to those fields, not the description.
+DETAIL_LEAD_IN = re.compile(
+    r"^\s*(to be eligible|eligible (applicants|expenses|costs|activities)|applicants must|"
+    r"the following (items|costs|expenses|activities) are eligible|"
+    r"pour [eê]tre admissibles?|sont admissibles|les d[ée]penses admissibles)\b",
+    re.IGNORECASE,
+)
+# Instructions for using the site or the application portal ("Download and
+# review the Fund Terms and Conditions...", "For the best experience, please
+# fill out the application on a laptop...").
+HOW_TO_PARAGRAPH = re.compile(
+    r"^\s*(download|click|watch|log ?in|sign ?in|go to)\b|\bfor the best experience\b",
+    re.IGNORECASE,
+)
+# A paragraph that only says whom to contact.
+CONTACT_PARAGRAPH = re.compile(
+    r"^\s*(pour (toute question|toutes questions|plus d['’]information|obtenir de l['’]aide)|"
+    r"for (more information|further information|questions|assistance)|if you have (any )?questions)\b",
+    re.IGNORECASE,
+)
+# "(PDF 216 Ko)", "(PDF, 1.2 MB)": link annotations read as prose.
+# quebec.ca footnote links: "Lire le contenu de la note numéro 1".
+FOOTNOTE_LINK = re.compile(r"\s*lire le contenu de la note num[ée]ro\s*\d+", re.IGNORECASE)
+FILE_SIZE_NOTE = re.compile(r"\s*\((pdf|docx?|xlsx?)[,\s\u00a0]+[\d.,\s\u00a0\u202f]+\s*(k[ob]|m[ob]|go|gb)\)", re.IGNORECASE)
 
 
 def extract_html_intro(soup: BeautifulSoup, max_paragraphs: int = 3) -> str:
@@ -201,17 +275,32 @@ def extract_html_intro(soup: BeautifulSoup, max_paragraphs: int = 3) -> str:
         main_heading = headings[0]
     title = main_heading.get_text(" ", strip=True) if main_heading else ""
 
-    # First choice: substantial paragraphs after the main heading.
+    # First choice: substantial paragraphs after the main heading. Intake
+    # notices ("Le dépôt des projets se fait en continu jusqu'au...", "The
+    # budget is exhausted") are kept, but after the paragraphs that say what
+    # the program is, and do not use up the paragraph allowance.
     candidates: list[str] = []
+    notices: list[str] = []
     start = main_heading
     iterator = start.find_all_next() if start is not None else soup.find_all(True)
     for element in iterator:
         if element.name == "p":
-            text = element.get_text(" ", strip=True)
+            # Judge a lead-in ("FRWIP is designed to:") together with its
+            # list: on its own it is too short to count as an intro.
+            text = _with_following_list(element, " ".join(element.get_text(" ", strip=True).split()))
+            text = FOOTNOTE_LINK.sub("", FILE_SIZE_NOTE.sub("", text)).strip()
             if _is_real_intro_paragraph(text, title):
+                if INTAKE_NOTICE.search(text):
+                    if len(notices) < MAX_INTAKE_NOTICES:
+                        notices.append(text)
+                    continue
                 candidates.append(text)
                 if len(candidates) >= max_paragraphs:
                     break
+    if candidates:
+        candidates += notices
+    else:
+        candidates = notices
 
     # Fallback: scan ALL paragraphs on the page (covers pages where the
     # description sits before/around the heading structure).
@@ -343,6 +432,10 @@ def _known_heading(line: str) -> str | None:
     return None
 
 
+HEADING_JOINING_WORDS = {"and", "of", "the", "for", "to", "in", "on", "or", "a", "an", "&",
+                         "de", "du", "des", "et", "la", "le", "les", "pour", "aux"}
+
+
 def _shape_heading(line: str) -> str | None:
     """Fuzzy fallback -- but stricter than v1. Only treats a line as a
     heading if it's short AND (ALL CAPS, or ends with ':', or is fully
@@ -369,6 +462,13 @@ def _shape_heading(line: str) -> str | None:
     # "Program Criteria" section).
     core = line.rstrip(":").strip()
     alpha_words = [w for w in core.split() if w[:1].isalpha()]
+    # Short joining words may stay lower case ("Eligibility and Program
+    # Objectives", "Funding and Project Scope"), as long as the heading
+    # starts with a capital and has at least two capitalised words.
+    content = [w for w in alpha_words if w.lower() not in HEADING_JOINING_WORDS]
+    if (alpha_words and alpha_words[0][:1].isupper() and len(content) >= 2
+            and all(w[:1].isupper() for w in content) and len(alpha_words) <= 6):
+        return core
     if alpha_words and all(w[:1].isupper() for w in alpha_words) and len(alpha_words) <= 6:
         return core
     return None
@@ -562,6 +662,61 @@ def _trim_to_sentence(text: str, max_chars: int) -> str:
     return cut[: end + 1] if end > 0 else cut.rsplit(" ", 1)[0]
 
 
+def pdf_preamble_lines(text: str) -> list[str]:
+    """The body lines before the PDF's first heading. Single-program guides
+    (NL's RALP) put the program's objective, funding rule and eligibility
+    there, ahead of numbered sections that each cover one practice."""
+    lines = strip_page_furniture([_clean(l) for l in text.splitlines() if l.strip()])
+    allow_shape = not _document_is_numbered(lines)
+    out = []
+    for line in lines:
+        if _detect_heading(line, allow_shape=allow_shape) is not None:
+            break
+        out.append(line)
+    return out
+
+
+# "The objective of the Resilient Agricultural Landscape Program (RALP) is
+# to ...": the sentence a guide uses to say what the program is for.
+OBJECTIVE_SENTENCE = re.compile(
+    r"\b(the\s+)?(objective|purpose|goal|aim|intent)\s+of\s+(the\s+)?[^.]{0,120}?"
+    r"\b(program|programme|initiative|fund)\b[^.]{0,40}?\s+(is|are)\s+to\b|"
+    r"\b(l['’]objectif|le but)\s+d[eu]\s+[^.]{0,120}?\bprogramme\b",
+    re.IGNORECASE,
+)
+LEAD_IN_BULLET = re.compile(r"^[^\w\s$(\"'“]\s*")
+
+
+def preamble_objective(lines: list[str], max_chars: int = 600) -> str:
+    joined = re.sub(r"\s+", " ", " ".join(lines))
+    match = OBJECTIVE_SENTENCE.search(joined)
+    if not match:
+        return ""
+    return _trim_to_sentence(joined[match.start():], max_chars)
+
+
+def preamble_lead_in_block(lines: list[str], lead_in: re.Pattern, max_items: int = 8) -> str:
+    """A lead-in line matching `lead_in` and ending in ":" ("In order to be
+    eligible, BMP activities must be:"), with the bullet items after it.
+    Wrapped item lines are joined to their item."""
+    for i, line in enumerate(lines):
+        if not (lead_in.search(line) and line.rstrip().endswith(":")):
+            continue
+        items: list[str] = []
+        for nxt in lines[i + 1:]:
+            if LEAD_IN_BULLET.match(nxt):
+                items.append(LEAD_IN_BULLET.sub("", nxt).strip())
+                if len(items) > max_items:
+                    break
+            elif items and nxt[:1].islower():
+                items[-1] += " " + nxt.strip()
+            else:
+                break
+        if items:
+            return line.strip() + "\n" + "\n".join(items[:max_items])
+    return ""
+
+
 def extract_pdf_intro(text: str, max_chars: int = 500) -> str:
     """First real body paragraph -- the text under the first content
     heading (Purpose/Objective/Overview), or failing that, the first
@@ -653,11 +808,21 @@ def match_section_with_children(
             continue
         parts = [s["body"]] if s["body"] else []
         size = len(s["body"])
-        for nxt in sections[i + 1 : i + 1 + MAX_CHILD_SECTIONS]:
+        # A body that is only a lead-in ("The following items are eligible
+        # ...:") continues into the next block even when that block's label
+        # repeats a keyword -- a table's column header such as "Expense
+        # Category Types of Eligible Expense" (NS Research and Innovation).
+        lead_in = s["body"].rstrip().endswith(":")
+        for n, nxt in enumerate(sections[i + 1 : i + 1 + MAX_CHILD_SECTIONS]):
             nl = fold(nxt["heading"])
-            if nxt.get("major", True) or any(h in nl for h in MAJOR_HEADING_HINTS):
+            continues_lead_in = lead_in and n == 0
+            if nxt.get("major", True):
                 break
-            if any(k in nl for k in kws) or any(ex in nl for ex in exclude):
+            if any(h in nl for h in MAJOR_HEADING_HINTS) and not continues_lead_in:
+                break
+            if any(ex in nl for ex in exclude):
+                break
+            if any(k in nl for k in kws) and not continues_lead_in:
                 break
             block = f"{nxt['heading']}\n{nxt['body']}".strip()
             if size + len(block) > MAX_CHILD_CHARS:

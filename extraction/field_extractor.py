@@ -31,6 +31,9 @@ from extraction.section_extractor import (
     extract_pdf_intro,
     extract_pdf_sections,
     extract_pdf_title,
+    pdf_preamble_lines,
+    preamble_lead_in_block,
+    preamble_objective,
     match_section,
     match_section_with_children,
 )
@@ -51,6 +54,8 @@ FIELD_KEYWORDS = {
         "maximum funding", "funding amount", "how much funding", "funding available",
         "grant amount", "contribution", "financial support", "program funding",
         "aide financiere", "montant de l'aide", "taux d'aide", "financement", "aide maximale",
+        # in-kind programs: "Equipment Booking and Rates"
+        "and rates", "rental rates", "lease rates", "tarifs",
     ],
     "eligible_expenses": [
         "eligible expenses", "eligible costs", "eligible activities",
@@ -63,7 +68,9 @@ FIELD_KEYWORDS = {
 # Headings that must NOT satisfy the positive fields above.
 FIELD_EXCLUDE = {
     "eligible_expenses": ["ineligible", "non admissible", "inadmissible"],
-    "financial_assistance": [],
+    # Stacking limits cap government funding from ALL sources; they do not
+    # say what this program pays (NL PAAP's "Stacking of Government Funding").
+    "financial_assistance": ["stacking", "cumul"],
     # "Additional Expense Eligibility Requirements" contains the word
     # "eligibility" but describes which EXPENSES qualify (in NS it holds the
     # supplier/invoice rule), not who can apply.
@@ -88,6 +95,11 @@ GENERIC_TITLES = {
     "programs", "program", "home", "funding", "grants", "initiatives",
     "our programs", "funding opportunities", "programs and services",
     "sustainable canadian", "agricultural partnership",
+    # Page-section titles from multi-page program sites (agricorp.com:
+    # .../growing-future-opportunities-initiative/Pages/Overview.aspx).
+    "overview", "program overview", "about", "about the program", "details",
+    "program details", "introduction", "eligibility", "how to apply", "apply",
+    "apercu", "aperçu", "accueil", "admissibilite", "admissibilité",
 }
 
 # Signals that an extracted value is GARBAGE, not real content. Used by the
@@ -120,6 +132,57 @@ def _is_generic_title(name: str) -> bool:
     return name.strip().lower() in GENERIC_TITLES
 
 
+# Fallback name for a page whose own title is generic ("Overview"): the
+# program the opening text names ("...interest in the Growing Future
+# Opportunities Initiative."), else the most specific URL path segment.
+NAMED_PROGRAM_IN_TEXT = re.compile(
+    r"\b((?:[A-Z][\w'’&-]*\s+){1,8}(?:Program|Programme|Initiative|Fund|Grant|Incentive))\b"
+)
+URL_GENERIC_SEGMENT = re.compile(
+    r"^(pages?|overview|index|default|home|en|fr|en-ca|fr-ca|programs?|programmes?|services?|"
+    r"funding|grants?|details?|eligibility|apply|about)$",
+    re.IGNORECASE,
+)
+
+
+def name_for_generic_page(name: str, description: str, url: str) -> str:
+    """Return a usable program name when `name` is empty or generic;
+    otherwise return `name` unchanged."""
+    if name and not _is_generic_title(name):
+        return name
+    match = NAMED_PROGRAM_IN_TEXT.search(description or "")
+    if match:
+        found = re.sub(r"^(The|This|Our|A|An)\s+", "", match.group(1).strip())
+        if len(found.split()) >= 2:
+            return found
+    from urllib.parse import unquote, urlparse
+    segments = [seg for seg in urlparse(url or "").path.split("/") if seg]
+    for seg in reversed(segments):
+        stem = unquote(seg).rsplit(".", 1)[0] if "." in seg else unquote(seg)
+        if URL_GENERIC_SEGMENT.match(stem) or not re.search(r"[a-z]", stem, re.IGNORECASE):
+            continue
+        words = re.split(r"[-_\s]+", stem)
+        if len(words) >= 2:
+            return " ".join(w.capitalize() for w in words if w)
+    return name
+
+
+def fields_from_listing_card(title: str, blurb: str) -> dict:
+    """Fields for a program known only from its card on a listing page:
+    the card text is the description, and any funding sentence in it is
+    the financial assistance. Eligibility and expenses stay empty."""
+    blurb = " ".join(str(blurb or "").split())
+    return {
+        "program_name": clean_program_name(title),
+        "description": blurb,
+        "year": _year_fallback(blurb),
+        "eligibility_requirements": "",
+        "financial_assistance": _financial_fallback(blurb) if blurb else "",
+        "eligible_expenses": "",
+        "_source": "html",
+    }
+
+
 def _dedupe_preserve_order(items: list[str]) -> list[str]:
     seen = set()
     out = []
@@ -138,7 +201,13 @@ FUNDING_CUE = re.compile(
     r"aide financi[eè]re|jusqu[’']?à|subventions?|rembours\w*|taux d[’']aide|financement|admissibles|"
     r"par (projet|entreprise|exploitation|année|demandeur)|"
     r"per (day|hour|week|applicant|"
-    r"application|practice|student|project|farm|year)|contribut\w*|support of)\b",
+    r"application|practice|student|project|farm|year)|contribut\w*|support of|"
+    # In-kind programs state prices, not grants: "sold to eligible
+    # applicants for $2.00 per tray", "Cost to farmers: $25/tonne".
+    r"sold|cost to (farmers|producers|applicants|participants)|"
+    r"per (tray|tonne|ton|acre|hectare|head|unit|plant|seedling|bag|bale|kg|lb)|"
+    r"/\s?(tonne|ton|acre|hour|hr|day|head|tray|unit|ha)|"
+    r"(rental|lease|leasing|hourly|daily) (rate|fee)s?|prix|tarifs?|frais)\b",
     re.IGNORECASE,
 )
 FRAMEWORK_SCALE = re.compile(r"\bbillion\b", re.IGNORECASE)
@@ -251,6 +320,23 @@ SITE_NAME_SUFFIX = re.compile(
 # Document version stamp at the start of a cover title: "Ver. 26.3.31 ...",
 # "ver.25.04.03 ...", "Version 3 ...".
 VERSION_PREFIX = re.compile(r"^\s*ver(?:sion)?\.?\s*\d+(?:\.\d+)*\s*[-:\u2013]?\s*", re.IGNORECASE)
+# Document-type words in front of the program's name on a PDF cover:
+# "Request for Proposal (RFP) Guidance Resilient Agricultural Landscape
+# Program", "Program Guidelines: ...", "Guide du programme ...". Only
+# stripped when a program word is still left after it.
+DOCUMENT_PREFIX = re.compile(
+    r"^\s*(?:request for proposals?(?:\s*\(rfps?\))?(?:\s+guidance)?|"
+    r"(?:program(?:me)?\s+)?guidelines?(?:\s+for(?:\s+the)?)?|"
+    r"application\s+guide(?:\s+for(?:\s+the)?)?|guide\s+du\s+programme)\s*[:\u2013\u2014-]?\s+",
+    re.IGNORECASE,
+)
+# "... Program Program Guide Newfoundland and Labrador": the document type
+# (and anything after it) following the program's name on a cover.
+DOCUMENT_SUFFIX = re.compile(
+    r"\s+(?:program(?:me)?\s+guide(?:lines)?|guidelines|application\s+guide|guide\s+du\s+programme)\b.*$",
+    re.IGNORECASE,
+)
+NAME_PROGRAM_WORD = re.compile(r"\b(program|programme|initiative|fund|grant|incentive|volet|aide)\b", re.IGNORECASE)
 
 
 def clean_program_name(name: str) -> str:
@@ -261,7 +347,43 @@ def clean_program_name(name: str) -> str:
         previous = text
         text = SITE_NAME_SUFFIX.sub("", text).strip()
         text = VERSION_PREFIX.sub("", text).strip()
-    return text
+        stripped = DOCUMENT_PREFIX.sub("", text).strip()
+        if stripped != text and NAME_PROGRAM_WORD.search(stripped):
+            text = stripped
+        stripped = DOCUMENT_SUFFIX.sub("", text).strip()
+        if stripped != text and NAME_PROGRAM_WORD.search(stripped):
+            text = stripped
+    return _uncap_name(text)
+
+
+NAME_SMALL_WORDS = {"of", "and", "for", "the", "in", "to", "on", "a", "an", "or", "with", "de", "du", "des", "la", "le", "les", "et", "pour"}
+
+
+def _uncap_name(text: str) -> str:
+    """An all-capitals cover title ("THE GROWING FUTURE OPPORTUNITIES
+    INITIATIVE") in title case, without a leading "The". Acronyms in
+    brackets ("(RALP)") stay in capitals."""
+    letters = [c for c in text if c.isalpha()]
+    if len(text.split()) < 2 or not letters or not all(c.isupper() for c in letters):
+        return text
+    words = []
+    for i, word in enumerate(text.split()):
+        if word.startswith("(") and word.endswith(")"):
+            words.append(word)
+        elif i > 0 and word.lower() in NAME_SMALL_WORDS:
+            words.append(word.lower())
+        else:
+            words.append(word.capitalize())
+    result = " ".join(words)
+    return re.sub(r"^The\s+(?=\S+\s)", "", result)
+
+
+# The other-language link at the top of a page ("Version française",
+# "English version") is read as the first words of the intro.
+LANGUAGE_TOGGLE_PREFIX = re.compile(
+    r"^\s*(?:version\s+fran[cç]aise|version\s+anglaise|english\s+version|en\s+fran[cç]ais|in\s+english)\b[\s.:|-]*",
+    re.IGNORECASE,
+)
 
 
 def _extract_from_html(html_text: str) -> dict:
@@ -271,7 +393,7 @@ def _extract_from_html(html_text: str) -> dict:
     program_name = title_tag.get_text(strip=True) if title_tag else ""
     program_name = clean_program_name(program_name)
 
-    description = extract_html_intro(soup)
+    description = LANGUAGE_TOGGLE_PREFIX.sub("", extract_html_intro(soup)).strip()
     sections = extract_html_sections(soup)
     full_text = soup.get_text(" ", strip=True)
 
@@ -280,7 +402,7 @@ def _extract_from_html(html_text: str) -> dict:
         "description": description,
         "year": _year_fallback(full_text),
         "eligibility_requirements": match_section(sections, FIELD_KEYWORDS["eligibility_requirements"], exclude=FIELD_EXCLUDE["eligibility_requirements"]),
-        "financial_assistance": match_section(sections, FIELD_KEYWORDS["financial_assistance"]) or _financial_fallback(full_text),
+        "financial_assistance": match_section(sections, FIELD_KEYWORDS["financial_assistance"], exclude=FIELD_EXCLUDE["financial_assistance"]) or _financial_fallback(full_text),
         "eligible_expenses": _match_with_absorption(sections, "eligible_expenses"),
     })
 
@@ -371,23 +493,63 @@ def _year_from_url(url: str) -> str:
     return single[0] if single else ""
 
 
+PREAMBLE_MIN_CHARS = 800
+PREAMBLE_ELIGIBILITY_LEAD_IN = re.compile(
+    r"\b(to be eligible|eligible applicants?|applicants? must|eligibility requirements?|"
+    r"pour [eê]tre admissible|demandeurs? admissibles?)\b",
+    re.IGNORECASE,
+)
+# A section whose first line is a run of amounts is a table row picked up
+# under a "funding" column label, not a statement of what the program pays.
+TABLE_ROW_AMOUNTS = 3
+
+
+def _starts_with_table_row(text: str) -> bool:
+    first = (text or "").strip().split("\n", 1)[0]
+    return len(MONEY_PATTERN.findall(first)) >= TABLE_ROW_AMOUNTS
+
+
 def _extract_from_pdf(pdf_text: str, source_url: str = "") -> dict:
     sections = extract_pdf_sections(pdf_text)
+    description = extract_pdf_intro(pdf_text)
+    eligibility = match_section(sections, FIELD_KEYWORDS["eligibility_requirements"], exclude=FIELD_EXCLUDE["eligibility_requirements"])
+    financial = match_section_with_children(sections, FIELD_KEYWORDS["financial_assistance"], exclude=FIELD_EXCLUDE["financial_assistance"])
+
+    # Single-program guides that state the program's purpose, funding and
+    # eligibility in running text before their first heading.
+    preamble = pdf_preamble_lines(pdf_text)
+    preamble_text = "\n".join(preamble)
+    if len(preamble_text) >= PREAMBLE_MIN_CHARS:
+        objective = preamble_objective(preamble)
+        if objective:
+            description = objective
+        if not eligibility:
+            eligibility = preamble_lead_in_block(preamble, PREAMBLE_ELIGIBILITY_LEAD_IN)
+        if not financial or _starts_with_table_row(financial):
+            financial = _financial_fallback(preamble_text) or financial
 
     return {
         "program_name": clean_program_name(extract_pdf_title(pdf_text)),
-        "description": extract_pdf_intro(pdf_text),
+        "description": description,
         "year": _year_fallback(pdf_text) or _year_from_url(source_url),
-        "eligibility_requirements": match_section(sections, FIELD_KEYWORDS["eligibility_requirements"], exclude=FIELD_EXCLUDE["eligibility_requirements"]),
-        "financial_assistance": (
-            match_section_with_children(sections, FIELD_KEYWORDS["financial_assistance"])
-            or _financial_fallback(pdf_text)
-        ),
+        "eligibility_requirements": eligibility,
+        "financial_assistance": financial or _financial_fallback(pdf_text),
         "eligible_expenses": (
             match_section_with_children(sections, FIELD_KEYWORDS["eligible_expenses"], exclude=FIELD_EXCLUDE["eligible_expenses"])
             or _match_with_absorption(sections, "eligible_expenses")
         ),
     }
+
+
+# pdfminer writes glyphs it cannot map as "(cid:131)" -- in Quebec guides,
+# the Wingdings bullet. At the start of a line it is a bullet; elsewhere it
+# is dropped.
+CID_GLYPH_AT_START = re.compile(r"^(\s*)\(cid:\d+\)\s*", re.MULTILINE)
+CID_GLYPH = re.compile(r"\(cid:\d+\)")
+
+
+def _replace_cid_glyphs(text: str) -> str:
+    return CID_GLYPH.sub("", CID_GLYPH_AT_START.sub(r"\1• ", text))
 
 
 def extract_fields_from_document(doc: FetchedDocument, pdf_text: str | None = None) -> dict:
@@ -396,7 +558,7 @@ def extract_fields_from_document(doc: FetchedDocument, pdf_text: str | None = No
         result["_source"] = "html"
         return result
     if doc.content_type == "pdf" and pdf_text:
-        result = _extract_from_pdf(pdf_text, source_url=doc.url or "")
+        result = _extract_from_pdf(_replace_cid_glyphs(pdf_text), source_url=doc.url or "")
         result["_source"] = "pdf"
         return result
     return {field: "" for field in FIELDS}
@@ -425,6 +587,14 @@ def _usable_page_value(field: str, value: str) -> bool:
     return True
 
 
+BARE_AMOUNTS_RE = re.compile(r"[\s;%$0-9.,\u00a0\u202f]+")
+
+
+def _is_bare_amounts(value: str) -> bool:
+    value = str(value or "").strip()
+    return bool(value) and bool(BARE_AMOUNTS_RE.fullmatch(value))
+
+
 def merge_field_results(per_document_results: list[dict], program_name_hint: str) -> dict:
     merged = {field: "" for field in FIELDS}
     for field in PAGE_PREFERRED_FIELDS:
@@ -436,6 +606,15 @@ def merge_field_results(per_document_results: list[dict], program_name_hint: str
         for field in FIELDS:
             if not merged[field] and result.get(field):
                 merged[field] = result[field]
+    # Bare amounts ("$150.00") from a higher-priority document lose to a
+    # funding sentence any other document found ("Cost to farmers: $25/tonne
+    # ..." on the program page).
+    if _is_bare_amounts(merged["financial_assistance"]):
+        for result in per_document_results:
+            value = result.get("financial_assistance") or ""
+            if value and not _is_bare_amounts(value):
+                merged["financial_assistance"] = value
+                break
 
     if program_name_hint and (not merged["program_name"] or _is_generic_title(merged["program_name"])):
         merged["program_name"] = program_name_hint
@@ -545,7 +724,7 @@ def quality_flags(record: dict) -> list[str]:
 
     # 2. financial_assistance that is ONLY bare numbers = regex fallback
     #    fired; we have amounts but no context.
-    if fa and re.fullmatch(r"[\s;%$0-9.,\u00a0\u202f]+", fa.strip()):
+    if _is_bare_amounts(fa):
         flags.append("financial_assistance: bare numbers only (no context -- regex fallback, not a real section)")
 
     # 3. A field that is just a section header with no list/body under it.

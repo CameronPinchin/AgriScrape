@@ -25,6 +25,8 @@ CLEAN_CONFIDENCE = 0.8
 NON_GRANT_PATTERNS = [
     r"insurance\b", r"income protection", r"agristability", r"agri-?invest",
     r"production insurance", r"crop insurance",
+    # BRM hub pages (AgriInsurance, AgriStability, AgriInvest, AgriRecovery)
+    r"business risk management", r"gestion des risques de l['’]entreprise",
     r"\baward(s)?\b", r"recognition", r"century farm", r"hall of fame",
     r"premises id", r"traceability regist",  # registries, not grants
     # French
@@ -90,6 +92,17 @@ def _looks_like_topic_page(record: dict) -> bool:
 
 
 MONEY_OR_PERCENT_RE = re.compile(r"\$\s?\d|\d[\s\u00a0\u202f]?%|\d[\s\u00a0\u202f]?\$")
+# Funding described in words, without an amount ("provides cost-share
+# funding support"): still a grant, so not "no funding mentioned".
+FUNDING_WORDS_RE = re.compile(
+    r"\b(cost[- ]shared?\s+(funding|basis)|provides?\s+cost[- ]share|funding support|financial (support|assistance|incentives?)|"
+    r"provides? (funding|grants?)|grants? (of|up to)|aide financi[eè]re|subventions?)\b",
+    re.IGNORECASE,
+)
+# Set by extraction on a program known only from its card on a listing
+# page: missing funding there means the card was short, not that the
+# program pays nothing.
+LISTING_CARD_MARKER = "from its listing card only"
 NO_FUNDING_FLAG = "triage: no funding amount or funding section found anywhere -- treated as a non-funding service; verify"
 
 # Flags that indicate content is WRONG (not merely thin) -- these keep a
@@ -111,15 +124,25 @@ def flag_shared_content(records: list[dict], min_len: int = 80) -> None:
     Each record looks fine on its own, so only a cross-record pass sees it.
     Appends a quality flag in place."""
     from collections import defaultdict
+
+    # Grouped per province: the same national program name (e.g. Resilient
+    # Agricultural Landscape Program) legitimately appears in several
+    # provinces, and must not be read as one site's banner.
+    def _province(r: dict) -> str:
+        prov = r.get("province")
+        if prov:
+            return str(prov).upper()
+        return str(r.get("program_id") or "").split("-", 1)[0].upper()
+
     for field, min_chars in (("description", min_len), ("program_name", 10)):
         groups = defaultdict(set)
         for r in records:
             v = " ".join(str(r.get(field) or "").split()).lower()
             if len(v) >= min_chars:
-                groups[v].add(r.get("program_id"))
+                groups[(_province(r), v)].add(r.get("program_id"))
         for r in records:
             v = " ".join(str(r.get(field) or "").split()).lower()
-            n = len(groups.get(v, ()))
+            n = len(groups.get((_province(r), v), ()))
             if n >= 2:
                 msg = f"{field}: shared with {n - 1} other program(s) (site banner or splitter reuse?)"
                 flags = r.setdefault("quality_flags", [])
@@ -174,7 +197,12 @@ def _mentions_no_funding(record: dict) -> bool:
         return False
     if str(record.get("eligible_expenses", "") or "").strip():
         return False
-    return not MONEY_OR_PERCENT_RE.search(str(record.get("description", "") or ""))
+    if any(LISTING_CARD_MARKER in f for f in (record.get("quality_flags") or [])):
+        return False
+    description = str(record.get("description", "") or "")
+    if FUNDING_WORDS_RE.search(description):
+        return False
+    return not MONEY_OR_PERCENT_RE.search(description)
 
 
 def _empty_core_count(record: dict) -> int:

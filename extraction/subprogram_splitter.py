@@ -117,9 +117,39 @@ def find_index_child_links(html_text: str, base_url: str) -> list[dict]:
                 title = candidate
                 break
 
-        found.append({"url": full_url, "title": title or full_url})
+        found.append({"url": full_url, "title": title or full_url, "blurb": _card_blurb(anchor, title)})
 
     return found
+
+
+def _is_child_anchor(anchor) -> bool:
+    text = anchor.get_text(" ", strip=True).lower()
+    return any(t in text for t in CHILD_LINK_TEXTS)
+
+
+def _card_blurb(anchor, title: str) -> str:
+    """The listing card's own text for one child link: the largest element
+    around the link that holds no other child link, minus its title, link
+    text and status badge. Used when the child page itself turns out to
+    serve the whole listing again (adaptcouncil.org)."""
+    card = anchor
+    node = anchor.parent
+    while node is not None and node.name not in ("body", "html", "[document]"):
+        if sum(1 for a in node.find_all("a", href=True) if _is_child_anchor(a)) > 1:
+            break
+        card = node
+        node = node.parent
+    if card is anchor:
+        return ""
+    text = card.get_text("\n", strip=True)
+    drop = {title.strip().lower(), anchor.get_text(" ", strip=True).lower()}
+    lines = []
+    for line in text.split("\n"):
+        low = line.strip().lower()
+        if not low or low in drop or low in LISTING_STATUS_MARKERS:
+            continue
+        lines.append(line.strip())
+    return " ".join(lines)
 
 
 # ---------------------------------------------------------------------------
@@ -156,3 +186,50 @@ def find_subpage_links(html_text: str, base_url: str) -> list[dict]:
         title = anchor.get_text(" ", strip=True) or rest.replace("-", " ").title()
         found.append({"url": full_url, "title": title})
     return found
+
+
+# ---------------------------------------------------------------------------
+# 4. POINTER PAGES -- the province's page for a program delivered by a
+#    partner only says so and links out: "administered by the Food Centre.
+#    For more information and to apply, please visit the Food Centre Product
+#    Development Program web page." The program's details are on that page.
+# ---------------------------------------------------------------------------
+
+PARTNER_POINTER_RE = re.compile(
+    r"\b(administered|delivered|managed|offered) (by|through)\b|"
+    r"\b(will|to) (deliver|administer)\b|\badministers\b|"
+    r"\bvisit (the|their|our)\b.{0,120}\b(web ?page|website|web site|site|page)\b|"
+    r"\bfor more information\b.{0,80}\b(visit|see|go to)\b|"
+    r"\b(administr[ée]|offert|g[ée]r[ée]) par\b|\bconsultez (le|la) (site|page)\b",
+    re.IGNORECASE,
+)
+PARTNER_LINK_SKIP_RE = re.compile(
+    r"^(mailto:|tel:|javascript:)|facebook\.com|twitter\.com|//x\.com|linkedin\.com|youtube\.com|instagram\.com",
+    re.IGNORECASE,
+)
+
+
+def find_partner_link(html_text: str, base_url: str) -> str | None:
+    """The link a pointer page sends readers to: an anchor inside a
+    paragraph or list item that says the program is administered/delivered
+    by someone else, or tells the reader to visit another page. Returns the
+    first such link that is not this page, a social site or a mail link."""
+    soup = BeautifulSoup(html_text, "html.parser")
+    base = base_url.split("#")[0].rstrip("/")
+    for block in soup.find_all(["p", "li"]):
+        text = block.get_text(" ", strip=True)
+        if not PARTNER_POINTER_RE.search(text):
+            continue
+        for anchor in block.find_all("a", href=True):
+            href = anchor["href"].strip()
+            if not href or href.startswith("#") or PARTNER_LINK_SKIP_RE.search(href):
+                continue
+            full_url = urljoin(base_url, href).split("#")[0]
+            if full_url.rstrip("/") == base:
+                continue
+            # A partner's home page (saskagmatters.ca/) is never the
+            # program's page; its stray figures become bare-number funding.
+            if urlparse(full_url).path.strip("/") == "":
+                continue
+            return full_url
+    return None
