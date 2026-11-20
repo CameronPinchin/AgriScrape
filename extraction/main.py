@@ -13,13 +13,26 @@ import time
 from pathlib import Path
 
 from extraction.fetcher import fetch_document
-from extraction.field_extractor import extract_fields_from_document, merge_field_results, quality_flags
+from extraction.field_extractor import (
+    extract_fields_from_document,
+    fields_from_listing_card,
+    merge_field_results,
+    name_for_generic_page,
+    quality_flags,
+)
 from extraction.shared_guide import fields_for_program
 from common.idgen import canonicalize_url, generate_program_id
 from extraction.manifest_reader import get_programs, load_manifest
 from extraction.output_writer import write_csv, write_json, write_run_log, write_xlsx
 from extraction.pdf_parser import extract_pdf_text
-from extraction.subprogram_splitter import find_index_child_links, find_schedule_links, find_subpage_links, is_index_page
+from extraction.subprogram_splitter import (
+    PARTNER_POINTER_RE,
+    find_index_child_links,
+    find_partner_link,
+    find_schedule_links,
+    find_subpage_links,
+    is_index_page,
+)
 from extraction.validator import validate_record
 
 DELAY_BETWEEN_PROGRAMS_SECONDS = 0.5
@@ -131,6 +144,8 @@ def extract_one_document(url: str, name_hint: str = "") -> tuple[dict | None, st
 
 
 def build_record(province: str, program_id: str, source_url: str, merged: dict, parent_id: str | None = None) -> tuple[dict, float, list[str]]:
+    merged = dict(merged)
+    merged["program_name"] = name_for_generic_page(merged.get("program_name", ""), merged.get("description", ""), source_url)
     cleaned, confidence, issues = validate_record(merged)
 
     # QA layer: quality_flags inspects the *content* of each field for
@@ -163,36 +178,82 @@ def build_record(province: str, program_id: str, source_url: str, merged: dict, 
     return record, confidence, issues
 
 
+# Must contain triage's LISTING_CARD_MARKER ("from its listing card only").
+LISTING_CARD_FLAG = "description: from its listing card only (program page repeats the listing); verify details"
+
+
+DETAIL_FIELDS = ("eligibility_requirements", "financial_assistance", "eligible_expenses")
+
+
+def _empty_detail_count(fields: dict) -> int:
+    return sum(1 for f in DETAIL_FIELDS if not str(fields.get(f) or "").strip())
+
+
+def _norm(text: str) -> str:
+    return " ".join(str(text or "").split()).lower()
+
+
+def _echoes_listing(fields: dict, all_fields: list[dict], blurbs: list[str]) -> bool:
+    """True when a child page gave back the listing instead of its own
+    program: its description is the same as a sibling's, or it holds the
+    card text of two or more listed programs."""
+    desc = _norm(fields.get("description"))
+    if not desc:
+        return False
+    same = sum(1 for other in all_fields if other is not None and _norm(other.get("description")) == desc)
+    if same >= 2:
+        return True
+    hits = sum(1 for b in blurbs if b and _norm(b)[:120] in desc)
+    return hits >= 2
+
+
 def process_children(
     children: list[dict], province: str, parent_id: str, kind: str
 ) -> tuple[list[dict], list[dict]]:
     """Fetch + extract each child link as its own program record (one hop,
-    no further expansion)."""
+    no further expansion). For index pages, a child page that only repeats
+    the listing is rebuilt from its own card on the listing."""
     records: list[dict] = []
     log_entries: list[dict] = []
+    used = children[:MAX_CHILDREN_PER_PAGE]
 
-    for child in children[:MAX_CHILDREN_PER_PAGE]:
+    extracted: list[dict | None] = []
+    for child in used:
         child_url = child["url"]
         child_id = generate_program_id(province, child_url)
         print(f"  [{kind}] {child_id} <- {child_url}")
-
         fields, error, _ = extract_one_document(child_url)
         if fields is None:
             print(f"           ! child fetch/extract failed: {error}")
             log_entries.append({"id": child_id, "parent": parent_id, "stage": "child_fetch", "status": "failed", "error": error})
+        extracted.append(fields)
+        time.sleep(DELAY_BETWEEN_CHILD_FETCHES_SECONDS)
+
+    blurbs = [child.get("blurb", "") for child in used]
+    for child, fields in zip(used, extracted):
+        if fields is None:
             continue
+        child_url = child["url"]
+        child_id = generate_program_id(province, child_url)
+        from_card = False
+        if kind == "index" and child.get("blurb") and _echoes_listing(fields, extracted, blurbs):
+            fields = fields_from_listing_card(child.get("title", ""), child["blurb"])
+            from_card = True
+            print("           child page repeats the listing -- using its listing card text")
 
         merged = merge_field_results([fields], child.get("title", ""))
         record, confidence, issues = build_record(province, child_id, canonicalize_url(child_url), merged, parent_id=parent_id)
         records.append(record)
-        log_entries.append({
+        entry = {
             "id": child_id, "parent": parent_id, "stage": "complete", "status": "ok",
             "confidence": confidence, "issues": issues, "split_from": kind,
-        })
+        }
+        if from_card:
+            entry["from_listing_card"] = True
+            record.setdefault("quality_flags", []).append(LISTING_CARD_FLAG)
+        log_entries.append(entry)
         if issues:
             print(f"           issues: {'; '.join(issues)}")
-
-        time.sleep(DELAY_BETWEEN_CHILD_FETCHES_SECONDS)
 
     return records, log_entries
 
@@ -373,12 +434,39 @@ def process_program(program: dict) -> tuple[list[dict], list[dict]]:
         }]
 
     merged = merge_field_results(per_document_results, name_hint)
+
+    # POINTER PAGE: the province's page says a partner delivers the program
+    # and links to the partner's page, where the details are. Followed one
+    # hop, only when the result is still thin.
+    partner_url = None
+    if (primary_fetched is not None and not primary_fetched.error and primary_fetched.content_type == "html"
+            and primary_fetched.text and _empty_detail_count(merged) >= 2):
+        known = {d["url"].split("#")[0].rstrip("/") for d in documents_meta}
+        link = find_partner_link(primary_fetched.text, primary_url)
+        if link and link.rstrip("/") not in known:
+            fields, error, _ = extract_one_document(link, name_hint)
+            if fields is None:
+                print(f"           ! partner page failed: {link}: {error}")
+            else:
+                print(f"           pointer page -- adding partner page {link}")
+                partner_url = link
+                own = per_document_results[0]
+                if PARTNER_POINTER_RE.search(own.get("description") or ""):
+                    # "Administered by the Food Centre ... visit ..." is not a
+                    # description; let the partner page's intro replace it.
+                    per_document_results[0] = {**own, "description": ""}
+                per_document_results.append(fields)
+                documents_used += 1
+                merged = merge_field_results(per_document_results, name_hint)
+
     record, confidence, issues = build_record(province, program_id, program.get("canonical_url", ""), merged)
 
     log_entry = {
         "id": program_id, "stage": "complete", "status": "ok",
         "confidence": confidence, "issues": issues, "documents_used": documents_used,
     }
+    if partner_url:
+        log_entry["partner_page"] = partner_url
     if issues:
         print(f"           issues: {'; '.join(issues)}")
 

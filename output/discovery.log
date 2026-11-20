@@ -5345,3 +5345,902 @@
 2026-11-13 14:43:22 [INFO] manifest_discovery: Discovered 25 total candidate programs across all provinces
 2026-11-13 14:43:22 [INFO] manifest_discovery: 25 programs passed validation; 0 issue(s) logged
 2026-11-13 14:43:22 [INFO] manifest_discovery: Exported manifest with 25 programs to output/manifest.json
+2026-11-20 09:45:25 [INFO] manifest_discovery: Loaded 7 province configuration(s): ['AB', 'BC', 'NL', 'NS', 'ON', 'QC', 'SK']
+2026-11-20 09:45:25 [INFO] manifest_discovery: === Discovering: Alberta (AB) ===
+2026-11-20 09:45:25 [INFO] manifest_discovery: [entry] https://www.alberta.ca/sustainable-cap-programs
+2026-11-20 09:45:25 [INFO] manifest_discovery:   found 9 scored candidate links
+2026-11-20 09:45:26 [INFO] manifest_discovery: Total unique candidate programs: 9
+2026-11-20 09:45:26 [INFO] manifest_discovery: [program] ab-548959fe93 <- https://www.alberta.ca/emerging-opportunities-program
+2026-11-20 09:45:26 [INFO] manifest_discovery: [program] ab-61f6ffb9b6 <- https://www.alberta.ca/on-farm-value-added-program
+2026-11-20 09:45:38 [INFO] manifest_discovery: [program] ab-049f755371 <- https://www.alberta.ca/resiliency-and-public-trust-program
+2026-11-20 09:45:42 [INFO] manifest_discovery: [program] ab-6914eecfe0 <- https://www.alberta.ca/resilient-agricultural-landscape-program
+2026-11-20 09:45:52 [INFO] manifest_discovery: [program] ab-5044eb6600 <- https://www.alberta.ca/value-added-program
+2026-11-20 09:45:58 [INFO] manifest_discovery: [program] ab-2d8573c0e9 <- https://www.alberta.ca/water-program
+2026-11-20 09:46:00 [INFO] manifest_discovery: [program] ab-467ffa0ebd <- https://www.alberta.ca/growing-greenhouses-program
+2026-11-20 09:46:04 [INFO] manifest_discovery: [program] ab-edb0c39398 <- https://www.alberta.ca/on-farm-efficiency-program
+2026-11-20 09:46:13 [INFO] manifest_discovery: [program] ab-5c3f245c26 <- https://www.alberta.ca/veterinary-student-recruitment-and-retention-pilot-program
+2026-11-20 09:46:16 [INFO] manifest_discovery: === Discovering: British Columbia (BC) ===
+2026-11-20 09:46:16 [INFO] manifest_discovery: [entry] https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs
+2026-11-20 09:46:17 [INFO] manifest_discovery:   found 18 scored candidate links
+2026-11-20 09:46:17 [INFO] manifest_discovery: Total unique candidate programs: 18
+2026-11-20 09:46:17 [INFO] manifest_discovery: [program] bc-4cdc4d7b56 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-insurance-and-income-protection-programs/crop-loss-damage-due-to-wildlife
+2026-11-20 09:46:18 [INFO] manifest_discovery: [program] bc-cffe77d2c3 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-insurance-and-income-protection-programs
+2026-11-20 09:46:20 [INFO] manifest_discovery: [program] bc-a0c14d6c96 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-insurance-and-income-protection-programs/agristability
+2026-11-20 09:46:21 [INFO] manifest_discovery: [program] bc-7ef85315d7 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agri-business-planning-program
+2026-11-20 09:46:43 [INFO] manifest_discovery: [program] bc-72ccc7af45 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/land-matching
+2026-11-20 09:46:44 [INFO] manifest_discovery: [program] bc-b242d2a549 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/bc-indigenous-pathfinder-service
+2026-11-20 09:46:47 [INFO] manifest_discovery: [program] bc-9593ce822d <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/century-farm-awards
+2026-11-20 09:46:49 [INFO] manifest_discovery: [program] bc-c2d189a155 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/farm-specific-management-program-for-salmonella-dublin-in-bc-dairy-herds
+2026-11-20 09:46:53 [INFO] manifest_discovery: [program] bc-6025e24117 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/knowledge-transfer-events
+2026-11-20 09:47:04 [INFO] manifest_discovery: [program] bc-187e98de39 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/new-entrant-farm-business-accelerator-program
+2026-11-20 09:47:10 [INFO] manifest_discovery: [program] bc-6df848a221 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/premises-id
+2026-11-20 09:47:12 [INFO] manifest_discovery:   skip related doc: https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/food-safety/bcpid_faq.pdf classified as excluded type 'faq'
+2026-11-20 09:47:17 [INFO] manifest_discovery:   skip related doc: https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/food-safety/bcpid_-_beekeepers_faq.pdf classified as excluded type 'faq'
+2026-11-20 09:47:20 [INFO] manifest_discovery: [program] bc-393b37156a <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-insurance-and-income-protection-programs/redirect-production-insurance
+2026-11-20 09:47:21 [INFO] manifest_discovery: [program] bc-3ca98ae8be <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/regional-support-for-veterinary-services-for-food-animals
+2026-11-20 09:47:25 [INFO] manifest_discovery: [program] bc-53314394d2 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/agricultural-land-and-environment/strengthening-farming
+2026-11-20 09:47:29 [INFO] manifest_discovery: [program] bc-3c6d80b6c0 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/tree-fruit-climate-change-response-fund
+2026-11-20 09:47:32 [INFO] manifest_discovery: [program] bc-3af75ee004 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/veterinary-and-veterinary-technologists-locums-working-in-bc-food-animal-practices-pilot-program
+2026-11-20 09:47:37 [INFO] manifest_discovery: [program] bc-a61372830d <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/veterinary-and-veterinary-technologist-students-working-in-bc-food-animal-practices
+2026-11-20 09:47:41 [INFO] manifest_discovery: [program] bc-d144ccf6ae <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-policy-frameworks
+2026-11-20 09:47:42 [INFO] manifest_discovery: === Discovering: Newfoundland and Labrador (NL) ===
+2026-11-20 09:47:42 [INFO] manifest_discovery: [entry] https://www.gov.nl.ca/fal/programs-and-funding/programs/
+2026-11-20 09:47:43 [INFO] manifest_discovery:   found 19 scored candidate links
+2026-11-20 09:47:43 [INFO] manifest_discovery: [entry] https://www.gov.nl.ca/fal/sustainablecap/
+2026-11-20 09:47:44 [INFO] manifest_discovery:   found 12 scored candidate links
+2026-11-20 09:47:45 [INFO] manifest_discovery: Total unique candidate programs: 29
+2026-11-20 09:47:45 [INFO] manifest_discovery: [program] nl-7d1cfac695 <- https://www.gov.nl.ca/fal/
+2026-11-20 09:47:46 [INFO] manifest_discovery: [program] nl-dc3e26b171 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/ag-ind-facilitators/
+2026-11-20 09:47:48 [INFO] manifest_discovery: [program] nl-109f9e6cc3 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/research/
+2026-11-20 09:47:49 [INFO] manifest_discovery: [program] nl-d9dac101e2 <- https://www.gov.nl.ca/fal/public-education/agriculture/safety/
+2026-11-20 09:47:51 [INFO] manifest_discovery: [program] nl-9bb9117377 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/fbm/
+2026-11-20 09:48:05 [INFO] manifest_discovery: [program] nl-4ed7aafa8d <- https://www.gov.nl.ca/fal/programs-and-funding/programs/prodinsur/
+2026-11-20 09:48:20 [INFO] manifest_discovery: [program] nl-bfd863a10f <- https://www.gov.nl.ca/fal/programs-and-funding/programs/animals/livestock/insurance/
+2026-11-20 09:48:31 [INFO] manifest_discovery: [program] nl-98482e8d43 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/business-risk-management-programming/
+2026-11-20 09:48:32 [INFO] manifest_discovery: [program] nl-22b62b83e4 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/animals/
+2026-11-20 09:48:34 [INFO] manifest_discovery: [program] nl-327337b83f <- https://www.gov.nl.ca/fal/programs-and-funding/programs/apiculture/
+2026-11-20 09:48:37 [INFO] manifest_discovery: [program] nl-31a10fc5ec <- https://www.gov.nl.ca/fal/faa/agrifoods/land/
+2026-11-20 09:48:38 [INFO] manifest_discovery: [program] nl-5cb445ccab <- https://www.gov.nl.ca/fal/programs-and-funding/programs/plants/
+2026-11-20 09:48:40 [INFO] manifest_discovery: [program] nl-000ddc26c9 <- https://www.gov.nl.ca/fal/sustainablecap/
+2026-11-20 09:48:51 [WARNING] manifest_discovery:   fetch failed for https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Nov-2025.pdf: HTTP 404
+2026-11-20 09:48:58 [INFO] manifest_discovery: [program] nl-adf36d8f4a <- https://www.gov.nl.ca/fal/programs-and-funding/programs/limestone/
+2026-11-20 09:49:03 [WARNING] manifest_discovery:   fetch failed for https://www.gov.nl.ca/fal/files/agrifoods-ag-ind-facilitators-pdf-agricultural-industry-facilitators.pdf: HTTP 404
+2026-11-20 09:49:07 [INFO] manifest_discovery: [program] nl-b70a758273 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/provincial-vegetable-transplant-program/
+2026-11-20 09:49:10 [INFO] manifest_discovery: [program] nl-a224e2a97a <- https://www.gov.nl.ca/fal/files/2026-27-PAAP-Program-Guide-Final-.pdf
+2026-11-20 09:49:11 [INFO] manifest_discovery: [program] nl-d29d9dc254 <- https://www.gov.nl.ca/fal/files/2026-27-CGSP-Guide-Final.pdf
+2026-11-20 09:49:12 [INFO] manifest_discovery: [program] nl-4c7f8c2b55 <- https://www.gov.nl.ca/fal/files/Provincial-Farm-Equipment-Leasing-Program-Guide-2025_-002.pdf
+2026-11-20 09:49:13 [INFO] manifest_discovery: [program] nl-079259905d <- https://www.gov.nl.ca/fal/public-education/agriculture/safety/pid/
+2026-11-20 09:49:16 [INFO] manifest_discovery: [program] nl-74592a59e0 <- https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf
+2026-11-20 09:49:17 [INFO] manifest_discovery: [program] nl-b8cf487437 <- https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Feb-2026.pdf
+2026-11-20 09:49:19 [INFO] manifest_discovery: [program] nl-dbc780508a <- https://www.gov.nl.ca/fal/files/S-CAP-2.1-Agriculture-Research-Application-FINAL-Feb-2026.pdf
+2026-11-20 09:49:21 [INFO] manifest_discovery: [program] nl-53eb1e48f5 <- https://www.gov.nl.ca/fal/files/S-CAP-3.1-Agriculture-Marketing-Application-FINAL-Feb-2026.pdf
+2026-11-20 09:49:23 [INFO] manifest_discovery: [program] nl-f1c0c2d1b5 <- https://www.gov.nl.ca/fal/files/S-CAP-4.1-Agriculture-Growth-and-Secondary-Processing-Application-FINAL-Feb-2026.pdf
+2026-11-20 09:49:26 [INFO] manifest_discovery: [program] nl-de4e615094 <- https://www.gov.nl.ca/fal/files/S-CAP-5.1-Mitigating-Agricultural-Risks-Application-FINAL-Feb-2026.pdf
+2026-11-20 09:49:28 [INFO] manifest_discovery: [program] nl-7fde455c77 <- https://www.gov.nl.ca/fal/files/S-CAP-5.2-Advancing-Public-Trust-Application-FINAL-Feb-2026.pdf
+2026-11-20 09:49:30 [INFO] manifest_discovery: [program] nl-8b6fc71664 <- https://www.gov.nl.ca/fal/files/Indigenous-Agriculture-and-Food-Systems-January-2025.pdf
+2026-11-20 09:49:31 [INFO] manifest_discovery: [program] nl-b5c2290012 <- https://www.gov.nl.ca/fal/files/Resilient-Agricultural-Landscape-Program-Guide.pdf
+2026-11-20 09:49:32 [INFO] manifest_discovery: [program] nl-854e27999b <- https://www.gov.nl.ca/fal/files/2025-AgriRecovery-Forage-Assistance-Initiative-Guide.pdf
+2026-11-20 09:49:33 [INFO] manifest_discovery: === Discovering: Nova Scotia (NS) ===
+2026-11-20 09:49:33 [INFO] manifest_discovery: [entry] https://novascotia.ca/programs/
+2026-11-20 09:49:33 [INFO] manifest_discovery:   found 21 scored candidate links
+2026-11-20 09:49:33 [INFO] manifest_discovery: Total unique candidate programs: 21
+2026-11-20 09:49:33 [INFO] manifest_discovery: [program] ns-99842521fc <- https://novascotia.ca/programs/advancing-clean-technologies
+2026-11-20 09:49:35 [INFO] manifest_discovery: [program] ns-aefcbb3cf3 <- https://novascotia.ca/programs/agriculture-skills-student-bursary
+2026-11-20 09:49:38 [INFO] manifest_discovery: [program] ns-5531c70948 <- https://novascotia.ca/programs/agricultural-research-innovation
+2026-11-20 09:49:40 [INFO] manifest_discovery: [program] ns-eba4fb8182 <- https://novascotia.ca/programs/apiculture-sustainable-growth-health
+2026-11-20 09:49:42 [INFO] manifest_discovery: [program] ns-8313ae7de8 <- https://novascotia.ca/programs/drought-recovery-initiative
+2026-11-20 09:49:49 [INFO] manifest_discovery: [program] ns-c21cab9db4 <- https://novascotia.ca/programs/environmental-stewardship-and-climate-change
+2026-11-20 09:49:51 [INFO] manifest_discovery: [program] ns-03c873c9d8 <- https://novascotia.ca/programs/edia-agriculture-support-program
+2026-11-20 09:49:53 [INFO] manifest_discovery: [program] ns-0747523ef0 <- https://novascotia.ca/programs/edia-organizational-capacity-building
+2026-11-20 09:49:55 [INFO] manifest_discovery: [program] ns-aec7c9acaa <- https://novascotia.ca/programs/get-growing
+2026-11-20 09:49:57 [INFO] manifest_discovery: [program] ns-16bc24ccbe <- https://novascotia.ca/programs/limestone-trucking-assistance
+2026-11-20 09:49:58 [INFO] manifest_discovery: [program] ns-fa54d8da0c <- https://novascotia.ca/programs/market-opportunities-diversification
+2026-11-20 09:50:00 [INFO] manifest_discovery: [program] ns-e6757bdc33 <- https://novascotia.ca/programs/on-farm-resiliency-program
+2026-11-20 09:50:02 [INFO] manifest_discovery: [program] ns-31f9a71046 <- https://novascotia.ca/programs/on-farm-water-management
+2026-11-20 09:50:03 [INFO] manifest_discovery: [program] ns-7e47adf5be <- https://novascotia.ca/programs/organic-certification-rebate
+2026-11-20 09:50:07 [INFO] manifest_discovery: [program] ns-d64137c95c <- https://novascotia.ca/programs/planning-new-opportunities
+2026-11-20 09:50:09 [INFO] manifest_discovery: [program] ns-0095dda811 <- https://novascotia.ca/programs/plant-your-roots
+2026-11-20 09:50:13 [INFO] manifest_discovery: [program] ns-ef8f3c2af5 <- https://novascotia.ca/programs/resilient-agricultural-landscape
+2026-11-20 09:50:15 [INFO] manifest_discovery: [program] ns-95697be484 <- https://novascotia.ca/programs/technology-adoption
+2026-11-20 09:50:17 [INFO] manifest_discovery: [program] ns-e6a7dcc150 <- https://novascotia.ca/programs/speaker-series-assistance
+2026-11-20 09:50:22 [INFO] manifest_discovery: [program] ns-0c2f7280a4 <- https://novascotia.ca/programs/veterinary-student-placement-program
+2026-11-20 09:50:23 [INFO] manifest_discovery: [program] ns-23ae4547ab <- https://novascotia.ca/programs/wine-and-grape-industry-development
+2026-11-20 09:50:25 [INFO] manifest_discovery: === Discovering: Ontario (ON) ===
+2026-11-20 09:50:25 [INFO] manifest_discovery: [entry] https://www.ontario.ca/page/sustainable-canadian-agricultural-partnership
+2026-11-20 09:50:25 [INFO] manifest_discovery:   found 25 scored candidate links
+2026-11-20 09:50:26 [INFO] manifest_discovery: Total unique candidate programs: 25
+2026-11-20 09:50:26 [INFO] manifest_discovery: [program] on-bac10db8b5 <- https://www.ontario.ca/page/food-safety-and-growth-initiative-intake-2
+2026-11-20 09:50:28 [INFO] manifest_discovery: [program] on-702adee754 <- https://www.ontariosoilcrop.org/agricultural-stewardship-initiative/
+2026-11-20 09:50:32 [INFO] manifest_discovery: [program] on-906a3928cb <- https://www.ontario.ca/page/agricultural-workforce-equity-and-diversity-initiative
+2026-11-20 09:50:33 [INFO] manifest_discovery: [program] on-1728064721 <- https://www.ontario.ca/page/agri-food-energy-cost-savings-initiative
+2026-11-20 09:50:34 [INFO] manifest_discovery: [program] on-fa06490b8a <- https://adaptcouncil.org/program/atii
+2026-11-20 09:50:36 [INFO] manifest_discovery: [program] on-a83169cdc3 <- https://www.ontario.ca/document/biosecurity-enhancement-initiative-guidelines
+2026-11-20 09:50:37 [INFO] manifest_discovery: [program] on-83cb5d681c <- https://www.ontario.ca/page/cybersecurity-preparedness-initiative
+2026-11-20 09:50:38 [INFO] manifest_discovery: [program] on-8f03422ccd <- https://www.ontario.ca/page/dairy-processing-modernization-initiative-guidelines
+2026-11-20 09:50:39 [INFO] manifest_discovery: [program] on-97657e78d0 <- https://www.ontario.ca/page/food-safety-and-growth-initiative
+2026-11-20 09:50:40 [INFO] manifest_discovery: [program] on-bc40719510 <- https://www.ontario.ca/page/grow-ontario-market-initiative-guidelines
+2026-11-20 09:50:41 [INFO] manifest_discovery: [program] on-1866693aca <- https://www.agricorp.com/en-ca/Programs/growing-future-opportunities-initiative/Pages/Overview.aspx
+2026-11-20 09:50:45 [INFO] manifest_discovery: [program] on-cd369e6bf7 <- https://www.ontariosoilcrop.org/honey-bee-health-initiative/
+2026-11-20 09:50:47 [INFO] manifest_discovery: [program] on-581e7f5003 <- https://adaptcouncil.org/program/deadstock
+2026-11-20 09:50:49 [INFO] manifest_discovery: [program] on-b2f895058d <- https://www.ontario.ca/page/international-agri-food-workers-welcoming-communities-initiative
+2026-11-20 09:50:50 [INFO] manifest_discovery: [program] on-5a2dd0a94d <- https://www.ontario.ca/page/labour-force-management-strategies-initiative
+2026-11-20 09:50:53 [INFO] manifest_discovery: [program] on-8fb7652f75 <- https://www.ontariosoilcrop.org/maple-production-improvement-initiative/
+2026-11-20 09:50:55 [INFO] manifest_discovery: [program] on-6cf8acda5b <- https://www.ontario.ca/page/market-diversification-and-trade-resiliency-initiative
+2026-11-20 09:50:59 [INFO] manifest_discovery: [program] on-d1ac7e56a8 <- https://www.ontario.ca/page/meat-processors-capacity-improvement-initiative-guidelines
+2026-11-20 09:51:00 [INFO] manifest_discovery: [program] on-a6fdc150e5 <- https://www.ontario.ca/page/ontario-agri-food-research-initiative
+2026-11-20 09:51:03 [INFO] manifest_discovery: [program] on-3d1b915ad9 <- https://www.ontario.ca/page/promoting-agriculture-and-food-careers-initiative-guidelines
+2026-11-20 09:51:04 [INFO] manifest_discovery: [program] on-099ab30f24 <- https://www.ontariosoilcrop.org/resilient-agricultural-landscape-program/
+2026-11-20 09:51:06 [INFO] manifest_discovery: [program] on-7af06b575f <- https://conservationontario.ca/policy-priorities/resilient-agricultural-landscape-program
+2026-11-20 09:51:10 [INFO] manifest_discovery: [program] on-a853c23b7d <- https://www.ontario.ca/page/sowing-seeds-wellness-initiative-guidelines
+2026-11-20 09:51:12 [INFO] manifest_discovery: [program] on-700028d562 <- https://www.ontariosoilcrop.org/biosecurity-webinars/
+2026-11-20 09:51:14 [INFO] manifest_discovery: [program] on-e028d38152 <- https://www.ontario.ca/document/operational-document-related-sustainable-canadian-agricultural-partnership-federal
+2026-11-20 09:51:15 [INFO] manifest_discovery: === Discovering: Quebec (QC) ===
+2026-11-20 09:51:15 [INFO] manifest_discovery: [entry] https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere
+2026-11-20 09:51:15 [INFO] manifest_discovery:   found 25 scored candidate links
+2026-11-20 09:51:15 [INFO] manifest_discovery: Total unique candidate programs: 25
+2026-11-20 09:51:15 [INFO] manifest_discovery: [program] qc-47b590d4f9 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/prime-vert
+2026-11-20 09:51:17 [INFO] manifest_discovery: [program] qc-70dc034962 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-arterre-en-region
+2026-11-20 09:51:22 [INFO] manifest_discovery: [program] qc-605d419118 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-competitivite-secteur-agricole
+2026-11-20 09:51:23 [INFO] manifest_discovery: [program] qc-887a4e3346 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/expositions-agricoles
+2026-11-20 09:51:26 [INFO] manifest_discovery: [program] qc-956b7eb431 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-appui-developpement-agriculture-agroalimentaire-region
+2026-11-20 09:51:42 [INFO] manifest_discovery: [program] qc-b87f7f1cc6 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-developpement-territorial-sectoriel
+2026-11-20 09:51:52 [INFO] manifest_discovery: [program] qc-96af272c68 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-proximite
+2026-11-20 09:51:57 [INFO] manifest_discovery: [program] qc-2456e43f84 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-releve-agricole-entrepreneuriat
+2026-11-20 09:52:05 [INFO] manifest_discovery: [program] qc-c65378f405 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-productivite-vegetale
+2026-11-20 09:52:09 [INFO] manifest_discovery: [program] qc-49e311bd4a <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-retribution-pratiques-agroenvironnementales
+2026-11-20 09:52:10 [INFO] manifest_discovery: [program] qc-28b561f869 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/retribution-agroenvironnementale
+2026-11-20 09:52:13 [INFO] manifest_discovery: [program] qc-d08a9ef0d7 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-innovation-bioalimentaire
+2026-11-20 09:52:25 [INFO] manifest_discovery: [program] qc-dcb433a69f <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-agroperformance
+2026-11-20 09:52:33 [INFO] manifest_discovery: [program] qc-148dc31862 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-appui-lutte-contre-changements-climatiques-secteur-bioalimentaire
+2026-11-20 09:52:36 [INFO] manifest_discovery: [program] qc-f757226f40 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/agri-relance
+2026-11-20 09:52:37 [INFO] manifest_discovery: [program] qc-cbba974691 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-appellations-reservees-termes-valorisants
+2026-11-20 09:52:39 [INFO] manifest_discovery: [program] qc-2b8a8382b2 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-serres-grands-tunnels
+2026-11-20 09:52:41 [INFO] manifest_discovery: [program] qc-55d51dbc9f <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-services-conseils
+2026-11-20 09:52:44 [INFO] manifest_discovery: [program] qc-4bcbdfeec4 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/developpement-produits-bioalimentaires-nordiques
+2026-11-20 09:52:46 [INFO] manifest_discovery: [program] qc-5477643574 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-soutien-transition-pratiques-agroenvironnementales-zone-littorale-lac-saint-pierre
+2026-11-20 09:52:52 [INFO] manifest_discovery: [program] qc-5b55f10487 <- https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/aides-financieres/aide-financiere-transformation-distribution-alimentaires/soutien-exportations-bioalimentaires
+2026-11-20 09:52:52 [INFO] manifest_discovery: [program] qc-fd4a36d53b <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-stages-incitatifs-medecine-veterinaire-domaine-bioalimentaire
+2026-11-20 09:52:57 [INFO] manifest_discovery: [program] qc-0363b15e0d <- https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/aides-financieres/aide-financiere-transformation-distribution-alimentaires/programme-transformation-alimentaire
+2026-11-20 09:53:01 [INFO] manifest_discovery: [program] qc-41195cd8bf <- https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/aides-financieres/aide-financiere-transformation-distribution-alimentaires/soutien-individuel-acces-marches
+2026-11-20 09:53:01 [INFO] manifest_discovery: [program] qc-da004bbc25 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/sante-animale/services-veterinaires-milieu-agricole/programme-integre-sante-animale
+2026-11-20 09:53:04 [INFO] manifest_discovery: === Discovering: Saskatchewan (SK) ===
+2026-11-20 09:53:04 [INFO] manifest_discovery: [entry] https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers
+2026-11-20 09:53:04 [INFO] manifest_discovery:   found 11 scored candidate links
+2026-11-20 09:53:05 [INFO] manifest_discovery: [entry] https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations
+2026-11-20 09:53:05 [INFO] manifest_discovery:   found 9 scored candidate links
+2026-11-20 09:53:06 [INFO] manifest_discovery: Total unique candidate programs: 15
+2026-11-20 09:53:06 [INFO] manifest_discovery: [program] sk-2385c4a256 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/farm-and-ranch-water-infrastructure-program
+2026-11-20 09:53:07 [INFO] manifest_discovery: [program] sk-6cfc4942fe <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/irrigation-program
+2026-11-20 09:53:07 [INFO] manifest_discovery: [program] sk-3bd497bd42 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/resilient-agricultural-landscapes-program
+2026-11-20 09:53:08 [INFO] manifest_discovery: [program] sk-d649cafd15 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/crown-land-pasture-association-invasive-weed-program
+2026-11-20 09:53:09 [INFO] manifest_discovery: [program] sk-2d1669c8e1 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/livestock-facility-emission-program
+2026-11-20 09:53:10 [INFO] manifest_discovery: [program] sk-32dd76488a <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/animal-health-and-biosecurity-program
+2026-11-20 09:53:10 [INFO] manifest_discovery: [program] sk-b67aa44bfa <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/pest-biosecurity-program
+2026-11-20 09:53:11 [INFO] manifest_discovery: [program] sk-b3b548be28 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/agriculture-awareness-initiative-program
+2026-11-20 09:53:12 [INFO] manifest_discovery: [program] sk-3493d3b4c3 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/farm-safety-initiatives
+2026-11-20 09:53:13 [INFO] manifest_discovery: [program] sk-a2b6791bd7 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/agriculture-student-scholarship
+2026-11-20 09:53:14 [INFO] manifest_discovery: [program] sk-bcd92464cc <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/next-gen-agriculture-mentorship-program
+2026-11-20 09:53:14 [INFO] manifest_discovery: [program] sk-dfb716b86e <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/saskatchewan-lean-improvements-in-manufacturing
+2026-11-20 09:53:15 [INFO] manifest_discovery: [program] sk-6e59a27e6e <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/product-development
+2026-11-20 09:53:16 [INFO] manifest_discovery: [program] sk-f1dde1d720 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/disease-surveillance-and-management
+2026-11-20 09:53:17 [INFO] manifest_discovery: [program] sk-92f047c2d4 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/market-development-grant-funding
+2026-11-20 09:53:18 [INFO] manifest_discovery: Discovered 142 total candidate programs across all provinces
+2026-11-20 09:53:18 [INFO] manifest_discovery: 142 programs passed validation; 31 issue(s) logged
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ab-61f6ffb9b6] pruned_junk_url: https://www.alberta.ca/system/files/agi-scap-ofvap-terms-and-conditions.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ab-049f755371] duplicate document URL across programs: https://www.alberta.ca/system/files/custom_downloaded_images/agi-scap-travel-expense-policy.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ab-6914eecfe0] pruned_junk_url: https://www.alberta.ca/system/files/agi-ralp-terms-and-conditions.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ab-5044eb6600] duplicate document URL across programs: https://www.alberta.ca/system/files/custom_downloaded_images/agi-scap-travel-expense-policy.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ab-467ffa0ebd] pruned_junk_url: https://www.alberta.ca/system/files/agi-scap-ggp-terms-and-conditions.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ab-467ffa0ebd] duplicate document URL across programs: https://www.alberta.ca/system/files/custom_downloaded_images/agi-scap-travel-expense-policy.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ab-5c3f245c26] pruned_junk_url: https://www.alberta.ca/system/files/agi-scap-vsrrpp-terms-and-conditions.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [bc-187e98de39] pruned_junk_url: https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/programs/new-entrant-farm-business-accelerator-program/25-27_updated_nefba_program_guide_terms_and_conditions.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [bc-3ca98ae8be] duplicate document URL across programs: https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/services-policies-for-government/internal-corporate-services/finance-forms/fin-312-direct-deposit-application.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [bc-3c6d80b6c0] pruned_junk_url: https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/programs/tree-fruit-climate-change-response-fund/terms_and_conditions_2025_bc_treefruitclimatechangerespsonsefund.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [bc-a61372830d] duplicate document URL across programs: https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/programs/agribusiness-planning/direct_deposit_application.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [nl-000ddc26c9] pruned_dead: https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Nov-2025.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [nl-adf36d8f4a] pruned_dead: https://www.gov.nl.ca/fal/files/agrifoods-ag-ind-facilitators-pdf-agricultural-industry-facilitators.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [nl-74592a59e0] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [nl-b8cf487437] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [nl-dbc780508a] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-2.1-Agriculture-Research-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [nl-53eb1e48f5] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-3.1-Agriculture-Marketing-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [nl-f1c0c2d1b5] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-4.1-Agriculture-Growth-and-Secondary-Processing-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [nl-de4e615094] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-5.1-Mitigating-Agricultural-Risks-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [nl-7fde455c77] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-5.2-Advancing-Public-Trust-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [nl-8b6fc71664] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Indigenous-Agriculture-and-Food-Systems-January-2025.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [nl-b5c2290012] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Resilient-Agricultural-Landscape-Program-Guide.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [nl-854e27999b] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/2025-AgriRecovery-Forage-Assistance-Initiative-Guide.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ns-8313ae7de8] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ns-7e47adf5be] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ns-7e47adf5be] duplicate document URL across programs: https://novascotia.ca/agri/documents/program-funding-registration-farm.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ns-0095dda811] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ns-0095dda811] duplicate document URL across programs: https://novascotia.ca/agri/documents/program-funding-registration-farm.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ns-e6a7dcc150] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [ns-e6a7dcc150] duplicate document URL across programs: https://novascotia.ca/agri/documents/program-funding-registration-farm.pdf (dropped=False)
+2026-11-20 09:53:18 [WARNING] manifest_discovery:   [on-099ab30f24] duplicate document URL across programs: https://www.ontariosoilcrop.org/wp-content/uploads/2026/06/ASI-Intake4-_June-8-info-sessions-.pdf; duplicate document URL across programs: https://www.ontariosoilcrop.org/wp-content/uploads/2026/03/Advisor-Notice_LOS_Final_feb-13.26.pdf (dropped=False)
+2026-11-20 09:53:18 [INFO] manifest_discovery: Exported manifest with 142 programs to output/manifest.json
+2026-11-20 10:16:15 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['ON']
+2026-11-20 10:16:15 [INFO] manifest_discovery: === Discovering: Ontario (ON) ===
+2026-11-20 10:16:15 [INFO] manifest_discovery: [entry] https://www.ontario.ca/page/sustainable-canadian-agricultural-partnership
+2026-11-20 10:16:15 [INFO] manifest_discovery:   found 25 scored candidate links
+2026-11-20 10:16:16 [INFO] manifest_discovery: Total unique candidate programs: 25
+2026-11-20 10:16:16 [INFO] manifest_discovery: [program] on-bac10db8b5 <- https://www.ontario.ca/page/food-safety-and-growth-initiative-intake-2
+2026-11-20 10:16:18 [INFO] manifest_discovery: [program] on-702adee754 <- https://www.ontariosoilcrop.org/agricultural-stewardship-initiative/
+2026-11-20 10:16:22 [INFO] manifest_discovery: [program] on-906a3928cb <- https://www.ontario.ca/page/agricultural-workforce-equity-and-diversity-initiative
+2026-11-20 10:16:23 [INFO] manifest_discovery: [program] on-1728064721 <- https://www.ontario.ca/page/agri-food-energy-cost-savings-initiative
+2026-11-20 10:16:24 [INFO] manifest_discovery: [program] on-fa06490b8a <- https://adaptcouncil.org/program/atii
+2026-11-20 10:16:26 [INFO] manifest_discovery: [program] on-a83169cdc3 <- https://www.ontario.ca/document/biosecurity-enhancement-initiative-guidelines
+2026-11-20 10:16:27 [INFO] manifest_discovery: [program] on-83cb5d681c <- https://www.ontario.ca/page/cybersecurity-preparedness-initiative
+2026-11-20 10:16:29 [INFO] manifest_discovery: [program] on-8f03422ccd <- https://www.ontario.ca/page/dairy-processing-modernization-initiative-guidelines
+2026-11-20 10:16:30 [INFO] manifest_discovery: [program] on-97657e78d0 <- https://www.ontario.ca/page/food-safety-and-growth-initiative
+2026-11-20 10:16:31 [INFO] manifest_discovery: [program] on-bc40719510 <- https://www.ontario.ca/page/grow-ontario-market-initiative-guidelines
+2026-11-20 10:16:32 [INFO] manifest_discovery: [program] on-1866693aca <- https://www.agricorp.com/en-ca/Programs/growing-future-opportunities-initiative/Pages/Overview.aspx
+2026-11-20 10:16:35 [INFO] manifest_discovery: [program] on-cd369e6bf7 <- https://www.ontariosoilcrop.org/honey-bee-health-initiative/
+2026-11-20 10:16:37 [INFO] manifest_discovery: [program] on-581e7f5003 <- https://adaptcouncil.org/program/deadstock
+2026-11-20 10:16:38 [INFO] manifest_discovery: [program] on-b2f895058d <- https://www.ontario.ca/page/international-agri-food-workers-welcoming-communities-initiative
+2026-11-20 10:16:39 [INFO] manifest_discovery: [program] on-5a2dd0a94d <- https://www.ontario.ca/page/labour-force-management-strategies-initiative
+2026-11-20 10:16:42 [INFO] manifest_discovery: [program] on-8fb7652f75 <- https://www.ontariosoilcrop.org/maple-production-improvement-initiative/
+2026-11-20 10:16:44 [INFO] manifest_discovery: [program] on-6cf8acda5b <- https://www.ontario.ca/page/market-diversification-and-trade-resiliency-initiative
+2026-11-20 10:16:48 [INFO] manifest_discovery: [program] on-d1ac7e56a8 <- https://www.ontario.ca/page/meat-processors-capacity-improvement-initiative-guidelines
+2026-11-20 10:16:48 [INFO] manifest_discovery: [program] on-a6fdc150e5 <- https://www.ontario.ca/page/ontario-agri-food-research-initiative
+2026-11-20 10:16:52 [INFO] manifest_discovery: [program] on-3d1b915ad9 <- https://www.ontario.ca/page/promoting-agriculture-and-food-careers-initiative-guidelines
+2026-11-20 10:16:53 [INFO] manifest_discovery: [program] on-099ab30f24 <- https://www.ontariosoilcrop.org/resilient-agricultural-landscape-program/
+2026-11-20 10:16:56 [INFO] manifest_discovery: [program] on-7af06b575f <- https://conservationontario.ca/policy-priorities/resilient-agricultural-landscape-program
+2026-11-20 10:16:59 [INFO] manifest_discovery: [program] on-a853c23b7d <- https://www.ontario.ca/page/sowing-seeds-wellness-initiative-guidelines
+2026-11-20 10:17:00 [INFO] manifest_discovery: [program] on-700028d562 <- https://www.ontariosoilcrop.org/biosecurity-webinars/
+2026-11-20 10:17:02 [INFO] manifest_discovery: [program] on-e028d38152 <- https://www.ontario.ca/document/operational-document-related-sustainable-canadian-agricultural-partnership-federal
+2026-11-20 10:17:03 [INFO] manifest_discovery: Discovered 25 total candidate programs across all provinces
+2026-11-20 10:17:03 [INFO] manifest_discovery: 25 programs passed validation; 1 issue(s) logged
+2026-11-20 10:17:03 [WARNING] manifest_discovery:   [on-099ab30f24] duplicate document URL across programs: https://www.ontariosoilcrop.org/wp-content/uploads/2026/06/ASI-Intake4-_June-8-info-sessions-.pdf; duplicate document URL across programs: https://www.ontariosoilcrop.org/wp-content/uploads/2026/03/Advisor-Notice_LOS_Final_feb-13.26.pdf (dropped=False)
+2026-11-20 10:17:03 [INFO] manifest_discovery: Exported manifest with 25 programs to output/manifest.json
+2026-11-20 10:24:55 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['ON']
+2026-11-20 10:24:55 [INFO] manifest_discovery: === Discovering: Ontario (ON) ===
+2026-11-20 10:24:55 [INFO] manifest_discovery: [entry] https://www.ontario.ca/page/sustainable-canadian-agricultural-partnership
+2026-11-20 10:24:55 [INFO] manifest_discovery:   found 25 scored candidate links
+2026-11-20 10:24:56 [INFO] manifest_discovery: Total unique candidate programs: 25
+2026-11-20 10:24:56 [INFO] manifest_discovery: [program] on-bac10db8b5 <- https://www.ontario.ca/page/food-safety-and-growth-initiative-intake-2
+2026-11-20 10:24:58 [INFO] manifest_discovery: [program] on-702adee754 <- https://www.ontariosoilcrop.org/agricultural-stewardship-initiative/
+2026-11-20 10:25:01 [INFO] manifest_discovery: [program] on-906a3928cb <- https://www.ontario.ca/page/agricultural-workforce-equity-and-diversity-initiative
+2026-11-20 10:25:03 [INFO] manifest_discovery: [program] on-1728064721 <- https://www.ontario.ca/page/agri-food-energy-cost-savings-initiative
+2026-11-20 10:25:04 [INFO] manifest_discovery: [program] on-fa06490b8a <- https://adaptcouncil.org/program/atii
+2026-11-20 10:25:05 [INFO] manifest_discovery: [program] on-a83169cdc3 <- https://www.ontario.ca/document/biosecurity-enhancement-initiative-guidelines
+2026-11-20 10:25:06 [INFO] manifest_discovery: [program] on-83cb5d681c <- https://www.ontario.ca/page/cybersecurity-preparedness-initiative
+2026-11-20 10:25:07 [INFO] manifest_discovery: [program] on-8f03422ccd <- https://www.ontario.ca/page/dairy-processing-modernization-initiative-guidelines
+2026-11-20 10:25:08 [INFO] manifest_discovery: [program] on-97657e78d0 <- https://www.ontario.ca/page/food-safety-and-growth-initiative
+2026-11-20 10:25:09 [INFO] manifest_discovery: [program] on-bc40719510 <- https://www.ontario.ca/page/grow-ontario-market-initiative-guidelines
+2026-11-20 10:25:10 [INFO] manifest_discovery: [program] on-1866693aca <- https://www.agricorp.com/en-ca/Programs/growing-future-opportunities-initiative/Pages/Overview.aspx
+2026-11-20 10:25:13 [INFO] manifest_discovery: [program] on-cd369e6bf7 <- https://www.ontariosoilcrop.org/honey-bee-health-initiative/
+2026-11-20 10:25:15 [INFO] manifest_discovery: [program] on-581e7f5003 <- https://adaptcouncil.org/program/deadstock
+2026-11-20 10:25:16 [INFO] manifest_discovery: [program] on-b2f895058d <- https://www.ontario.ca/page/international-agri-food-workers-welcoming-communities-initiative
+2026-11-20 10:25:17 [INFO] manifest_discovery: [program] on-5a2dd0a94d <- https://www.ontario.ca/page/labour-force-management-strategies-initiative
+2026-11-20 10:25:20 [INFO] manifest_discovery: [program] on-8fb7652f75 <- https://www.ontariosoilcrop.org/maple-production-improvement-initiative/
+2026-11-20 10:25:22 [INFO] manifest_discovery: [program] on-6cf8acda5b <- https://www.ontario.ca/page/market-diversification-and-trade-resiliency-initiative
+2026-11-20 10:25:26 [INFO] manifest_discovery: [program] on-d1ac7e56a8 <- https://www.ontario.ca/page/meat-processors-capacity-improvement-initiative-guidelines
+2026-11-20 10:25:27 [INFO] manifest_discovery: [program] on-a6fdc150e5 <- https://www.ontario.ca/page/ontario-agri-food-research-initiative
+2026-11-20 10:25:30 [INFO] manifest_discovery: [program] on-3d1b915ad9 <- https://www.ontario.ca/page/promoting-agriculture-and-food-careers-initiative-guidelines
+2026-11-20 10:25:30 [INFO] manifest_discovery: [program] on-099ab30f24 <- https://www.ontariosoilcrop.org/resilient-agricultural-landscape-program/
+2026-11-20 10:25:33 [INFO] manifest_discovery: [program] on-7af06b575f <- https://conservationontario.ca/policy-priorities/resilient-agricultural-landscape-program
+2026-11-20 10:25:36 [INFO] manifest_discovery: [program] on-a853c23b7d <- https://www.ontario.ca/page/sowing-seeds-wellness-initiative-guidelines
+2026-11-20 10:25:38 [INFO] manifest_discovery: [program] on-700028d562 <- https://www.ontariosoilcrop.org/biosecurity-webinars/
+2026-11-20 10:25:39 [INFO] manifest_discovery: [program] on-e028d38152 <- https://www.ontario.ca/document/operational-document-related-sustainable-canadian-agricultural-partnership-federal
+2026-11-20 10:25:40 [INFO] manifest_discovery: Discovered 25 total candidate programs across all provinces
+2026-11-20 10:25:40 [INFO] manifest_discovery: 25 programs passed validation; 1 issue(s) logged
+2026-11-20 10:25:40 [WARNING] manifest_discovery:   [on-099ab30f24] duplicate document URL across programs: https://www.ontariosoilcrop.org/wp-content/uploads/2026/06/ASI-Intake4-_June-8-info-sessions-.pdf; duplicate document URL across programs: https://www.ontariosoilcrop.org/wp-content/uploads/2026/03/Advisor-Notice_LOS_Final_feb-13.26.pdf (dropped=False)
+2026-11-20 10:25:40 [INFO] manifest_discovery: Exported manifest with 25 programs to output/manifest.json
+2026-11-20 10:31:07 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['ON']
+2026-11-20 10:31:07 [INFO] manifest_discovery: === Discovering: Ontario (ON) ===
+2026-11-20 10:31:07 [INFO] manifest_discovery: [entry] https://www.ontario.ca/page/sustainable-canadian-agricultural-partnership
+2026-11-20 10:31:07 [INFO] manifest_discovery:   found 25 scored candidate links
+2026-11-20 10:31:07 [INFO] manifest_discovery: Total unique candidate programs: 25
+2026-11-20 10:31:07 [INFO] manifest_discovery: [program] on-bac10db8b5 <- https://www.ontario.ca/page/food-safety-and-growth-initiative-intake-2
+2026-11-20 10:31:10 [INFO] manifest_discovery: [program] on-702adee754 <- https://www.ontariosoilcrop.org/agricultural-stewardship-initiative/
+2026-11-20 10:31:14 [INFO] manifest_discovery: [program] on-906a3928cb <- https://www.ontario.ca/page/agricultural-workforce-equity-and-diversity-initiative
+2026-11-20 10:31:15 [INFO] manifest_discovery: [program] on-1728064721 <- https://www.ontario.ca/page/agri-food-energy-cost-savings-initiative
+2026-11-20 10:31:16 [INFO] manifest_discovery: [program] on-fa06490b8a <- https://adaptcouncil.org/program/atii
+2026-11-20 10:31:18 [INFO] manifest_discovery: [program] on-a83169cdc3 <- https://www.ontario.ca/document/biosecurity-enhancement-initiative-guidelines
+2026-11-20 10:31:18 [INFO] manifest_discovery: [program] on-83cb5d681c <- https://www.ontario.ca/page/cybersecurity-preparedness-initiative
+2026-11-20 10:31:20 [INFO] manifest_discovery: [program] on-8f03422ccd <- https://www.ontario.ca/page/dairy-processing-modernization-initiative-guidelines
+2026-11-20 10:31:21 [INFO] manifest_discovery: [program] on-97657e78d0 <- https://www.ontario.ca/page/food-safety-and-growth-initiative
+2026-11-20 10:31:22 [INFO] manifest_discovery: [program] on-bc40719510 <- https://www.ontario.ca/page/grow-ontario-market-initiative-guidelines
+2026-11-20 10:31:23 [INFO] manifest_discovery: [program] on-1866693aca <- https://www.agricorp.com/en-ca/Programs/growing-future-opportunities-initiative/Pages/Overview.aspx
+2026-11-20 10:31:27 [INFO] manifest_discovery: [program] on-cd369e6bf7 <- https://www.ontariosoilcrop.org/honey-bee-health-initiative/
+2026-11-20 10:31:29 [INFO] manifest_discovery: [program] on-581e7f5003 <- https://adaptcouncil.org/program/deadstock
+2026-11-20 10:31:29 [INFO] manifest_discovery: [program] on-b2f895058d <- https://www.ontario.ca/page/international-agri-food-workers-welcoming-communities-initiative
+2026-11-20 10:31:31 [INFO] manifest_discovery: [program] on-5a2dd0a94d <- https://www.ontario.ca/page/labour-force-management-strategies-initiative
+2026-11-20 10:31:34 [INFO] manifest_discovery: [program] on-8fb7652f75 <- https://www.ontariosoilcrop.org/maple-production-improvement-initiative/
+2026-11-20 10:31:36 [INFO] manifest_discovery: [program] on-6cf8acda5b <- https://www.ontario.ca/page/market-diversification-and-trade-resiliency-initiative
+2026-11-20 10:31:39 [INFO] manifest_discovery: [program] on-d1ac7e56a8 <- https://www.ontario.ca/page/meat-processors-capacity-improvement-initiative-guidelines
+2026-11-20 10:31:40 [INFO] manifest_discovery: [program] on-a6fdc150e5 <- https://www.ontario.ca/page/ontario-agri-food-research-initiative
+2026-11-20 10:31:43 [INFO] manifest_discovery: [program] on-3d1b915ad9 <- https://www.ontario.ca/page/promoting-agriculture-and-food-careers-initiative-guidelines
+2026-11-20 10:31:44 [INFO] manifest_discovery: [program] on-099ab30f24 <- https://www.ontariosoilcrop.org/resilient-agricultural-landscape-program/
+2026-11-20 10:31:47 [INFO] manifest_discovery: [program] on-7af06b575f <- https://conservationontario.ca/policy-priorities/resilient-agricultural-landscape-program
+2026-11-20 10:31:50 [INFO] manifest_discovery: [program] on-a853c23b7d <- https://www.ontario.ca/page/sowing-seeds-wellness-initiative-guidelines
+2026-11-20 10:31:51 [INFO] manifest_discovery: [program] on-700028d562 <- https://www.ontariosoilcrop.org/biosecurity-webinars/
+2026-11-20 10:31:53 [INFO] manifest_discovery: [program] on-e028d38152 <- https://www.ontario.ca/document/operational-document-related-sustainable-canadian-agricultural-partnership-federal
+2026-11-20 10:31:53 [INFO] manifest_discovery: Discovered 25 total candidate programs across all provinces
+2026-11-20 10:31:53 [INFO] manifest_discovery: 25 programs passed validation; 1 issue(s) logged
+2026-11-20 10:31:53 [WARNING] manifest_discovery:   [on-099ab30f24] duplicate document URL across programs: https://www.ontariosoilcrop.org/wp-content/uploads/2026/06/ASI-Intake4-_June-8-info-sessions-.pdf; duplicate document URL across programs: https://www.ontariosoilcrop.org/wp-content/uploads/2026/03/Advisor-Notice_LOS_Final_feb-13.26.pdf (dropped=False)
+2026-11-20 10:31:53 [INFO] manifest_discovery: Exported manifest with 25 programs to output/manifest.json
+2026-11-20 10:39:42 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['ON']
+2026-11-20 10:39:42 [INFO] manifest_discovery: === Discovering: Ontario (ON) ===
+2026-11-20 10:39:42 [INFO] manifest_discovery: [entry] https://www.ontario.ca/page/sustainable-canadian-agricultural-partnership
+2026-11-20 10:39:43 [INFO] manifest_discovery:   found 25 scored candidate links
+2026-11-20 10:39:43 [INFO] manifest_discovery: Total unique candidate programs: 25
+2026-11-20 10:39:43 [INFO] manifest_discovery: [program] on-bac10db8b5 <- https://www.ontario.ca/page/food-safety-and-growth-initiative-intake-2
+2026-11-20 10:39:46 [INFO] manifest_discovery: [program] on-702adee754 <- https://www.ontariosoilcrop.org/agricultural-stewardship-initiative/
+2026-11-20 10:39:49 [INFO] manifest_discovery: [program] on-906a3928cb <- https://www.ontario.ca/page/agricultural-workforce-equity-and-diversity-initiative
+2026-11-20 10:39:51 [INFO] manifest_discovery: [program] on-1728064721 <- https://www.ontario.ca/page/agri-food-energy-cost-savings-initiative
+2026-11-20 10:39:51 [INFO] manifest_discovery: [program] on-fa06490b8a <- https://adaptcouncil.org/program/atii
+2026-11-20 10:39:58 [INFO] manifest_discovery: [program] on-a83169cdc3 <- https://www.ontario.ca/document/biosecurity-enhancement-initiative-guidelines
+2026-11-20 10:39:58 [INFO] manifest_discovery: [program] on-83cb5d681c <- https://www.ontario.ca/page/cybersecurity-preparedness-initiative
+2026-11-20 10:40:00 [INFO] manifest_discovery: [program] on-8f03422ccd <- https://www.ontario.ca/page/dairy-processing-modernization-initiative-guidelines
+2026-11-20 10:40:00 [INFO] manifest_discovery: [program] on-97657e78d0 <- https://www.ontario.ca/page/food-safety-and-growth-initiative
+2026-11-20 10:40:02 [INFO] manifest_discovery: [program] on-bc40719510 <- https://www.ontario.ca/page/grow-ontario-market-initiative-guidelines
+2026-11-20 10:40:03 [INFO] manifest_discovery: [program] on-1866693aca <- https://www.agricorp.com/en-ca/Programs/growing-future-opportunities-initiative/Pages/Overview.aspx
+2026-11-20 10:40:06 [INFO] manifest_discovery: [program] on-cd369e6bf7 <- https://www.ontariosoilcrop.org/honey-bee-health-initiative/
+2026-11-20 10:40:08 [INFO] manifest_discovery: [program] on-581e7f5003 <- https://adaptcouncil.org/program/deadstock
+2026-11-20 10:40:09 [INFO] manifest_discovery: [program] on-b2f895058d <- https://www.ontario.ca/page/international-agri-food-workers-welcoming-communities-initiative
+2026-11-20 10:40:10 [INFO] manifest_discovery: [program] on-5a2dd0a94d <- https://www.ontario.ca/page/labour-force-management-strategies-initiative
+2026-11-20 10:40:13 [INFO] manifest_discovery: [program] on-8fb7652f75 <- https://www.ontariosoilcrop.org/maple-production-improvement-initiative/
+2026-11-20 10:40:15 [INFO] manifest_discovery: [program] on-6cf8acda5b <- https://www.ontario.ca/page/market-diversification-and-trade-resiliency-initiative
+2026-11-20 10:40:19 [INFO] manifest_discovery: [program] on-d1ac7e56a8 <- https://www.ontario.ca/page/meat-processors-capacity-improvement-initiative-guidelines
+2026-11-20 10:40:20 [INFO] manifest_discovery: [program] on-a6fdc150e5 <- https://www.ontario.ca/page/ontario-agri-food-research-initiative
+2026-11-20 10:40:23 [INFO] manifest_discovery: [program] on-3d1b915ad9 <- https://www.ontario.ca/page/promoting-agriculture-and-food-careers-initiative-guidelines
+2026-11-20 10:40:23 [INFO] manifest_discovery: [program] on-099ab30f24 <- https://www.ontariosoilcrop.org/resilient-agricultural-landscape-program/
+2026-11-20 10:40:26 [INFO] manifest_discovery: [program] on-7af06b575f <- https://conservationontario.ca/policy-priorities/resilient-agricultural-landscape-program
+2026-11-20 10:40:29 [INFO] manifest_discovery: [program] on-a853c23b7d <- https://www.ontario.ca/page/sowing-seeds-wellness-initiative-guidelines
+2026-11-20 10:40:31 [INFO] manifest_discovery: [program] on-700028d562 <- https://www.ontariosoilcrop.org/biosecurity-webinars/
+2026-11-20 10:40:32 [INFO] manifest_discovery: [program] on-e028d38152 <- https://www.ontario.ca/document/operational-document-related-sustainable-canadian-agricultural-partnership-federal
+2026-11-20 10:40:33 [INFO] manifest_discovery: Discovered 25 total candidate programs across all provinces
+2026-11-20 10:40:33 [INFO] manifest_discovery: 25 programs passed validation; 1 issue(s) logged
+2026-11-20 10:40:33 [WARNING] manifest_discovery:   [on-099ab30f24] duplicate document URL across programs: https://www.ontariosoilcrop.org/wp-content/uploads/2026/06/ASI-Intake4-_June-8-info-sessions-.pdf; duplicate document URL across programs: https://www.ontariosoilcrop.org/wp-content/uploads/2026/03/Advisor-Notice_LOS_Final_feb-13.26.pdf (dropped=False)
+2026-11-20 10:40:33 [INFO] manifest_discovery: Exported manifest with 25 programs to output/manifest.json
+2026-11-20 10:43:27 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['SK']
+2026-11-20 10:43:27 [INFO] manifest_discovery: === Discovering: Saskatchewan (SK) ===
+2026-11-20 10:43:27 [INFO] manifest_discovery: [entry] https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers
+2026-11-20 10:43:27 [INFO] manifest_discovery:   found 11 scored candidate links
+2026-11-20 10:43:28 [INFO] manifest_discovery: [entry] https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations
+2026-11-20 10:43:28 [INFO] manifest_discovery:   found 9 scored candidate links
+2026-11-20 10:43:28 [INFO] manifest_discovery: Total unique candidate programs: 15
+2026-11-20 10:43:28 [INFO] manifest_discovery: [program] sk-2385c4a256 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/farm-and-ranch-water-infrastructure-program
+2026-11-20 10:43:29 [INFO] manifest_discovery: [program] sk-6cfc4942fe <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/irrigation-program
+2026-11-20 10:43:30 [INFO] manifest_discovery: [program] sk-3bd497bd42 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/resilient-agricultural-landscapes-program
+2026-11-20 10:43:31 [INFO] manifest_discovery: [program] sk-d649cafd15 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/crown-land-pasture-association-invasive-weed-program
+2026-11-20 10:43:31 [INFO] manifest_discovery: [program] sk-2d1669c8e1 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/livestock-facility-emission-program
+2026-11-20 10:43:32 [INFO] manifest_discovery: [program] sk-32dd76488a <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/animal-health-and-biosecurity-program
+2026-11-20 10:43:33 [INFO] manifest_discovery: [program] sk-b67aa44bfa <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/pest-biosecurity-program
+2026-11-20 10:43:34 [INFO] manifest_discovery: [program] sk-b3b548be28 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/agriculture-awareness-initiative-program
+2026-11-20 10:43:35 [INFO] manifest_discovery: [program] sk-3493d3b4c3 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/farm-safety-initiatives
+2026-11-20 10:43:36 [INFO] manifest_discovery: [program] sk-a2b6791bd7 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/agriculture-student-scholarship
+2026-11-20 10:43:36 [INFO] manifest_discovery: [program] sk-bcd92464cc <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/next-gen-agriculture-mentorship-program
+2026-11-20 10:43:37 [INFO] manifest_discovery: [program] sk-dfb716b86e <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/saskatchewan-lean-improvements-in-manufacturing
+2026-11-20 10:43:38 [INFO] manifest_discovery: [program] sk-6e59a27e6e <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/product-development
+2026-11-20 10:43:39 [INFO] manifest_discovery: [program] sk-f1dde1d720 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/disease-surveillance-and-management
+2026-11-20 10:43:39 [INFO] manifest_discovery: [program] sk-92f047c2d4 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/market-development-grant-funding
+2026-11-20 10:43:40 [INFO] manifest_discovery: Discovered 15 total candidate programs across all provinces
+2026-11-20 10:43:40 [INFO] manifest_discovery: 15 programs passed validation; 0 issue(s) logged
+2026-11-20 10:43:40 [INFO] manifest_discovery: Exported manifest with 15 programs to output/manifest.json
+2026-11-20 10:47:37 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['SK']
+2026-11-20 10:47:37 [INFO] manifest_discovery: === Discovering: Saskatchewan (SK) ===
+2026-11-20 10:47:37 [INFO] manifest_discovery: [entry] https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers
+2026-11-20 10:47:37 [INFO] manifest_discovery:   found 11 scored candidate links
+2026-11-20 10:47:37 [INFO] manifest_discovery: [entry] https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations
+2026-11-20 10:47:38 [INFO] manifest_discovery:   found 9 scored candidate links
+2026-11-20 10:47:38 [INFO] manifest_discovery: Total unique candidate programs: 15
+2026-11-20 10:47:38 [INFO] manifest_discovery: [program] sk-2385c4a256 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/farm-and-ranch-water-infrastructure-program
+2026-11-20 10:47:39 [INFO] manifest_discovery: [program] sk-6cfc4942fe <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/irrigation-program
+2026-11-20 10:47:40 [INFO] manifest_discovery: [program] sk-3bd497bd42 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/resilient-agricultural-landscapes-program
+2026-11-20 10:47:40 [INFO] manifest_discovery: [program] sk-d649cafd15 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/crown-land-pasture-association-invasive-weed-program
+2026-11-20 10:47:41 [INFO] manifest_discovery: [program] sk-2d1669c8e1 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/livestock-facility-emission-program
+2026-11-20 10:47:42 [INFO] manifest_discovery: [program] sk-32dd76488a <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/animal-health-and-biosecurity-program
+2026-11-20 10:47:43 [INFO] manifest_discovery: [program] sk-b67aa44bfa <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/pest-biosecurity-program
+2026-11-20 10:47:44 [INFO] manifest_discovery: [program] sk-b3b548be28 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/agriculture-awareness-initiative-program
+2026-11-20 10:47:44 [INFO] manifest_discovery: [program] sk-3493d3b4c3 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/farm-safety-initiatives
+2026-11-20 10:47:45 [INFO] manifest_discovery: [program] sk-a2b6791bd7 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/agriculture-student-scholarship
+2026-11-20 10:47:46 [INFO] manifest_discovery: [program] sk-bcd92464cc <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/next-gen-agriculture-mentorship-program
+2026-11-20 10:47:47 [INFO] manifest_discovery: [program] sk-dfb716b86e <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/saskatchewan-lean-improvements-in-manufacturing
+2026-11-20 10:47:47 [INFO] manifest_discovery: [program] sk-6e59a27e6e <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/product-development
+2026-11-20 10:47:48 [INFO] manifest_discovery: [program] sk-f1dde1d720 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/disease-surveillance-and-management
+2026-11-20 10:47:49 [INFO] manifest_discovery: [program] sk-92f047c2d4 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/market-development-grant-funding
+2026-11-20 10:47:50 [INFO] manifest_discovery: Discovered 15 total candidate programs across all provinces
+2026-11-20 10:47:50 [INFO] manifest_discovery: 15 programs passed validation; 0 issue(s) logged
+2026-11-20 10:47:50 [INFO] manifest_discovery: Exported manifest with 15 programs to output/manifest.json
+2026-11-20 11:12:47 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['SK']
+2026-11-20 11:12:47 [INFO] manifest_discovery: === Discovering: Saskatchewan (SK) ===
+2026-11-20 11:12:47 [INFO] manifest_discovery: [entry] https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers
+2026-11-20 11:12:48 [INFO] manifest_discovery:   found 11 scored candidate links
+2026-11-20 11:12:48 [INFO] manifest_discovery: [entry] https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations
+2026-11-20 11:12:48 [INFO] manifest_discovery:   found 9 scored candidate links
+2026-11-20 11:12:49 [INFO] manifest_discovery: Total unique candidate programs: 15
+2026-11-20 11:12:49 [INFO] manifest_discovery: [program] sk-2385c4a256 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/farm-and-ranch-water-infrastructure-program
+2026-11-20 11:12:50 [INFO] manifest_discovery: [program] sk-6cfc4942fe <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/irrigation-program
+2026-11-20 11:12:50 [INFO] manifest_discovery: [program] sk-3bd497bd42 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/resilient-agricultural-landscapes-program
+2026-11-20 11:12:51 [INFO] manifest_discovery: [program] sk-d649cafd15 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/crown-land-pasture-association-invasive-weed-program
+2026-11-20 11:12:52 [INFO] manifest_discovery: [program] sk-2d1669c8e1 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/livestock-facility-emission-program
+2026-11-20 11:12:53 [INFO] manifest_discovery: [program] sk-32dd76488a <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/animal-health-and-biosecurity-program
+2026-11-20 11:12:53 [INFO] manifest_discovery: [program] sk-b67aa44bfa <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/pest-biosecurity-program
+2026-11-20 11:12:54 [INFO] manifest_discovery: [program] sk-b3b548be28 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/agriculture-awareness-initiative-program
+2026-11-20 11:12:55 [INFO] manifest_discovery: [program] sk-3493d3b4c3 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/farm-safety-initiatives
+2026-11-20 11:12:56 [INFO] manifest_discovery: [program] sk-a2b6791bd7 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/agriculture-student-scholarship
+2026-11-20 11:12:56 [INFO] manifest_discovery: [program] sk-bcd92464cc <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-farmers-and-ranchers/next-gen-agriculture-mentorship-program
+2026-11-20 11:12:57 [INFO] manifest_discovery: [program] sk-dfb716b86e <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/saskatchewan-lean-improvements-in-manufacturing
+2026-11-20 11:12:58 [INFO] manifest_discovery: [program] sk-6e59a27e6e <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/product-development
+2026-11-20 11:12:59 [INFO] manifest_discovery: [program] sk-f1dde1d720 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/disease-surveillance-and-management
+2026-11-20 11:12:59 [INFO] manifest_discovery: [program] sk-92f047c2d4 <- https://www.saskatchewan.ca/business/agriculture-natural-resources-and-industry/agribusiness-farmers-and-ranchers/sustainable-canadian-agricultural-partnership/programs-for-agri-businesses-or-industry-organizations/market-development-grant-funding
+2026-11-20 11:13:00 [INFO] manifest_discovery: Discovered 15 total candidate programs across all provinces
+2026-11-20 11:13:00 [INFO] manifest_discovery: 15 programs passed validation; 0 issue(s) logged
+2026-11-20 11:13:00 [INFO] manifest_discovery: Exported manifest with 15 programs to output/manifest.json
+2026-11-20 11:15:21 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['NL']
+2026-11-20 11:15:21 [INFO] manifest_discovery: === Discovering: Newfoundland and Labrador (NL) ===
+2026-11-20 11:15:21 [INFO] manifest_discovery: [entry] https://www.gov.nl.ca/fal/programs-and-funding/programs/
+2026-11-20 11:15:23 [INFO] manifest_discovery:   found 19 scored candidate links
+2026-11-20 11:15:23 [INFO] manifest_discovery: [entry] https://www.gov.nl.ca/fal/sustainablecap/
+2026-11-20 11:15:24 [INFO] manifest_discovery:   found 12 scored candidate links
+2026-11-20 11:15:25 [INFO] manifest_discovery: Total unique candidate programs: 29
+2026-11-20 11:15:25 [INFO] manifest_discovery: [program] nl-7d1cfac695 <- https://www.gov.nl.ca/fal/
+2026-11-20 11:15:26 [INFO] manifest_discovery: [program] nl-dc3e26b171 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/ag-ind-facilitators/
+2026-11-20 11:15:28 [INFO] manifest_discovery: [program] nl-109f9e6cc3 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/research/
+2026-11-20 11:15:29 [INFO] manifest_discovery: [program] nl-d9dac101e2 <- https://www.gov.nl.ca/fal/public-education/agriculture/safety/
+2026-11-20 11:15:31 [INFO] manifest_discovery: [program] nl-9bb9117377 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/fbm/
+2026-11-20 11:15:44 [INFO] manifest_discovery: [program] nl-4ed7aafa8d <- https://www.gov.nl.ca/fal/programs-and-funding/programs/prodinsur/
+2026-11-20 11:15:59 [INFO] manifest_discovery: [program] nl-bfd863a10f <- https://www.gov.nl.ca/fal/programs-and-funding/programs/animals/livestock/insurance/
+2026-11-20 11:16:09 [INFO] manifest_discovery: [program] nl-98482e8d43 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/business-risk-management-programming/
+2026-11-20 11:16:10 [INFO] manifest_discovery: [program] nl-22b62b83e4 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/animals/
+2026-11-20 11:16:12 [INFO] manifest_discovery: [program] nl-327337b83f <- https://www.gov.nl.ca/fal/programs-and-funding/programs/apiculture/
+2026-11-20 11:16:15 [INFO] manifest_discovery: [program] nl-31a10fc5ec <- https://www.gov.nl.ca/fal/faa/agrifoods/land/
+2026-11-20 11:16:16 [INFO] manifest_discovery: [program] nl-5cb445ccab <- https://www.gov.nl.ca/fal/programs-and-funding/programs/plants/
+2026-11-20 11:16:18 [INFO] manifest_discovery: [program] nl-000ddc26c9 <- https://www.gov.nl.ca/fal/sustainablecap/
+2026-11-20 11:16:30 [WARNING] manifest_discovery:   fetch failed for https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Nov-2025.pdf: HTTP 404
+2026-11-20 11:16:36 [INFO] manifest_discovery: [program] nl-adf36d8f4a <- https://www.gov.nl.ca/fal/programs-and-funding/programs/limestone/
+2026-11-20 11:16:41 [WARNING] manifest_discovery:   fetch failed for https://www.gov.nl.ca/fal/files/agrifoods-ag-ind-facilitators-pdf-agricultural-industry-facilitators.pdf: HTTP 404
+2026-11-20 11:16:44 [INFO] manifest_discovery: [program] nl-b70a758273 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/provincial-vegetable-transplant-program/
+2026-11-20 11:16:48 [INFO] manifest_discovery: [program] nl-a224e2a97a <- https://www.gov.nl.ca/fal/files/2026-27-PAAP-Program-Guide-Final-.pdf
+2026-11-20 11:16:48 [INFO] manifest_discovery: [program] nl-d29d9dc254 <- https://www.gov.nl.ca/fal/files/2026-27-CGSP-Guide-Final.pdf
+2026-11-20 11:16:49 [INFO] manifest_discovery: [program] nl-4c7f8c2b55 <- https://www.gov.nl.ca/fal/files/Provincial-Farm-Equipment-Leasing-Program-Guide-2025_-002.pdf
+2026-11-20 11:16:50 [INFO] manifest_discovery: [program] nl-079259905d <- https://www.gov.nl.ca/fal/public-education/agriculture/safety/pid/
+2026-11-20 11:16:53 [INFO] manifest_discovery: [program] nl-74592a59e0 <- https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf
+2026-11-20 11:16:54 [INFO] manifest_discovery: [program] nl-b8cf487437 <- https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:16:56 [INFO] manifest_discovery: [program] nl-dbc780508a <- https://www.gov.nl.ca/fal/files/S-CAP-2.1-Agriculture-Research-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:16:58 [INFO] manifest_discovery: [program] nl-53eb1e48f5 <- https://www.gov.nl.ca/fal/files/S-CAP-3.1-Agriculture-Marketing-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:17:00 [INFO] manifest_discovery: [program] nl-f1c0c2d1b5 <- https://www.gov.nl.ca/fal/files/S-CAP-4.1-Agriculture-Growth-and-Secondary-Processing-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:17:03 [INFO] manifest_discovery: [program] nl-de4e615094 <- https://www.gov.nl.ca/fal/files/S-CAP-5.1-Mitigating-Agricultural-Risks-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:17:05 [INFO] manifest_discovery: [program] nl-7fde455c77 <- https://www.gov.nl.ca/fal/files/S-CAP-5.2-Advancing-Public-Trust-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:17:07 [INFO] manifest_discovery: [program] nl-8b6fc71664 <- https://www.gov.nl.ca/fal/files/Indigenous-Agriculture-and-Food-Systems-January-2025.pdf
+2026-11-20 11:17:08 [INFO] manifest_discovery: [program] nl-b5c2290012 <- https://www.gov.nl.ca/fal/files/Resilient-Agricultural-Landscape-Program-Guide.pdf
+2026-11-20 11:17:09 [INFO] manifest_discovery: [program] nl-854e27999b <- https://www.gov.nl.ca/fal/files/2025-AgriRecovery-Forage-Assistance-Initiative-Guide.pdf
+2026-11-20 11:17:10 [INFO] manifest_discovery: Discovered 29 total candidate programs across all provinces
+2026-11-20 11:17:10 [INFO] manifest_discovery: 29 programs passed validation; 12 issue(s) logged
+2026-11-20 11:17:10 [WARNING] manifest_discovery:   [nl-000ddc26c9] pruned_dead: https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Nov-2025.pdf (dropped=False)
+2026-11-20 11:17:10 [WARNING] manifest_discovery:   [nl-adf36d8f4a] pruned_dead: https://www.gov.nl.ca/fal/files/agrifoods-ag-ind-facilitators-pdf-agricultural-industry-facilitators.pdf (dropped=False)
+2026-11-20 11:17:10 [WARNING] manifest_discovery:   [nl-74592a59e0] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:17:10 [WARNING] manifest_discovery:   [nl-b8cf487437] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:17:10 [WARNING] manifest_discovery:   [nl-dbc780508a] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-2.1-Agriculture-Research-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:17:10 [WARNING] manifest_discovery:   [nl-53eb1e48f5] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-3.1-Agriculture-Marketing-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:17:10 [WARNING] manifest_discovery:   [nl-f1c0c2d1b5] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-4.1-Agriculture-Growth-and-Secondary-Processing-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:17:10 [WARNING] manifest_discovery:   [nl-de4e615094] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-5.1-Mitigating-Agricultural-Risks-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:17:10 [WARNING] manifest_discovery:   [nl-7fde455c77] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-5.2-Advancing-Public-Trust-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:17:10 [WARNING] manifest_discovery:   [nl-8b6fc71664] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Indigenous-Agriculture-and-Food-Systems-January-2025.pdf (dropped=False)
+2026-11-20 11:17:10 [WARNING] manifest_discovery:   [nl-b5c2290012] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Resilient-Agricultural-Landscape-Program-Guide.pdf (dropped=False)
+2026-11-20 11:17:10 [WARNING] manifest_discovery:   [nl-854e27999b] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/2025-AgriRecovery-Forage-Assistance-Initiative-Guide.pdf (dropped=False)
+2026-11-20 11:17:10 [INFO] manifest_discovery: Exported manifest with 29 programs to output/manifest.json
+2026-11-20 11:36:09 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['NL']
+2026-11-20 11:36:09 [INFO] manifest_discovery: === Discovering: Newfoundland and Labrador (NL) ===
+2026-11-20 11:36:09 [INFO] manifest_discovery: [entry] https://www.gov.nl.ca/fal/programs-and-funding/programs/
+2026-11-20 11:36:10 [INFO] manifest_discovery:   found 19 scored candidate links
+2026-11-20 11:36:11 [INFO] manifest_discovery: [entry] https://www.gov.nl.ca/fal/sustainablecap/
+2026-11-20 11:36:12 [INFO] manifest_discovery:   found 12 scored candidate links
+2026-11-20 11:36:12 [INFO] manifest_discovery: Total unique candidate programs: 29
+2026-11-20 11:36:12 [INFO] manifest_discovery: [program] nl-7d1cfac695 <- https://www.gov.nl.ca/fal/
+2026-11-20 11:36:14 [INFO] manifest_discovery: [program] nl-dc3e26b171 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/ag-ind-facilitators/
+2026-11-20 11:36:15 [INFO] manifest_discovery: [program] nl-109f9e6cc3 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/research/
+2026-11-20 11:36:17 [INFO] manifest_discovery: [program] nl-d9dac101e2 <- https://www.gov.nl.ca/fal/public-education/agriculture/safety/
+2026-11-20 11:36:18 [INFO] manifest_discovery: [program] nl-9bb9117377 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/fbm/
+2026-11-20 11:36:32 [INFO] manifest_discovery: [program] nl-4ed7aafa8d <- https://www.gov.nl.ca/fal/programs-and-funding/programs/prodinsur/
+2026-11-20 11:36:46 [INFO] manifest_discovery: [program] nl-bfd863a10f <- https://www.gov.nl.ca/fal/programs-and-funding/programs/animals/livestock/insurance/
+2026-11-20 11:36:56 [INFO] manifest_discovery: [program] nl-98482e8d43 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/business-risk-management-programming/
+2026-11-20 11:36:57 [INFO] manifest_discovery: [program] nl-22b62b83e4 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/animals/
+2026-11-20 11:36:59 [INFO] manifest_discovery: [program] nl-327337b83f <- https://www.gov.nl.ca/fal/programs-and-funding/programs/apiculture/
+2026-11-20 11:37:02 [INFO] manifest_discovery: [program] nl-31a10fc5ec <- https://www.gov.nl.ca/fal/faa/agrifoods/land/
+2026-11-20 11:37:03 [INFO] manifest_discovery: [program] nl-5cb445ccab <- https://www.gov.nl.ca/fal/programs-and-funding/programs/plants/
+2026-11-20 11:37:05 [INFO] manifest_discovery: [program] nl-000ddc26c9 <- https://www.gov.nl.ca/fal/sustainablecap/
+2026-11-20 11:37:17 [WARNING] manifest_discovery:   fetch failed for https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Nov-2025.pdf: HTTP 404
+2026-11-20 11:37:23 [INFO] manifest_discovery: [program] nl-adf36d8f4a <- https://www.gov.nl.ca/fal/programs-and-funding/programs/limestone/
+2026-11-20 11:37:28 [WARNING] manifest_discovery:   fetch failed for https://www.gov.nl.ca/fal/files/agrifoods-ag-ind-facilitators-pdf-agricultural-industry-facilitators.pdf: HTTP 404
+2026-11-20 11:37:31 [INFO] manifest_discovery: [program] nl-b70a758273 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/provincial-vegetable-transplant-program/
+2026-11-20 11:37:35 [INFO] manifest_discovery: [program] nl-a224e2a97a <- https://www.gov.nl.ca/fal/files/2026-27-PAAP-Program-Guide-Final-.pdf
+2026-11-20 11:37:36 [INFO] manifest_discovery: [program] nl-d29d9dc254 <- https://www.gov.nl.ca/fal/files/2026-27-CGSP-Guide-Final.pdf
+2026-11-20 11:37:36 [INFO] manifest_discovery: [program] nl-4c7f8c2b55 <- https://www.gov.nl.ca/fal/files/Provincial-Farm-Equipment-Leasing-Program-Guide-2025_-002.pdf
+2026-11-20 11:37:38 [INFO] manifest_discovery: [program] nl-079259905d <- https://www.gov.nl.ca/fal/public-education/agriculture/safety/pid/
+2026-11-20 11:37:40 [INFO] manifest_discovery: [program] nl-74592a59e0 <- https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf
+2026-11-20 11:37:41 [INFO] manifest_discovery: [program] nl-b8cf487437 <- https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:37:43 [INFO] manifest_discovery: [program] nl-dbc780508a <- https://www.gov.nl.ca/fal/files/S-CAP-2.1-Agriculture-Research-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:37:45 [INFO] manifest_discovery: [program] nl-53eb1e48f5 <- https://www.gov.nl.ca/fal/files/S-CAP-3.1-Agriculture-Marketing-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:37:48 [INFO] manifest_discovery: [program] nl-f1c0c2d1b5 <- https://www.gov.nl.ca/fal/files/S-CAP-4.1-Agriculture-Growth-and-Secondary-Processing-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:37:50 [INFO] manifest_discovery: [program] nl-de4e615094 <- https://www.gov.nl.ca/fal/files/S-CAP-5.1-Mitigating-Agricultural-Risks-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:37:52 [INFO] manifest_discovery: [program] nl-7fde455c77 <- https://www.gov.nl.ca/fal/files/S-CAP-5.2-Advancing-Public-Trust-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:37:54 [INFO] manifest_discovery: [program] nl-8b6fc71664 <- https://www.gov.nl.ca/fal/files/Indigenous-Agriculture-and-Food-Systems-January-2025.pdf
+2026-11-20 11:37:55 [INFO] manifest_discovery: [program] nl-b5c2290012 <- https://www.gov.nl.ca/fal/files/Resilient-Agricultural-Landscape-Program-Guide.pdf
+2026-11-20 11:37:56 [INFO] manifest_discovery: [program] nl-854e27999b <- https://www.gov.nl.ca/fal/files/2025-AgriRecovery-Forage-Assistance-Initiative-Guide.pdf
+2026-11-20 11:37:57 [INFO] manifest_discovery: Discovered 29 total candidate programs across all provinces
+2026-11-20 11:37:57 [INFO] manifest_discovery: 29 programs passed validation; 12 issue(s) logged
+2026-11-20 11:37:57 [WARNING] manifest_discovery:   [nl-000ddc26c9] pruned_dead: https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Nov-2025.pdf (dropped=False)
+2026-11-20 11:37:57 [WARNING] manifest_discovery:   [nl-adf36d8f4a] pruned_dead: https://www.gov.nl.ca/fal/files/agrifoods-ag-ind-facilitators-pdf-agricultural-industry-facilitators.pdf (dropped=False)
+2026-11-20 11:37:57 [WARNING] manifest_discovery:   [nl-74592a59e0] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:37:57 [WARNING] manifest_discovery:   [nl-b8cf487437] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:37:57 [WARNING] manifest_discovery:   [nl-dbc780508a] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-2.1-Agriculture-Research-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:37:57 [WARNING] manifest_discovery:   [nl-53eb1e48f5] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-3.1-Agriculture-Marketing-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:37:57 [WARNING] manifest_discovery:   [nl-f1c0c2d1b5] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-4.1-Agriculture-Growth-and-Secondary-Processing-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:37:57 [WARNING] manifest_discovery:   [nl-de4e615094] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-5.1-Mitigating-Agricultural-Risks-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:37:57 [WARNING] manifest_discovery:   [nl-7fde455c77] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-5.2-Advancing-Public-Trust-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:37:57 [WARNING] manifest_discovery:   [nl-8b6fc71664] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Indigenous-Agriculture-and-Food-Systems-January-2025.pdf (dropped=False)
+2026-11-20 11:37:57 [WARNING] manifest_discovery:   [nl-b5c2290012] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Resilient-Agricultural-Landscape-Program-Guide.pdf (dropped=False)
+2026-11-20 11:37:57 [WARNING] manifest_discovery:   [nl-854e27999b] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/2025-AgriRecovery-Forage-Assistance-Initiative-Guide.pdf (dropped=False)
+2026-11-20 11:37:57 [INFO] manifest_discovery: Exported manifest with 29 programs to output/manifest.json
+2026-11-20 11:49:40 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['NL']
+2026-11-20 11:49:40 [INFO] manifest_discovery: === Discovering: Newfoundland and Labrador (NL) ===
+2026-11-20 11:49:40 [INFO] manifest_discovery: [entry] https://www.gov.nl.ca/fal/programs-and-funding/programs/
+2026-11-20 11:49:41 [INFO] manifest_discovery:   found 19 scored candidate links
+2026-11-20 11:49:42 [INFO] manifest_discovery: [entry] https://www.gov.nl.ca/fal/sustainablecap/
+2026-11-20 11:49:43 [INFO] manifest_discovery:   found 12 scored candidate links
+2026-11-20 11:49:43 [INFO] manifest_discovery: Total unique candidate programs: 29
+2026-11-20 11:49:43 [INFO] manifest_discovery: [program] nl-7d1cfac695 <- https://www.gov.nl.ca/fal/
+2026-11-20 11:49:45 [INFO] manifest_discovery: [program] nl-dc3e26b171 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/ag-ind-facilitators/
+2026-11-20 11:49:46 [INFO] manifest_discovery: [program] nl-109f9e6cc3 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/research/
+2026-11-20 11:49:48 [INFO] manifest_discovery: [program] nl-d9dac101e2 <- https://www.gov.nl.ca/fal/public-education/agriculture/safety/
+2026-11-20 11:49:49 [INFO] manifest_discovery: [program] nl-9bb9117377 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/fbm/
+2026-11-20 11:50:03 [INFO] manifest_discovery: [program] nl-4ed7aafa8d <- https://www.gov.nl.ca/fal/programs-and-funding/programs/prodinsur/
+2026-11-20 11:50:20 [INFO] manifest_discovery: [program] nl-bfd863a10f <- https://www.gov.nl.ca/fal/programs-and-funding/programs/animals/livestock/insurance/
+2026-11-20 11:50:30 [INFO] manifest_discovery: [program] nl-98482e8d43 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/business-risk-management-programming/
+2026-11-20 11:50:32 [INFO] manifest_discovery: [program] nl-22b62b83e4 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/animals/
+2026-11-20 11:50:33 [INFO] manifest_discovery: [program] nl-327337b83f <- https://www.gov.nl.ca/fal/programs-and-funding/programs/apiculture/
+2026-11-20 11:50:36 [INFO] manifest_discovery: [program] nl-31a10fc5ec <- https://www.gov.nl.ca/fal/faa/agrifoods/land/
+2026-11-20 11:50:37 [INFO] manifest_discovery: [program] nl-5cb445ccab <- https://www.gov.nl.ca/fal/programs-and-funding/programs/plants/
+2026-11-20 11:50:39 [INFO] manifest_discovery: [program] nl-000ddc26c9 <- https://www.gov.nl.ca/fal/sustainablecap/
+2026-11-20 11:50:51 [WARNING] manifest_discovery:   fetch failed for https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Nov-2025.pdf: HTTP 404
+2026-11-20 11:50:58 [INFO] manifest_discovery: [program] nl-adf36d8f4a <- https://www.gov.nl.ca/fal/programs-and-funding/programs/limestone/
+2026-11-20 11:51:03 [WARNING] manifest_discovery:   fetch failed for https://www.gov.nl.ca/fal/files/agrifoods-ag-ind-facilitators-pdf-agricultural-industry-facilitators.pdf: HTTP 404
+2026-11-20 11:51:06 [INFO] manifest_discovery: [program] nl-b70a758273 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/provincial-vegetable-transplant-program/
+2026-11-20 11:51:10 [INFO] manifest_discovery: [program] nl-a224e2a97a <- https://www.gov.nl.ca/fal/files/2026-27-PAAP-Program-Guide-Final-.pdf
+2026-11-20 11:51:11 [INFO] manifest_discovery: [program] nl-d29d9dc254 <- https://www.gov.nl.ca/fal/files/2026-27-CGSP-Guide-Final.pdf
+2026-11-20 11:51:12 [INFO] manifest_discovery: [program] nl-4c7f8c2b55 <- https://www.gov.nl.ca/fal/files/Provincial-Farm-Equipment-Leasing-Program-Guide-2025_-002.pdf
+2026-11-20 11:51:13 [INFO] manifest_discovery: [program] nl-079259905d <- https://www.gov.nl.ca/fal/public-education/agriculture/safety/pid/
+2026-11-20 11:51:15 [INFO] manifest_discovery: [program] nl-74592a59e0 <- https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf
+2026-11-20 11:51:16 [INFO] manifest_discovery: [program] nl-b8cf487437 <- https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:51:18 [INFO] manifest_discovery: [program] nl-dbc780508a <- https://www.gov.nl.ca/fal/files/S-CAP-2.1-Agriculture-Research-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:51:20 [INFO] manifest_discovery: [program] nl-53eb1e48f5 <- https://www.gov.nl.ca/fal/files/S-CAP-3.1-Agriculture-Marketing-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:51:23 [INFO] manifest_discovery: [program] nl-f1c0c2d1b5 <- https://www.gov.nl.ca/fal/files/S-CAP-4.1-Agriculture-Growth-and-Secondary-Processing-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:51:25 [INFO] manifest_discovery: [program] nl-de4e615094 <- https://www.gov.nl.ca/fal/files/S-CAP-5.1-Mitigating-Agricultural-Risks-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:51:27 [INFO] manifest_discovery: [program] nl-7fde455c77 <- https://www.gov.nl.ca/fal/files/S-CAP-5.2-Advancing-Public-Trust-Application-FINAL-Feb-2026.pdf
+2026-11-20 11:51:29 [INFO] manifest_discovery: [program] nl-8b6fc71664 <- https://www.gov.nl.ca/fal/files/Indigenous-Agriculture-and-Food-Systems-January-2025.pdf
+2026-11-20 11:51:30 [INFO] manifest_discovery: [program] nl-b5c2290012 <- https://www.gov.nl.ca/fal/files/Resilient-Agricultural-Landscape-Program-Guide.pdf
+2026-11-20 11:51:31 [INFO] manifest_discovery: [program] nl-854e27999b <- https://www.gov.nl.ca/fal/files/2025-AgriRecovery-Forage-Assistance-Initiative-Guide.pdf
+2026-11-20 11:51:32 [INFO] manifest_discovery: Discovered 29 total candidate programs across all provinces
+2026-11-20 11:51:32 [INFO] manifest_discovery: 29 programs passed validation; 12 issue(s) logged
+2026-11-20 11:51:32 [WARNING] manifest_discovery:   [nl-000ddc26c9] pruned_dead: https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Nov-2025.pdf (dropped=False)
+2026-11-20 11:51:32 [WARNING] manifest_discovery:   [nl-adf36d8f4a] pruned_dead: https://www.gov.nl.ca/fal/files/agrifoods-ag-ind-facilitators-pdf-agricultural-industry-facilitators.pdf (dropped=False)
+2026-11-20 11:51:32 [WARNING] manifest_discovery:   [nl-74592a59e0] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:51:32 [WARNING] manifest_discovery:   [nl-b8cf487437] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:51:32 [WARNING] manifest_discovery:   [nl-dbc780508a] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-2.1-Agriculture-Research-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:51:32 [WARNING] manifest_discovery:   [nl-53eb1e48f5] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-3.1-Agriculture-Marketing-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:51:32 [WARNING] manifest_discovery:   [nl-f1c0c2d1b5] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-4.1-Agriculture-Growth-and-Secondary-Processing-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:51:32 [WARNING] manifest_discovery:   [nl-de4e615094] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-5.1-Mitigating-Agricultural-Risks-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:51:32 [WARNING] manifest_discovery:   [nl-7fde455c77] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-5.2-Advancing-Public-Trust-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 11:51:32 [WARNING] manifest_discovery:   [nl-8b6fc71664] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Indigenous-Agriculture-and-Food-Systems-January-2025.pdf (dropped=False)
+2026-11-20 11:51:32 [WARNING] manifest_discovery:   [nl-b5c2290012] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Resilient-Agricultural-Landscape-Program-Guide.pdf (dropped=False)
+2026-11-20 11:51:32 [WARNING] manifest_discovery:   [nl-854e27999b] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/2025-AgriRecovery-Forage-Assistance-Initiative-Guide.pdf (dropped=False)
+2026-11-20 11:51:32 [INFO] manifest_discovery: Exported manifest with 29 programs to output/manifest.json
+2026-11-20 12:00:24 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['NL']
+2026-11-20 12:00:24 [INFO] manifest_discovery: === Discovering: Newfoundland and Labrador (NL) ===
+2026-11-20 12:00:24 [INFO] manifest_discovery: [entry] https://www.gov.nl.ca/fal/programs-and-funding/programs/
+2026-11-20 12:00:25 [INFO] manifest_discovery:   found 19 scored candidate links
+2026-11-20 12:00:26 [INFO] manifest_discovery: [entry] https://www.gov.nl.ca/fal/sustainablecap/
+2026-11-20 12:00:27 [INFO] manifest_discovery:   found 12 scored candidate links
+2026-11-20 12:00:27 [INFO] manifest_discovery: Total unique candidate programs: 29
+2026-11-20 12:00:27 [INFO] manifest_discovery: [program] nl-7d1cfac695 <- https://www.gov.nl.ca/fal/
+2026-11-20 12:00:29 [INFO] manifest_discovery: [program] nl-dc3e26b171 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/ag-ind-facilitators/
+2026-11-20 12:00:31 [INFO] manifest_discovery: [program] nl-109f9e6cc3 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/research/
+2026-11-20 12:00:32 [INFO] manifest_discovery: [program] nl-d9dac101e2 <- https://www.gov.nl.ca/fal/public-education/agriculture/safety/
+2026-11-20 12:00:34 [INFO] manifest_discovery: [program] nl-9bb9117377 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/fbm/
+2026-11-20 12:00:47 [INFO] manifest_discovery: [program] nl-4ed7aafa8d <- https://www.gov.nl.ca/fal/programs-and-funding/programs/prodinsur/
+2026-11-20 12:01:02 [INFO] manifest_discovery: [program] nl-bfd863a10f <- https://www.gov.nl.ca/fal/programs-and-funding/programs/animals/livestock/insurance/
+2026-11-20 12:01:11 [INFO] manifest_discovery: [program] nl-98482e8d43 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/business-risk-management-programming/
+2026-11-20 12:01:13 [INFO] manifest_discovery: [program] nl-22b62b83e4 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/animals/
+2026-11-20 12:01:14 [INFO] manifest_discovery: [program] nl-327337b83f <- https://www.gov.nl.ca/fal/programs-and-funding/programs/apiculture/
+2026-11-20 12:01:17 [INFO] manifest_discovery: [program] nl-31a10fc5ec <- https://www.gov.nl.ca/fal/faa/agrifoods/land/
+2026-11-20 12:01:18 [INFO] manifest_discovery: [program] nl-5cb445ccab <- https://www.gov.nl.ca/fal/programs-and-funding/programs/plants/
+2026-11-20 12:01:20 [INFO] manifest_discovery: [program] nl-000ddc26c9 <- https://www.gov.nl.ca/fal/sustainablecap/
+2026-11-20 12:01:31 [WARNING] manifest_discovery:   fetch failed for https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Nov-2025.pdf: HTTP 404
+2026-11-20 12:01:39 [INFO] manifest_discovery: [program] nl-adf36d8f4a <- https://www.gov.nl.ca/fal/programs-and-funding/programs/limestone/
+2026-11-20 12:01:44 [WARNING] manifest_discovery:   fetch failed for https://www.gov.nl.ca/fal/files/agrifoods-ag-ind-facilitators-pdf-agricultural-industry-facilitators.pdf: HTTP 404
+2026-11-20 12:01:47 [INFO] manifest_discovery: [program] nl-b70a758273 <- https://www.gov.nl.ca/fal/programs-and-funding/programs/provincial-vegetable-transplant-program/
+2026-11-20 12:01:50 [INFO] manifest_discovery: [program] nl-a224e2a97a <- https://www.gov.nl.ca/fal/files/2026-27-PAAP-Program-Guide-Final-.pdf
+2026-11-20 12:01:51 [INFO] manifest_discovery: [program] nl-d29d9dc254 <- https://www.gov.nl.ca/fal/files/2026-27-CGSP-Guide-Final.pdf
+2026-11-20 12:01:52 [INFO] manifest_discovery: [program] nl-4c7f8c2b55 <- https://www.gov.nl.ca/fal/files/Provincial-Farm-Equipment-Leasing-Program-Guide-2025_-002.pdf
+2026-11-20 12:01:53 [INFO] manifest_discovery: [program] nl-079259905d <- https://www.gov.nl.ca/fal/public-education/agriculture/safety/pid/
+2026-11-20 12:01:56 [INFO] manifest_discovery: [program] nl-74592a59e0 <- https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf
+2026-11-20 12:01:57 [INFO] manifest_discovery: [program] nl-b8cf487437 <- https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Feb-2026.pdf
+2026-11-20 12:01:59 [INFO] manifest_discovery: [program] nl-dbc780508a <- https://www.gov.nl.ca/fal/files/S-CAP-2.1-Agriculture-Research-Application-FINAL-Feb-2026.pdf
+2026-11-20 12:02:01 [INFO] manifest_discovery: [program] nl-53eb1e48f5 <- https://www.gov.nl.ca/fal/files/S-CAP-3.1-Agriculture-Marketing-Application-FINAL-Feb-2026.pdf
+2026-11-20 12:02:03 [INFO] manifest_discovery: [program] nl-f1c0c2d1b5 <- https://www.gov.nl.ca/fal/files/S-CAP-4.1-Agriculture-Growth-and-Secondary-Processing-Application-FINAL-Feb-2026.pdf
+2026-11-20 12:02:05 [INFO] manifest_discovery: [program] nl-de4e615094 <- https://www.gov.nl.ca/fal/files/S-CAP-5.1-Mitigating-Agricultural-Risks-Application-FINAL-Feb-2026.pdf
+2026-11-20 12:02:07 [INFO] manifest_discovery: [program] nl-7fde455c77 <- https://www.gov.nl.ca/fal/files/S-CAP-5.2-Advancing-Public-Trust-Application-FINAL-Feb-2026.pdf
+2026-11-20 12:02:09 [INFO] manifest_discovery: [program] nl-8b6fc71664 <- https://www.gov.nl.ca/fal/files/Indigenous-Agriculture-and-Food-Systems-January-2025.pdf
+2026-11-20 12:02:11 [INFO] manifest_discovery: [program] nl-b5c2290012 <- https://www.gov.nl.ca/fal/files/Resilient-Agricultural-Landscape-Program-Guide.pdf
+2026-11-20 12:02:12 [INFO] manifest_discovery: [program] nl-854e27999b <- https://www.gov.nl.ca/fal/files/2025-AgriRecovery-Forage-Assistance-Initiative-Guide.pdf
+2026-11-20 12:02:13 [INFO] manifest_discovery: Discovered 29 total candidate programs across all provinces
+2026-11-20 12:02:13 [INFO] manifest_discovery: 29 programs passed validation; 12 issue(s) logged
+2026-11-20 12:02:13 [WARNING] manifest_discovery:   [nl-000ddc26c9] pruned_dead: https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Nov-2025.pdf (dropped=False)
+2026-11-20 12:02:13 [WARNING] manifest_discovery:   [nl-adf36d8f4a] pruned_dead: https://www.gov.nl.ca/fal/files/agrifoods-ag-ind-facilitators-pdf-agricultural-industry-facilitators.pdf (dropped=False)
+2026-11-20 12:02:13 [WARNING] manifest_discovery:   [nl-74592a59e0] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 12:02:13 [WARNING] manifest_discovery:   [nl-b8cf487437] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-1.1-Env.-Sustainability-and-Climate-Change-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 12:02:13 [WARNING] manifest_discovery:   [nl-dbc780508a] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-2.1-Agriculture-Research-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 12:02:13 [WARNING] manifest_discovery:   [nl-53eb1e48f5] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-3.1-Agriculture-Marketing-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 12:02:13 [WARNING] manifest_discovery:   [nl-f1c0c2d1b5] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-4.1-Agriculture-Growth-and-Secondary-Processing-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 12:02:13 [WARNING] manifest_discovery:   [nl-de4e615094] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-5.1-Mitigating-Agricultural-Risks-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 12:02:13 [WARNING] manifest_discovery:   [nl-7fde455c77] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/S-CAP-5.2-Advancing-Public-Trust-Application-FINAL-Feb-2026.pdf; duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Sustainable-CAP-Program-Guide-FINAL-September-2026.pdf (dropped=False)
+2026-11-20 12:02:13 [WARNING] manifest_discovery:   [nl-8b6fc71664] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Indigenous-Agriculture-and-Food-Systems-January-2025.pdf (dropped=False)
+2026-11-20 12:02:13 [WARNING] manifest_discovery:   [nl-b5c2290012] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/Resilient-Agricultural-Landscape-Program-Guide.pdf (dropped=False)
+2026-11-20 12:02:13 [WARNING] manifest_discovery:   [nl-854e27999b] duplicate document URL across programs: https://www.gov.nl.ca/fal/files/2025-AgriRecovery-Forage-Assistance-Initiative-Guide.pdf (dropped=False)
+2026-11-20 12:02:13 [INFO] manifest_discovery: Exported manifest with 29 programs to output/manifest.json
+2026-11-20 13:11:32 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['QC']
+2026-11-20 13:11:32 [INFO] manifest_discovery: === Discovering: Quebec (QC) ===
+2026-11-20 13:11:32 [INFO] manifest_discovery: [entry] https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere
+2026-11-20 13:11:32 [INFO] manifest_discovery:   found 25 scored candidate links
+2026-11-20 13:11:33 [INFO] manifest_discovery: Total unique candidate programs: 25
+2026-11-20 13:11:33 [INFO] manifest_discovery: [program] qc-47b590d4f9 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/prime-vert
+2026-11-20 13:11:35 [INFO] manifest_discovery: [program] qc-70dc034962 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-arterre-en-region
+2026-11-20 13:11:38 [INFO] manifest_discovery: [program] qc-605d419118 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-competitivite-secteur-agricole
+2026-11-20 13:11:40 [INFO] manifest_discovery: [program] qc-887a4e3346 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/expositions-agricoles
+2026-11-20 13:11:43 [INFO] manifest_discovery: [program] qc-956b7eb431 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-appui-developpement-agriculture-agroalimentaire-region
+2026-11-20 13:11:57 [INFO] manifest_discovery: [program] qc-b87f7f1cc6 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-developpement-territorial-sectoriel
+2026-11-20 13:12:07 [INFO] manifest_discovery: [program] qc-96af272c68 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-proximite
+2026-11-20 13:12:12 [INFO] manifest_discovery: [program] qc-2456e43f84 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-releve-agricole-entrepreneuriat
+2026-11-20 13:12:19 [INFO] manifest_discovery: [program] qc-c65378f405 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-productivite-vegetale
+2026-11-20 13:12:22 [INFO] manifest_discovery: [program] qc-49e311bd4a <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-retribution-pratiques-agroenvironnementales
+2026-11-20 13:12:24 [INFO] manifest_discovery: [program] qc-28b561f869 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/retribution-agroenvironnementale
+2026-11-20 13:12:26 [INFO] manifest_discovery: [program] qc-d08a9ef0d7 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-innovation-bioalimentaire
+2026-11-20 13:12:37 [INFO] manifest_discovery: [program] qc-dcb433a69f <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-agroperformance
+2026-11-20 13:12:43 [INFO] manifest_discovery: [program] qc-148dc31862 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-appui-lutte-contre-changements-climatiques-secteur-bioalimentaire
+2026-11-20 13:12:46 [INFO] manifest_discovery: [program] qc-f757226f40 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/agri-relance
+2026-11-20 13:12:47 [INFO] manifest_discovery: [program] qc-cbba974691 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-appellations-reservees-termes-valorisants
+2026-11-20 13:12:49 [INFO] manifest_discovery: [program] qc-2b8a8382b2 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-serres-grands-tunnels
+2026-11-20 13:12:52 [INFO] manifest_discovery: [program] qc-55d51dbc9f <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-services-conseils
+2026-11-20 13:12:56 [INFO] manifest_discovery: [program] qc-4bcbdfeec4 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/developpement-produits-bioalimentaires-nordiques
+2026-11-20 13:12:58 [INFO] manifest_discovery: [program] qc-5477643574 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-soutien-transition-pratiques-agroenvironnementales-zone-littorale-lac-saint-pierre
+2026-11-20 13:13:03 [INFO] manifest_discovery: [program] qc-5b55f10487 <- https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/aides-financieres/aide-financiere-transformation-distribution-alimentaires/soutien-exportations-bioalimentaires
+2026-11-20 13:13:04 [INFO] manifest_discovery: [program] qc-fd4a36d53b <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-stages-incitatifs-medecine-veterinaire-domaine-bioalimentaire
+2026-11-20 13:13:07 [INFO] manifest_discovery: [program] qc-0363b15e0d <- https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/aides-financieres/aide-financiere-transformation-distribution-alimentaires/programme-transformation-alimentaire
+2026-11-20 13:13:10 [INFO] manifest_discovery: [program] qc-41195cd8bf <- https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/aides-financieres/aide-financiere-transformation-distribution-alimentaires/soutien-individuel-acces-marches
+2026-11-20 13:13:11 [INFO] manifest_discovery: [program] qc-da004bbc25 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/sante-animale/services-veterinaires-milieu-agricole/programme-integre-sante-animale
+2026-11-20 13:13:13 [INFO] manifest_discovery: Discovered 25 total candidate programs across all provinces
+2026-11-20 13:13:13 [INFO] manifest_discovery: 25 programs passed validation; 0 issue(s) logged
+2026-11-20 13:13:13 [INFO] manifest_discovery: Exported manifest with 25 programs to output/manifest.json
+2026-11-20 13:34:00 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['NS']
+2026-11-20 13:34:00 [INFO] manifest_discovery: === Discovering: Nova Scotia (NS) ===
+2026-11-20 13:34:00 [INFO] manifest_discovery: [entry] https://novascotia.ca/programs/
+2026-11-20 13:34:00 [INFO] manifest_discovery:   found 21 scored candidate links
+2026-11-20 13:34:01 [INFO] manifest_discovery: Total unique candidate programs: 21
+2026-11-20 13:34:01 [INFO] manifest_discovery: [program] ns-99842521fc <- https://novascotia.ca/programs/advancing-clean-technologies
+2026-11-20 13:34:02 [INFO] manifest_discovery: [program] ns-aefcbb3cf3 <- https://novascotia.ca/programs/agriculture-skills-student-bursary
+2026-11-20 13:34:06 [INFO] manifest_discovery: [program] ns-5531c70948 <- https://novascotia.ca/programs/agricultural-research-innovation
+2026-11-20 13:34:07 [INFO] manifest_discovery: [program] ns-eba4fb8182 <- https://novascotia.ca/programs/apiculture-sustainable-growth-health
+2026-11-20 13:34:09 [INFO] manifest_discovery: [program] ns-8313ae7de8 <- https://novascotia.ca/programs/drought-recovery-initiative
+2026-11-20 13:34:17 [INFO] manifest_discovery: [program] ns-c21cab9db4 <- https://novascotia.ca/programs/environmental-stewardship-and-climate-change
+2026-11-20 13:34:18 [INFO] manifest_discovery: [program] ns-03c873c9d8 <- https://novascotia.ca/programs/edia-agriculture-support-program
+2026-11-20 13:34:20 [INFO] manifest_discovery: [program] ns-0747523ef0 <- https://novascotia.ca/programs/edia-organizational-capacity-building
+2026-11-20 13:34:22 [INFO] manifest_discovery: [program] ns-aec7c9acaa <- https://novascotia.ca/programs/get-growing
+2026-11-20 13:34:24 [INFO] manifest_discovery: [program] ns-16bc24ccbe <- https://novascotia.ca/programs/limestone-trucking-assistance
+2026-11-20 13:34:25 [INFO] manifest_discovery: [program] ns-fa54d8da0c <- https://novascotia.ca/programs/market-opportunities-diversification
+2026-11-20 13:34:27 [INFO] manifest_discovery: [program] ns-e6757bdc33 <- https://novascotia.ca/programs/on-farm-resiliency-program
+2026-11-20 13:34:28 [INFO] manifest_discovery: [program] ns-31f9a71046 <- https://novascotia.ca/programs/on-farm-water-management
+2026-11-20 13:34:30 [INFO] manifest_discovery: [program] ns-7e47adf5be <- https://novascotia.ca/programs/organic-certification-rebate
+2026-11-20 13:34:34 [INFO] manifest_discovery: [program] ns-d64137c95c <- https://novascotia.ca/programs/planning-new-opportunities
+2026-11-20 13:34:36 [INFO] manifest_discovery: [program] ns-0095dda811 <- https://novascotia.ca/programs/plant-your-roots
+2026-11-20 13:34:40 [INFO] manifest_discovery: [program] ns-ef8f3c2af5 <- https://novascotia.ca/programs/resilient-agricultural-landscape
+2026-11-20 13:34:42 [INFO] manifest_discovery: [program] ns-95697be484 <- https://novascotia.ca/programs/technology-adoption
+2026-11-20 13:34:43 [INFO] manifest_discovery: [program] ns-e6a7dcc150 <- https://novascotia.ca/programs/speaker-series-assistance
+2026-11-20 13:34:48 [INFO] manifest_discovery: [program] ns-0c2f7280a4 <- https://novascotia.ca/programs/veterinary-student-placement-program
+2026-11-20 13:34:50 [INFO] manifest_discovery: [program] ns-23ae4547ab <- https://novascotia.ca/programs/wine-and-grape-industry-development
+2026-11-20 13:34:52 [INFO] manifest_discovery: Discovered 21 total candidate programs across all provinces
+2026-11-20 13:34:52 [INFO] manifest_discovery: 21 programs passed validation; 7 issue(s) logged
+2026-11-20 13:34:52 [WARNING] manifest_discovery:   [ns-8313ae7de8] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 13:34:52 [WARNING] manifest_discovery:   [ns-7e47adf5be] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 13:34:52 [WARNING] manifest_discovery:   [ns-7e47adf5be] duplicate document URL across programs: https://novascotia.ca/agri/documents/program-funding-registration-farm.pdf (dropped=False)
+2026-11-20 13:34:52 [WARNING] manifest_discovery:   [ns-0095dda811] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 13:34:52 [WARNING] manifest_discovery:   [ns-0095dda811] duplicate document URL across programs: https://novascotia.ca/agri/documents/program-funding-registration-farm.pdf (dropped=False)
+2026-11-20 13:34:52 [WARNING] manifest_discovery:   [ns-e6a7dcc150] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 13:34:52 [WARNING] manifest_discovery:   [ns-e6a7dcc150] duplicate document URL across programs: https://novascotia.ca/agri/documents/program-funding-registration-farm.pdf (dropped=False)
+2026-11-20 13:34:52 [INFO] manifest_discovery: Exported manifest with 21 programs to output/manifest.json
+2026-11-20 13:57:06 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['NS']
+2026-11-20 13:57:06 [INFO] manifest_discovery: === Discovering: Nova Scotia (NS) ===
+2026-11-20 13:57:06 [INFO] manifest_discovery: [entry] https://novascotia.ca/programs/
+2026-11-20 13:57:06 [INFO] manifest_discovery:   found 21 scored candidate links
+2026-11-20 13:57:07 [INFO] manifest_discovery: Total unique candidate programs: 21
+2026-11-20 13:57:07 [INFO] manifest_discovery: [program] ns-99842521fc <- https://novascotia.ca/programs/advancing-clean-technologies
+2026-11-20 13:57:08 [INFO] manifest_discovery: [program] ns-aefcbb3cf3 <- https://novascotia.ca/programs/agriculture-skills-student-bursary
+2026-11-20 13:57:12 [INFO] manifest_discovery: [program] ns-5531c70948 <- https://novascotia.ca/programs/agricultural-research-innovation
+2026-11-20 13:57:13 [INFO] manifest_discovery: [program] ns-eba4fb8182 <- https://novascotia.ca/programs/apiculture-sustainable-growth-health
+2026-11-20 13:57:15 [INFO] manifest_discovery: [program] ns-8313ae7de8 <- https://novascotia.ca/programs/drought-recovery-initiative
+2026-11-20 13:57:23 [INFO] manifest_discovery: [program] ns-c21cab9db4 <- https://novascotia.ca/programs/environmental-stewardship-and-climate-change
+2026-11-20 13:57:24 [INFO] manifest_discovery: [program] ns-03c873c9d8 <- https://novascotia.ca/programs/edia-agriculture-support-program
+2026-11-20 13:57:26 [INFO] manifest_discovery: [program] ns-0747523ef0 <- https://novascotia.ca/programs/edia-organizational-capacity-building
+2026-11-20 13:57:28 [INFO] manifest_discovery: [program] ns-aec7c9acaa <- https://novascotia.ca/programs/get-growing
+2026-11-20 13:57:30 [INFO] manifest_discovery: [program] ns-16bc24ccbe <- https://novascotia.ca/programs/limestone-trucking-assistance
+2026-11-20 13:57:31 [INFO] manifest_discovery: [program] ns-fa54d8da0c <- https://novascotia.ca/programs/market-opportunities-diversification
+2026-11-20 13:57:33 [INFO] manifest_discovery: [program] ns-e6757bdc33 <- https://novascotia.ca/programs/on-farm-resiliency-program
+2026-11-20 13:57:34 [INFO] manifest_discovery: [program] ns-31f9a71046 <- https://novascotia.ca/programs/on-farm-water-management
+2026-11-20 13:57:36 [INFO] manifest_discovery: [program] ns-7e47adf5be <- https://novascotia.ca/programs/organic-certification-rebate
+2026-11-20 13:57:40 [INFO] manifest_discovery: [program] ns-d64137c95c <- https://novascotia.ca/programs/planning-new-opportunities
+2026-11-20 13:57:42 [INFO] manifest_discovery: [program] ns-0095dda811 <- https://novascotia.ca/programs/plant-your-roots
+2026-11-20 13:57:45 [INFO] manifest_discovery: [program] ns-ef8f3c2af5 <- https://novascotia.ca/programs/resilient-agricultural-landscape
+2026-11-20 13:57:47 [INFO] manifest_discovery: [program] ns-95697be484 <- https://novascotia.ca/programs/technology-adoption
+2026-11-20 13:57:49 [INFO] manifest_discovery: [program] ns-e6a7dcc150 <- https://novascotia.ca/programs/speaker-series-assistance
+2026-11-20 13:57:54 [INFO] manifest_discovery: [program] ns-0c2f7280a4 <- https://novascotia.ca/programs/veterinary-student-placement-program
+2026-11-20 13:57:55 [INFO] manifest_discovery: [program] ns-23ae4547ab <- https://novascotia.ca/programs/wine-and-grape-industry-development
+2026-11-20 13:57:57 [INFO] manifest_discovery: Discovered 21 total candidate programs across all provinces
+2026-11-20 13:57:57 [INFO] manifest_discovery: 21 programs passed validation; 7 issue(s) logged
+2026-11-20 13:57:57 [WARNING] manifest_discovery:   [ns-8313ae7de8] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 13:57:57 [WARNING] manifest_discovery:   [ns-7e47adf5be] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 13:57:57 [WARNING] manifest_discovery:   [ns-7e47adf5be] duplicate document URL across programs: https://novascotia.ca/agri/documents/program-funding-registration-farm.pdf (dropped=False)
+2026-11-20 13:57:57 [WARNING] manifest_discovery:   [ns-0095dda811] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 13:57:57 [WARNING] manifest_discovery:   [ns-0095dda811] duplicate document URL across programs: https://novascotia.ca/agri/documents/program-funding-registration-farm.pdf (dropped=False)
+2026-11-20 13:57:57 [WARNING] manifest_discovery:   [ns-e6a7dcc150] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 13:57:57 [WARNING] manifest_discovery:   [ns-e6a7dcc150] duplicate document URL across programs: https://novascotia.ca/agri/documents/program-funding-registration-farm.pdf (dropped=False)
+2026-11-20 13:57:57 [INFO] manifest_discovery: Exported manifest with 21 programs to output/manifest.json
+2026-11-20 14:05:57 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['NS']
+2026-11-20 14:05:57 [INFO] manifest_discovery: === Discovering: Nova Scotia (NS) ===
+2026-11-20 14:05:57 [INFO] manifest_discovery: [entry] https://novascotia.ca/programs/
+2026-11-20 14:05:57 [INFO] manifest_discovery:   found 21 scored candidate links
+2026-11-20 14:05:58 [INFO] manifest_discovery: Total unique candidate programs: 21
+2026-11-20 14:05:58 [INFO] manifest_discovery: [program] ns-99842521fc <- https://novascotia.ca/programs/advancing-clean-technologies
+2026-11-20 14:05:59 [INFO] manifest_discovery: [program] ns-aefcbb3cf3 <- https://novascotia.ca/programs/agriculture-skills-student-bursary
+2026-11-20 14:06:02 [INFO] manifest_discovery: [program] ns-5531c70948 <- https://novascotia.ca/programs/agricultural-research-innovation
+2026-11-20 14:06:04 [INFO] manifest_discovery: [program] ns-eba4fb8182 <- https://novascotia.ca/programs/apiculture-sustainable-growth-health
+2026-11-20 14:06:06 [INFO] manifest_discovery: [program] ns-8313ae7de8 <- https://novascotia.ca/programs/drought-recovery-initiative
+2026-11-20 14:06:13 [INFO] manifest_discovery: [program] ns-c21cab9db4 <- https://novascotia.ca/programs/environmental-stewardship-and-climate-change
+2026-11-20 14:06:15 [INFO] manifest_discovery: [program] ns-03c873c9d8 <- https://novascotia.ca/programs/edia-agriculture-support-program
+2026-11-20 14:06:17 [INFO] manifest_discovery: [program] ns-0747523ef0 <- https://novascotia.ca/programs/edia-organizational-capacity-building
+2026-11-20 14:06:19 [INFO] manifest_discovery: [program] ns-aec7c9acaa <- https://novascotia.ca/programs/get-growing
+2026-11-20 14:06:21 [INFO] manifest_discovery: [program] ns-16bc24ccbe <- https://novascotia.ca/programs/limestone-trucking-assistance
+2026-11-20 14:06:22 [INFO] manifest_discovery: [program] ns-fa54d8da0c <- https://novascotia.ca/programs/market-opportunities-diversification
+2026-11-20 14:06:24 [INFO] manifest_discovery: [program] ns-e6757bdc33 <- https://novascotia.ca/programs/on-farm-resiliency-program
+2026-11-20 14:06:25 [INFO] manifest_discovery: [program] ns-31f9a71046 <- https://novascotia.ca/programs/on-farm-water-management
+2026-11-20 14:06:27 [INFO] manifest_discovery: [program] ns-7e47adf5be <- https://novascotia.ca/programs/organic-certification-rebate
+2026-11-20 14:06:31 [INFO] manifest_discovery: [program] ns-d64137c95c <- https://novascotia.ca/programs/planning-new-opportunities
+2026-11-20 14:06:33 [INFO] manifest_discovery: [program] ns-0095dda811 <- https://novascotia.ca/programs/plant-your-roots
+2026-11-20 14:06:36 [INFO] manifest_discovery: [program] ns-ef8f3c2af5 <- https://novascotia.ca/programs/resilient-agricultural-landscape
+2026-11-20 14:06:38 [INFO] manifest_discovery: [program] ns-95697be484 <- https://novascotia.ca/programs/technology-adoption
+2026-11-20 14:06:40 [INFO] manifest_discovery: [program] ns-e6a7dcc150 <- https://novascotia.ca/programs/speaker-series-assistance
+2026-11-20 14:06:45 [INFO] manifest_discovery: [program] ns-0c2f7280a4 <- https://novascotia.ca/programs/veterinary-student-placement-program
+2026-11-20 14:06:47 [INFO] manifest_discovery: [program] ns-23ae4547ab <- https://novascotia.ca/programs/wine-and-grape-industry-development
+2026-11-20 14:06:48 [INFO] manifest_discovery: Discovered 21 total candidate programs across all provinces
+2026-11-20 14:06:48 [INFO] manifest_discovery: 21 programs passed validation; 7 issue(s) logged
+2026-11-20 14:06:48 [WARNING] manifest_discovery:   [ns-8313ae7de8] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 14:06:48 [WARNING] manifest_discovery:   [ns-7e47adf5be] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 14:06:48 [WARNING] manifest_discovery:   [ns-7e47adf5be] duplicate document URL across programs: https://novascotia.ca/agri/documents/program-funding-registration-farm.pdf (dropped=False)
+2026-11-20 14:06:48 [WARNING] manifest_discovery:   [ns-0095dda811] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 14:06:48 [WARNING] manifest_discovery:   [ns-0095dda811] duplicate document URL across programs: https://novascotia.ca/agri/documents/program-funding-registration-farm.pdf (dropped=False)
+2026-11-20 14:06:48 [WARNING] manifest_discovery:   [ns-e6a7dcc150] pruned_junk_url: https://novascotia.ca/agri/documents/contact-info-change-form.pdf (dropped=False)
+2026-11-20 14:06:48 [WARNING] manifest_discovery:   [ns-e6a7dcc150] duplicate document URL across programs: https://novascotia.ca/agri/documents/program-funding-registration-farm.pdf (dropped=False)
+2026-11-20 14:06:48 [INFO] manifest_discovery: Exported manifest with 21 programs to output/manifest.json
+2026-11-20 14:21:20 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['QC']
+2026-11-20 14:21:20 [INFO] manifest_discovery: === Discovering: Quebec (QC) ===
+2026-11-20 14:21:20 [INFO] manifest_discovery: [entry] https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere
+2026-11-20 14:21:21 [INFO] manifest_discovery:   found 25 scored candidate links
+2026-11-20 14:21:21 [INFO] manifest_discovery: Total unique candidate programs: 25
+2026-11-20 14:21:21 [INFO] manifest_discovery: [program] qc-47b590d4f9 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/prime-vert
+2026-11-20 14:21:23 [INFO] manifest_discovery: [program] qc-70dc034962 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-arterre-en-region
+2026-11-20 14:21:27 [INFO] manifest_discovery: [program] qc-605d419118 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-competitivite-secteur-agricole
+2026-11-20 14:21:28 [INFO] manifest_discovery: [program] qc-887a4e3346 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/expositions-agricoles
+2026-11-20 14:21:31 [INFO] manifest_discovery: [program] qc-956b7eb431 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-appui-developpement-agriculture-agroalimentaire-region
+2026-11-20 14:21:45 [INFO] manifest_discovery: [program] qc-b87f7f1cc6 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-developpement-territorial-sectoriel
+2026-11-20 14:21:55 [INFO] manifest_discovery: [program] qc-96af272c68 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-proximite
+2026-11-20 14:21:59 [INFO] manifest_discovery: [program] qc-2456e43f84 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-releve-agricole-entrepreneuriat
+2026-11-20 14:22:06 [INFO] manifest_discovery: [program] qc-c65378f405 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-productivite-vegetale
+2026-11-20 14:22:10 [INFO] manifest_discovery: [program] qc-49e311bd4a <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-retribution-pratiques-agroenvironnementales
+2026-11-20 14:22:12 [INFO] manifest_discovery: [program] qc-28b561f869 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/retribution-agroenvironnementale
+2026-11-20 14:22:14 [INFO] manifest_discovery: [program] qc-d08a9ef0d7 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-innovation-bioalimentaire
+2026-11-20 14:22:26 [INFO] manifest_discovery: [program] qc-dcb433a69f <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-agroperformance
+2026-11-20 14:22:34 [INFO] manifest_discovery: [program] qc-148dc31862 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-appui-lutte-contre-changements-climatiques-secteur-bioalimentaire
+2026-11-20 14:22:38 [INFO] manifest_discovery: [program] qc-f757226f40 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/agri-relance
+2026-11-20 14:22:38 [INFO] manifest_discovery: [program] qc-cbba974691 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-appellations-reservees-termes-valorisants
+2026-11-20 14:22:40 [INFO] manifest_discovery: [program] qc-2b8a8382b2 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-serres-grands-tunnels
+2026-11-20 14:22:42 [INFO] manifest_discovery: [program] qc-55d51dbc9f <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/programme-services-conseils
+2026-11-20 14:22:46 [INFO] manifest_discovery: [program] qc-4bcbdfeec4 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/developpement-produits-bioalimentaires-nordiques
+2026-11-20 14:22:48 [INFO] manifest_discovery: [program] qc-5477643574 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-ministerielle-soutien-transition-pratiques-agroenvironnementales-zone-littorale-lac-saint-pierre
+2026-11-20 14:22:52 [INFO] manifest_discovery: [program] qc-5b55f10487 <- https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/aides-financieres/aide-financiere-transformation-distribution-alimentaires/soutien-exportations-bioalimentaires
+2026-11-20 14:22:53 [INFO] manifest_discovery: [program] qc-fd4a36d53b <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/agriculture/aide-financiere/initiative-stages-incitatifs-medecine-veterinaire-domaine-bioalimentaire
+2026-11-20 14:22:56 [INFO] manifest_discovery: [program] qc-0363b15e0d <- https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/aides-financieres/aide-financiere-transformation-distribution-alimentaires/programme-transformation-alimentaire
+2026-11-20 14:23:00 [INFO] manifest_discovery: [program] qc-41195cd8bf <- https://www.quebec.ca/entreprises-et-travailleurs-autonomes/industries/industrie-bioalimentaire/aides-financieres/aide-financiere-transformation-distribution-alimentaires/soutien-individuel-acces-marches
+2026-11-20 14:23:00 [INFO] manifest_discovery: [program] qc-da004bbc25 <- https://www.quebec.ca/agriculture-environnement-et-ressources-naturelles/sante-animale/services-veterinaires-milieu-agricole/programme-integre-sante-animale
+2026-11-20 14:23:03 [INFO] manifest_discovery: Discovered 25 total candidate programs across all provinces
+2026-11-20 14:23:03 [INFO] manifest_discovery: 25 programs passed validation; 0 issue(s) logged
+2026-11-20 14:23:03 [INFO] manifest_discovery: Exported manifest with 25 programs to output/manifest.json
+2026-11-20 14:30:01 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['AB']
+2026-11-20 14:30:01 [INFO] manifest_discovery: === Discovering: Alberta (AB) ===
+2026-11-20 14:30:01 [INFO] manifest_discovery: [entry] https://www.alberta.ca/sustainable-cap-programs
+2026-11-20 14:30:05 [INFO] manifest_discovery:   found 9 scored candidate links
+2026-11-20 14:30:06 [INFO] manifest_discovery: Total unique candidate programs: 9
+2026-11-20 14:30:06 [INFO] manifest_discovery: [program] ab-548959fe93 <- https://www.alberta.ca/emerging-opportunities-program
+2026-11-20 14:30:06 [INFO] manifest_discovery: [program] ab-61f6ffb9b6 <- https://www.alberta.ca/on-farm-value-added-program
+2026-11-20 14:30:17 [INFO] manifest_discovery: [program] ab-049f755371 <- https://www.alberta.ca/resiliency-and-public-trust-program
+2026-11-20 14:30:23 [INFO] manifest_discovery: [program] ab-6914eecfe0 <- https://www.alberta.ca/resilient-agricultural-landscape-program
+2026-11-20 14:30:37 [INFO] manifest_discovery: [program] ab-5044eb6600 <- https://www.alberta.ca/value-added-program
+2026-11-20 14:30:42 [INFO] manifest_discovery: [program] ab-2d8573c0e9 <- https://www.alberta.ca/water-program
+2026-11-20 14:30:44 [INFO] manifest_discovery: [program] ab-467ffa0ebd <- https://www.alberta.ca/growing-greenhouses-program
+2026-11-20 14:30:52 [INFO] manifest_discovery: [program] ab-edb0c39398 <- https://www.alberta.ca/on-farm-efficiency-program
+2026-11-20 14:31:03 [INFO] manifest_discovery: [program] ab-5c3f245c26 <- https://www.alberta.ca/veterinary-student-recruitment-and-retention-pilot-program
+2026-11-20 14:31:13 [INFO] manifest_discovery: Discovered 9 total candidate programs across all provinces
+2026-11-20 14:31:13 [INFO] manifest_discovery: 9 programs passed validation; 7 issue(s) logged
+2026-11-20 14:31:13 [WARNING] manifest_discovery:   [ab-61f6ffb9b6] pruned_junk_url: https://www.alberta.ca/system/files/agi-scap-ofvap-terms-and-conditions.pdf (dropped=False)
+2026-11-20 14:31:13 [WARNING] manifest_discovery:   [ab-049f755371] duplicate document URL across programs: https://www.alberta.ca/system/files/custom_downloaded_images/agi-scap-travel-expense-policy.pdf (dropped=False)
+2026-11-20 14:31:13 [WARNING] manifest_discovery:   [ab-6914eecfe0] pruned_junk_url: https://www.alberta.ca/system/files/agi-ralp-terms-and-conditions.pdf (dropped=False)
+2026-11-20 14:31:13 [WARNING] manifest_discovery:   [ab-5044eb6600] duplicate document URL across programs: https://www.alberta.ca/system/files/custom_downloaded_images/agi-scap-travel-expense-policy.pdf (dropped=False)
+2026-11-20 14:31:13 [WARNING] manifest_discovery:   [ab-467ffa0ebd] pruned_junk_url: https://www.alberta.ca/system/files/agi-scap-ggp-terms-and-conditions.pdf (dropped=False)
+2026-11-20 14:31:13 [WARNING] manifest_discovery:   [ab-467ffa0ebd] duplicate document URL across programs: https://www.alberta.ca/system/files/custom_downloaded_images/agi-scap-travel-expense-policy.pdf (dropped=False)
+2026-11-20 14:31:13 [WARNING] manifest_discovery:   [ab-5c3f245c26] pruned_junk_url: https://www.alberta.ca/system/files/agi-scap-vsrrpp-terms-and-conditions.pdf (dropped=False)
+2026-11-20 14:31:13 [INFO] manifest_discovery: Exported manifest with 9 programs to output/manifest.json
+2026-11-20 14:38:26 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['BC']
+2026-11-20 14:38:26 [INFO] manifest_discovery: === Discovering: British Columbia (BC) ===
+2026-11-20 14:38:26 [INFO] manifest_discovery: [entry] https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs
+2026-11-20 14:38:27 [INFO] manifest_discovery:   found 18 scored candidate links
+2026-11-20 14:38:27 [INFO] manifest_discovery: Total unique candidate programs: 18
+2026-11-20 14:38:27 [INFO] manifest_discovery: [program] bc-4cdc4d7b56 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-insurance-and-income-protection-programs/crop-loss-damage-due-to-wildlife
+2026-11-20 14:38:29 [INFO] manifest_discovery: [program] bc-cffe77d2c3 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-insurance-and-income-protection-programs
+2026-11-20 14:38:30 [INFO] manifest_discovery: [program] bc-a0c14d6c96 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-insurance-and-income-protection-programs/agristability
+2026-11-20 14:38:31 [INFO] manifest_discovery: [program] bc-7ef85315d7 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agri-business-planning-program
+2026-11-20 14:38:52 [INFO] manifest_discovery: [program] bc-72ccc7af45 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/land-matching
+2026-11-20 14:38:53 [INFO] manifest_discovery: [program] bc-b242d2a549 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/bc-indigenous-pathfinder-service
+2026-11-20 14:38:56 [INFO] manifest_discovery: [program] bc-9593ce822d <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/century-farm-awards
+2026-11-20 14:38:59 [INFO] manifest_discovery: [program] bc-c2d189a155 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/farm-specific-management-program-for-salmonella-dublin-in-bc-dairy-herds
+2026-11-20 14:39:02 [INFO] manifest_discovery: [program] bc-6025e24117 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/knowledge-transfer-events
+2026-11-20 14:39:13 [INFO] manifest_discovery: [program] bc-187e98de39 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/new-entrant-farm-business-accelerator-program
+2026-11-20 14:39:19 [INFO] manifest_discovery: [program] bc-6df848a221 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/premises-id
+2026-11-20 14:39:21 [INFO] manifest_discovery:   skip related doc: https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/food-safety/bcpid_faq.pdf classified as excluded type 'faq'
+2026-11-20 14:39:25 [INFO] manifest_discovery:   skip related doc: https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/food-safety/bcpid_-_beekeepers_faq.pdf classified as excluded type 'faq'
+2026-11-20 14:39:28 [INFO] manifest_discovery: [program] bc-393b37156a <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-insurance-and-income-protection-programs/redirect-production-insurance
+2026-11-20 14:39:29 [INFO] manifest_discovery: [program] bc-3ca98ae8be <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/regional-support-for-veterinary-services-for-food-animals
+2026-11-20 14:39:33 [INFO] manifest_discovery: [program] bc-53314394d2 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/agricultural-land-and-environment/strengthening-farming
+2026-11-20 14:39:36 [INFO] manifest_discovery: [program] bc-3c6d80b6c0 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/tree-fruit-climate-change-response-fund
+2026-11-20 14:39:39 [INFO] manifest_discovery: [program] bc-3af75ee004 <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/veterinary-and-veterinary-technologists-locums-working-in-bc-food-animal-practices-pilot-program
+2026-11-20 14:39:43 [INFO] manifest_discovery: [program] bc-a61372830d <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/veterinary-and-veterinary-technologist-students-working-in-bc-food-animal-practices
+2026-11-20 14:39:47 [INFO] manifest_discovery: [program] bc-d144ccf6ae <- https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs/agriculture-policy-frameworks
+2026-11-20 14:39:48 [INFO] manifest_discovery: Discovered 18 total candidate programs across all provinces
+2026-11-20 14:39:48 [INFO] manifest_discovery: 18 programs passed validation; 4 issue(s) logged
+2026-11-20 14:39:48 [WARNING] manifest_discovery:   [bc-187e98de39] pruned_junk_url: https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/programs/new-entrant-farm-business-accelerator-program/25-27_updated_nefba_program_guide_terms_and_conditions.pdf (dropped=False)
+2026-11-20 14:39:48 [WARNING] manifest_discovery:   [bc-3ca98ae8be] duplicate document URL across programs: https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/services-policies-for-government/internal-corporate-services/finance-forms/fin-312-direct-deposit-application.pdf (dropped=False)
+2026-11-20 14:39:48 [WARNING] manifest_discovery:   [bc-3c6d80b6c0] pruned_junk_url: https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/programs/tree-fruit-climate-change-response-fund/terms_and_conditions_2025_bc_treefruitclimatechangerespsonsefund.pdf (dropped=False)
+2026-11-20 14:39:48 [WARNING] manifest_discovery:   [bc-a61372830d] duplicate document URL across programs: https://www2.gov.bc.ca/assets/gov/farming-natural-resources-and-industry/agriculture-and-seafood/programs/agribusiness-planning/direct_deposit_application.pdf (dropped=False)
+2026-11-20 14:39:48 [INFO] manifest_discovery: Exported manifest with 18 programs to output/manifest.json
+2026-11-20 14:52:42 [INFO] manifest_discovery: Loaded 1 province configuration(s): ['NB']
+2026-11-20 14:52:42 [INFO] manifest_discovery: === Discovering: New Brunswick (NB) ===
+2026-11-20 14:52:42 [INFO] manifest_discovery: [entry] https://www2.gnb.ca/content/gnb/en/departments/10/agriculture/content/agriculture_programs.html
+2026-11-20 14:52:42 [INFO] manifest_discovery:   found 25 scored candidate links
+2026-11-20 14:52:43 [INFO] manifest_discovery: Total unique candidate programs: 25
+2026-11-20 14:52:43 [INFO] manifest_discovery: [program] nb-e6afbc703b <- https://www2.gnb.ca/content/gnb/en/departments/10.html
+2026-11-20 14:52:49 [INFO] manifest_discovery: [program] nb-fefd593649 <- https://www2.gnb.ca/content/gnb/en/departments/10/agriculture.html
+2026-11-20 14:52:51 [INFO] manifest_discovery: [program] nb-c0e7ac7e0a <- https://www2.gnb.ca/content/gnb/en/departments/10/services/services_renderer.200589.AgriStability_Program_.html
+2026-11-20 14:52:52 [INFO] manifest_discovery: [program] nb-de07e8fd50 <- https://www2.gnb.ca/content/gnb/en/services/services_renderer.200588.html
+2026-11-20 14:52:53 [INFO] manifest_discovery: [program] nb-774b89772a <- https://www2.gnb.ca/content/gnb/en/services/services_renderer.201341.Wildlife_Damage_Compensation_Program.html
+2026-11-20 14:52:53 [INFO] manifest_discovery: [program] nb-a176c609fb <- https://www2.gnb.ca/content/gnb/en/services/services_renderer.201158.html
+2026-11-20 14:52:54 [INFO] manifest_discovery: [program] nb-ca2a3c6cf9 <- https://www2.gnb.ca/content/gnb/en/services/services_renderer.200820.html
+2026-11-20 14:52:55 [INFO] manifest_discovery: [program] nb-e5f0f53bc6 <- https://www2.gnb.ca/content/gnb/en/services/services_renderer.201573.New_Brunswick_Lime_Transportation_Assistance_Program.html
+2026-11-20 14:52:56 [INFO] manifest_discovery: [program] nb-f472f38b41 <- https://www2.gnb.ca/content/gnb/en/departments/10/services/services_renderer.201447.Farm_Business_Registry.html
+2026-11-20 14:52:56 [INFO] manifest_discovery: [program] nb-a864a84ca7 <- https://www2.gnb.ca/content/gnb/en/services/services_renderer.14296.Farm_Land_Identification_Program_.html
+2026-11-20 14:52:57 [INFO] manifest_discovery: [program] nb-9706c11b57 <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/aafp-program-guidelines.pdf
+2026-11-20 14:52:58 [INFO] manifest_discovery: [program] nb-a4783b78e9 <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/alah-program-guidelines.pdf
+2026-11-20 14:52:58 [INFO] manifest_discovery: [program] nb-f8a322d62c <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/aes-program-guidelines.pdf
+2026-11-20 14:52:59 [INFO] manifest_discovery: [program] nb-4e4781d69b <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/bmp-program-guidelines.pdf
+2026-11-20 14:53:00 [INFO] manifest_discovery: [program] nb-1aa0f65898 <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/bpsdae-program-guidelines.pdf
+2026-11-20 14:53:01 [INFO] manifest_discovery: [program] nb-d64ec4877e <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/clsd-program-guidelines.pdf
+2026-11-20 14:53:02 [INFO] manifest_discovery: [program] nb-ab697080a0 <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/eari-program-guidelines.pdf
+2026-11-20 14:53:03 [INFO] manifest_discovery: [program] nb-ed56c31c43 <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/efmp-program-guidelines.pdf
+2026-11-20 14:53:04 [INFO] manifest_discovery: [program] nb-43c662bf30 <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/iclhq-program-guideline.pdf
+2026-11-20 14:53:04 [INFO] manifest_discovery: [program] nb-db7c68b550 <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/iadp-program-guidelines.pdf
+2026-11-20 14:53:05 [INFO] manifest_discovery: [program] nb-130682b04d <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/lge-program-guidelines.pdf
+2026-11-20 14:53:06 [INFO] manifest_discovery: [program] nb-2490b62eb5 <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/mda-program-guidelines.pdf
+2026-11-20 14:53:07 [INFO] manifest_discovery: [program] nb-2ac4036c78 <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/ralp-program-guidelines.pdf
+2026-11-20 14:53:08 [INFO] manifest_discovery: [program] nb-8636ab674b <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/program-guidelines-lignes-directrices-du-programme/rmfs-program-guidelines.pdf
+2026-11-20 14:53:08 [INFO] manifest_discovery: [program] nb-53af567af7 <- https://www2.gnb.ca/content/dam/gnb/Departments/10/pdf/Agriculture/AgriculturePrograms-ProgrammeAgriculture/solar-energy-project-incentives-and-programs.pdf
+2026-11-20 14:53:09 [INFO] manifest_discovery: Discovered 25 total candidate programs across all provinces
+2026-11-20 14:53:09 [INFO] manifest_discovery: 25 programs passed validation; 0 issue(s) logged
+2026-11-20 14:53:09 [INFO] manifest_discovery: Exported manifest with 25 programs to output/manifest.json

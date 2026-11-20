@@ -1,0 +1,26 @@
+{
+  "province_name": "New Brunswick",
+  "province_code": "NB",
+  "authority": "New Brunswick Department of Agriculture, Aquaculture and Fisheries",
+  "entry_points": [
+    "https://www2.gnb.ca/content/gnb/en/departments/10/agriculture/content/agriculture_programs.html"
+  ],
+  "discovery_keywords": [
+    "program", "programs", "funding", "grant", "grants", "cost-share", "cost share",
+    "application", "eligibility", "agriculture", "agri-food", "agrifood", "farm", "farming",
+    "livestock", "crop", "food safety", "market development", "research", "innovation",
+    "environmental", "land development", "business risk management", "agristability",
+    "agriinvest", "agricultural insurance", "beneficial management practices", "biosecurity",
+    "resilient agricultural landscape", "sustainable cap", "sustainable canadian agricultural partnership"
+  ],
+  "document_type_keywords": {
+    "guidelines": ["guideline", "guidelines", "program-guidelines", "program-guide", "program guide",
+                   "lignes-directrices", "lignes directrices", "guide-du-programme", "guide du programme"],
+    "application_form": ["application", "application-form", "formulaire-de-demande", "formulaire", "apply"],
+    "faq": ["faq", "frequently-asked-questions", "foire-aux-questions"],
+    "news_release": ["news", "news-release", "media-release", "communique"]
+  },
+  "section_filters": [],
+  "excluded_document_types": ["faq", "news_release"],
+  "allowed_domains": ["www2.gnb.ca", "www.gnb.ca", "gnb.ca"]
+}

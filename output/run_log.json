@@ -1,41 +1,9 @@
 [
   {
-    "id": "qc-47b590d4f9",
+    "id": "nb-e6afbc703b",
     "stage": "complete",
     "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 2
-  },
-  {
-    "id": "qc-70dc034962",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 3
-  },
-  {
-    "id": "qc-605d419118",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 2
-  },
-  {
-    "id": "qc-887a4e3346",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 3
-  },
-  {
-    "id": "qc-956b7eb431",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 0.8,
+    "confidence": 0.4,
     "issues": [
       "missing eligibility_requirements -- no matching section heading found",
       "only 4/5 core fields filled"
@@ -43,133 +11,269 @@
     "documents_used": 3
   },
   {
-    "id": "qc-b87f7f1cc6",
+    "id": "nb-fefd593649",
     "stage": "complete",
     "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 3
-  },
-  {
-    "id": "qc-96af272c68",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 3
-  },
-  {
-    "id": "qc-2456e43f84",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 0.5,
-    "issues": [],
-    "documents_used": 3
-  },
-  {
-    "id": "qc-c65378f405",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 3
-  },
-  {
-    "id": "qc-49e311bd4a",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 2
-  },
-  {
-    "id": "qc-28b561f869",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 2
-  },
-  {
-    "id": "qc-d08a9ef0d7",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 3
-  },
-  {
-    "id": "qc-dcb433a69f",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 0.5,
-    "issues": [],
-    "documents_used": 3
-  },
-  {
-    "id": "qc-148dc31862",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 3
-  },
-  {
-    "id": "qc-f757226f40",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 0.8,
+    "confidence": 0.6,
     "issues": [
       "missing financial_assistance -- no matching section heading or $/% found",
-      "only 4/5 core fields filled"
-    ],
-    "documents_used": 1
-  },
-  {
-    "id": "qc-cbba974691",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 2
-  },
-  {
-    "id": "qc-2b8a8382b2",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 3
-  },
-  {
-    "id": "qc-55d51dbc9f",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 3
-  },
-  {
-    "id": "qc-4bcbdfeec4",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 0.8,
-    "issues": [
       "missing eligibility_requirements -- no matching section heading found",
-      "only 4/5 core fields filled"
+      "only 3/5 core fields filled"
     ],
     "documents_used": 2
   },
   {
-    "id": "qc-5477643574",
+    "id": "nb-c0e7ac7e0a",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.1,
+    "issues": [
+      "missing financial_assistance -- no matching section heading or $/% found",
+      "missing eligibility_requirements -- no matching section heading found",
+      "missing description -- no intro paragraph found before first heading",
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 1/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-de07e8fd50",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.1,
+    "issues": [
+      "missing financial_assistance -- no matching section heading or $/% found",
+      "missing eligibility_requirements -- no matching section heading found",
+      "missing description -- no intro paragraph found before first heading",
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 1/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-774b89772a",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.1,
+    "issues": [
+      "missing financial_assistance -- no matching section heading or $/% found",
+      "missing eligibility_requirements -- no matching section heading found",
+      "missing description -- no intro paragraph found before first heading",
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 1/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-a176c609fb",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.1,
+    "issues": [
+      "missing financial_assistance -- no matching section heading or $/% found",
+      "missing eligibility_requirements -- no matching section heading found",
+      "missing description -- no intro paragraph found before first heading",
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 1/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-ca2a3c6cf9",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.1,
+    "issues": [
+      "missing financial_assistance -- no matching section heading or $/% found",
+      "missing eligibility_requirements -- no matching section heading found",
+      "missing description -- no intro paragraph found before first heading",
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 1/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-e5f0f53bc6",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.1,
+    "issues": [
+      "missing financial_assistance -- no matching section heading or $/% found",
+      "missing eligibility_requirements -- no matching section heading found",
+      "missing description -- no intro paragraph found before first heading",
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 1/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-f472f38b41",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.1,
+    "issues": [
+      "missing financial_assistance -- no matching section heading or $/% found",
+      "missing eligibility_requirements -- no matching section heading found",
+      "missing description -- no intro paragraph found before first heading",
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 1/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-a864a84ca7",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.1,
+    "issues": [
+      "missing financial_assistance -- no matching section heading or $/% found",
+      "missing eligibility_requirements -- no matching section heading found",
+      "missing description -- no intro paragraph found before first heading",
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 1/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-9706c11b57",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.5,
+    "issues": [],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-a4783b78e9",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.4,
+    "issues": [
+      "missing eligibility_requirements -- no matching section heading found",
+      "only 4/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-f8a322d62c",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.8,
+    "issues": [
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 4/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-4e4781d69b",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.5,
+    "issues": [],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-1aa0f65898",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.4,
+    "issues": [
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 4/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-d64ec4877e",
     "stage": "complete",
     "status": "ok",
     "confidence": 1.0,
     "issues": [],
-    "documents_used": 3
+    "documents_used": 1
   },
   {
-    "id": "qc-5b55f10487",
+    "id": "nb-ab697080a0",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 1.0,
+    "issues": [],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-ed56c31c43",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.4,
+    "issues": [
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 4/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-43c662bf30",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.6,
+    "issues": [
+      "missing eligibility_requirements -- no matching section heading found",
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 3/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-db7c68b550",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.6,
+    "issues": [
+      "missing financial_assistance -- no matching section heading or $/% found",
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 3/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-130682b04d",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.8,
+    "issues": [
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 4/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-2490b62eb5",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.8,
+    "issues": [
+      "missing year -- no year/range/'ongoing' pattern found",
+      "only 4/5 core fields filled"
+    ],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-2ac4036c78",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.5,
+    "issues": [],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-8636ab674b",
+    "stage": "complete",
+    "status": "ok",
+    "confidence": 0.5,
+    "issues": [],
+    "documents_used": 1
+  },
+  {
+    "id": "nb-53af567af7",
     "stage": "complete",
     "status": "ok",
     "confidence": 0.8,
@@ -178,40 +282,5 @@
       "only 4/5 core fields filled"
     ],
     "documents_used": 1
-  },
-  {
-    "id": "qc-fd4a36d53b",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 3
-  },
-  {
-    "id": "qc-0363b15e0d",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 3
-  },
-  {
-    "id": "qc-41195cd8bf",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 0.8,
-    "issues": [
-      "missing eligibility_requirements -- no matching section heading found",
-      "only 4/5 core fields filled"
-    ],
-    "documents_used": 1
-  },
-  {
-    "id": "qc-da004bbc25",
-    "stage": "complete",
-    "status": "ok",
-    "confidence": 1.0,
-    "issues": [],
-    "documents_used": 3
   }
 ]
