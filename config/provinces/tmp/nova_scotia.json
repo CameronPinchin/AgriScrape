@@ -1,0 +1,23 @@
+{
+  "province_name": "Nova Scotia",
+  "province_code": "NS",
+  "authority": "Nova Scotia Department of Agriculture",
+  "entry_points": [
+    "https://novascotia.ca/programs/"
+  ],
+  "discovery_keywords": [
+    "program", "programs", "funding", "fund", "grant", "grants",
+    "initiative", "cost-share", "cost share", "incentive",
+    "guidelines", "application", "eligibility", "agriculture",
+    "agri-food", "farm", "farming"
+  ],
+  "document_type_keywords": {
+    "guidelines": ["guideline", "guidelines"],
+    "application_form": ["application", "apply-now", "how-to-apply"],
+    "faq": ["faq", "frequently-asked"],
+    "news_release": ["newsroom", "news-release", "/news/"]
+  },
+  "section_filters": ["Agriculture"],
+  "excluded_document_types": ["faq", "news_release"],
+  "allowed_domains": []
+}

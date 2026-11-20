@@ -1,0 +1,23 @@
+{  
+    "province_name": "British Columbia",
+    "province_code": "BC",
+    "authority": "British Columbia Ministry of Agriculture and Food",
+    "entry_points": [  
+        "https://www2.gov.bc.ca/gov/content/industry/agriculture-seafood/programs"
+        ],
+        "discovery_keywords": [  
+            "program", "programs", "funding", "grant", "grants", "initiative", "cost-share",
+            "cost share", "rebate", "incentive", "application", "guidelines", "eligibility",
+            "agriculture", "agri-food", "farm", "farming", "food processing", "beneficial management practices",
+            "BMP", "environmental farm plan", "traceability", "biosecurity", "market development", "innovation",
+            "water", "climate"  ],
+        "document_type_keywords": {
+            "guidelines": [ "guideline", "guidelines", "program-guide", "program-guidebook", "program guide"  ],
+            "application_form": [ "application", "apply", "application-form", "intake" ],
+            "faq": [ "faq", "frequently-asked-questions" ],
+            "news_release": [ "news-release", "news", "media-release" ]
+        },
+        "section_filters": [ "Agriculture", "Agriculture and Food", "Funding Programs", "Programs and Services" ],
+        "excluded_document_types": [ "faq", "news_release"],
+        "allowed_domains": [    "gov.bc.ca",    "www2.gov.bc.ca", "www2.gov.bc.ca/gov/content/industry/agriculture-seafood"  ]
+}

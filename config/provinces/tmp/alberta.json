@@ -1,0 +1,50 @@
+{
+  "province_name": "Alberta",
+  "province_code": "AB",
+  "authority": "Alberta Agriculture and Irrigation",
+  "entry_points": [
+    "https://www.alberta.ca/sustainable-cap-programs"
+  ],
+  "discovery_keywords": [
+    "program",
+    "funding",
+    "grant",
+    "initiative",
+    "rebate",
+    "cost-share",
+    "agriculture",
+    "agri-food",
+    "farm",
+    "producer",
+    "livestock",
+    "crop",
+    "irrigation",
+    "food processing",
+    "value-added",
+    "innovation",
+    "research",
+    "sustainability",
+    "environmental",
+    "biosecurity",
+    "traceability",
+    "water",
+    "greenhouse",
+    "efficiency",
+    "resilien",
+    "opportunit"
+  ],
+  "document_type_keywords": {
+    "guidelines": ["guideline", "guidelines", "program-guide"],
+    "application_form": ["application", "apply", "application-form"],
+    "faq": ["faq", "frequently-asked"],
+    "news_release": ["news-release", "news", "media-release"]
+  },
+  "section_filters": [],
+  "excluded_document_types": [
+    "faq",
+    "news_release"
+  ],
+  "allowed_domains": [
+    "alberta.ca"
+  ]
+}
