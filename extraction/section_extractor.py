@@ -1,27 +1,3 @@
-"""
-section_extractor.py  (v2 -- structure-aware PDF sectioning)
-
-Rule-based section splitting -- no LLM. HTML pages are split by heading
-elements (h1-h6). PDFs are split using, in priority order:
-
-  1. NUMBERED HEADINGS  -- "1.", "2.", "4.1.", "4.2.1." etc. Government
-     guideline PDFs (e.g. Ontario's OMAFA schedules) are almost always
-     numbered this way, and it's far more reliable than guessing from
-     capitalization. Detected by regex on a leading section number.
-
-  2. KNOWN HEADINGS     -- a whitelist of the exact section titles we
-     care about ("Eligible Applicants", "Financial Assistance", etc.).
-     Nova Scotia guideline PDFs use clean Title-Case headings on their
-     own lines with NO numbering, so the whitelist catches those.
-
-  3. SHAPE HEURISTIC    -- the original fuzzy fallback (short, Title Case
-     / ALL CAPS / ends in ":"), but now gated so it only fires on lines
-     that ALSO look structurally like standalone headings, which stops it
-     misfiring on ordinary body sentences (the main v1 bug).
-
-The whole point of the priority order: use real document structure where
-it exists, and only fall back to fuzzy shape-matching as a last resort.
-"""
 
 from __future__ import annotations
 
@@ -101,9 +77,6 @@ MIN_INTRO_PARAGRAPH_CHARS = 80
 
 
 def _looks_like_breadcrumb(text: str) -> bool:
-    """Breadcrumb trails ('Home/Farming.../Programs.../X') and nav strings
-    are not descriptions. Detected by the tell-tale separator run or a
-    leading 'Home' segment."""
     if text.count("/") >= 2:
         return True
     if re.match(r"^\s*home\s*/", text, re.IGNORECASE):
@@ -114,12 +87,6 @@ def _looks_like_breadcrumb(text: str) -> bool:
 
 
 def _looks_like_link_list(text: str) -> bool:
-    """A sidebar/related-links block is a run of short proper-noun phrases
-    separated by commas, with almost no connective prose. BC program pages
-    render these as a <p> ('B.C. Agri-Business Planning Program, B.C. Land
-    Matching Program, ...') right before the real description. Heuristic:
-    many comma-separated fragments, few sentence-ending periods relative to
-    commas, and a high proportion of Capitalized words."""
     commas = text.count(",")
     if commas < 2:
         return False
@@ -166,9 +133,6 @@ TITLE_ECHO_EXTRA_CHARS = 40
 
 
 def _is_real_intro_paragraph(text: str, title: str) -> bool:
-    """A real intro paragraph is reasonably long, isn't a breadcrumb, isn't
-    a sidebar link-list, isn't a site-wide notice, and isn't just an echo of
-    the page title."""
     if len(text) < MIN_INTRO_PARAGRAPH_CHARS:
         return False
     if SITE_NOTICE.search(text):
@@ -202,9 +166,6 @@ INTRO_LIST_MAX_ITEMS = 8
 
 
 def _with_following_list(paragraph, text: str) -> str:
-    """A paragraph that introduces a list ("SARM will deliver the following
-    programs to rural municipalities:") keeps the list's items, or the
-    description ends on a colon with nothing after it."""
     if not text.rstrip().endswith(":"):
         return text
     nxt = paragraph.find_next_sibling()
@@ -260,13 +221,6 @@ FILE_SIZE_NOTE = re.compile(r"\s*\((pdf|docx?|xlsx?)[,\s\u00a0]+[\d.,\s\u00a0\u2
 
 
 def extract_html_intro(soup: BeautifulSoup, max_paragraphs: int = 3) -> str:
-    """First substantial descriptive paragraph(s) on the page.
-
-    Skips breadcrumbs, nav strings, and paragraphs that merely echo the
-    page title (the BC failure mode). Searches the whole page, not just the
-    run immediately after the first heading, because BC program pages put a
-    sidebar/breadcrumb block between the H1 and the real description.
-    """
     headings = soup.find_all(HEADING_TAGS)
     # Start at the page's main heading (h1) when it has one: site-wide
     # notices, translation disclaimers and header blocks sit above it.
@@ -349,11 +303,6 @@ def _clean(line: str) -> str:
 
 
 def _is_running_header_candidate(line: str) -> bool:
-    """Running headers/footers are short title lines (the program name, the
-    department name) repeated at the top or bottom of every page. Candidates
-    are short, mostly letters, start with a capital, carry no terminal
-    punctuation, no '$', and are not bullets or real section headings --
-    so repeated table rows ("$30,000-$99,999 $5,000") are never stripped."""
     s = line.strip()
     if not s or len(s) > 80 or "$" in s:
         return False
@@ -369,8 +318,6 @@ def _is_running_header_candidate(line: str) -> bool:
 
 
 def _is_toc_or_page_mark(line: str) -> bool:
-    """Table-of-contents line, TOC heading, page number, or a short running
-    footer ending in "Page N of M"."""
     s = line.strip()
     if TOC_LINE.search(s) or TOC_HEADING.match(s) or PAGE_NUMBER.match(s) or VERSION_LINE.match(s):
         return True
@@ -382,11 +329,6 @@ def _is_toc_or_page_mark(line: str) -> bool:
 
 
 def strip_page_furniture(lines: list[str]) -> list[str]:
-    """Remove page numbers, stray bullet glyphs and running headers before
-    sectioning. Without this, a running header that falls mid-section is read
-    as a new heading and silently truncates the section at the page break --
-    the cause of fields ending mid-sentence ("...must be directly related to
-    the execution of")."""
     counts = Counter(l.strip() for l in lines if _is_running_header_candidate(l))
     repeated = {l for l, c in counts.items() if c >= 2}
     out = []
@@ -399,9 +341,6 @@ def strip_page_furniture(lines: list[str]) -> list[str]:
 
 
 def _append_body_line(body: list[str], line: str) -> None:
-    """Rejoin lines that PDF text extraction wrapped mid-sentence: if the
-    next line starts in lowercase and the previous line didn't finish a
-    sentence, it's a continuation, not a new item."""
     if body and line[:1].islower() and not body[-1].rstrip().endswith((".", ":", ";", "!", "?")):
         body[-1] = body[-1].rstrip() + " " + line.strip()
     else:
@@ -424,8 +363,6 @@ def _numbered_heading(line: str) -> str | None:
 
 
 def _known_heading(line: str) -> str | None:
-    """Return the line if it exactly matches a known section title
-    (case-insensitive, ignoring a trailing colon), else None."""
     normalized = fold(line.strip().rstrip(":").strip())
     if normalized in KNOWN_HEADINGS_FOLDED:
         return line.strip().rstrip(":")
@@ -437,11 +374,6 @@ HEADING_JOINING_WORDS = {"and", "of", "the", "for", "to", "in", "on", "or", "a",
 
 
 def _shape_heading(line: str) -> str | None:
-    """Fuzzy fallback -- but stricter than v1. Only treats a line as a
-    heading if it's short AND (ALL CAPS, or ends with ':', or is fully
-    Title Case with <=6 words). Crucially, a line that ends without any
-    heading-like shape is rejected, which stops ordinary sentences like
-    'The following costs are eligible...' from being read as headings."""
     line = line.strip()
     if not line or len(line) > 70:
         return None
@@ -484,10 +416,6 @@ def _detect_heading(line: str, allow_shape: bool) -> str | None:
 
 
 def _document_is_numbered(lines: list[str]) -> bool:
-    """If a doc has several numbered headings, it's a numbered doc and we
-    should NOT let the fuzzy shape heuristic fire (it only causes false
-    positives in that case). NS docs have zero numbered headings, so they
-    fall back to known+shape detection."""
     return sum(1 for l in lines if _numbered_heading(l)) >= 3
 
 
@@ -553,8 +481,6 @@ GUIDELINES_LINE = re.compile(r"^(program\s+)?guidelines$", re.IGNORECASE)
 
 
 def _is_title_stop(line: str) -> bool:
-    """A line that signals the title block has ended: a numbered heading, a
-    known heading, an interpretation/see-section note, or a sentence."""
     if _numbered_heading(line) or _known_heading(line):
         return True
     if re.match(r"^(for interpretation|see section|for more)", line, re.IGNORECASE):
@@ -570,10 +496,6 @@ def _is_title_stop(line: str) -> bool:
 
 
 def extract_pdf_title(text: str) -> str:
-    """Find the real program title, skipping running-header/logo boilerplate
-    ('Sustainable Canadian Agricultural Partnership', province name, tag
-    lines, year ranges). Stitches title lines that wrap, but stops at the
-    first heading/sentence/see-section marker."""
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     # Drop TOC entries and page marks only. Repeated lines are NOT removed
     # here: the program title is often repeated as a running header.
@@ -638,8 +560,6 @@ def extract_pdf_title(text: str) -> str:
 
 
 def _collapse_repeated_title(stitched: str) -> str:
-    """'Limestone Trucking Assistance Program Guidelines Limestone Trucking
-    Assistance Program' -> 'Limestone Trucking Assistance Program'."""
     words = stitched.split()
     n = len(words)
     # Find the longest prefix that recurs later in the string.
@@ -653,8 +573,6 @@ def _collapse_repeated_title(stitched: str) -> str:
 
 
 def _trim_to_sentence(text: str, max_chars: int) -> str:
-    """Cut at the last sentence end before max_chars instead of mid-word.
-    The old hard slice produced descriptions ending "...as well as"."""
     if len(text) <= max_chars:
         return text
     cut = text[:max_chars]
@@ -663,9 +581,6 @@ def _trim_to_sentence(text: str, max_chars: int) -> str:
 
 
 def pdf_preamble_lines(text: str) -> list[str]:
-    """The body lines before the PDF's first heading. Single-program guides
-    (NL's RALP) put the program's objective, funding rule and eligibility
-    there, ahead of numbered sections that each cover one practice."""
     lines = strip_page_furniture([_clean(l) for l in text.splitlines() if l.strip()])
     allow_shape = not _document_is_numbered(lines)
     out = []
@@ -696,9 +611,6 @@ def preamble_objective(lines: list[str], max_chars: int = 600) -> str:
 
 
 def preamble_lead_in_block(lines: list[str], lead_in: re.Pattern, max_items: int = 8) -> str:
-    """A lead-in line matching `lead_in` and ending in ":" ("In order to be
-    eligible, BMP activities must be:"), with the bullet items after it.
-    Wrapped item lines are joined to their item."""
     for i, line in enumerate(lines):
         if not (lead_in.search(line) and line.rstrip().endswith(":")):
             continue
@@ -718,9 +630,6 @@ def preamble_lead_in_block(lines: list[str], lead_in: re.Pattern, max_items: int
 
 
 def extract_pdf_intro(text: str, max_chars: int = 500) -> str:
-    """First real body paragraph -- the text under the first content
-    heading (Purpose/Objective/Overview), or failing that, the first
-    substantive non-heading line after the title block."""
     sections = extract_pdf_sections(text)
     for s in sections:
         h = s["heading"].lower()
@@ -745,18 +654,6 @@ def match_section(
     exclude: list[str] | None = None,
     include_heading: bool = False,
 ) -> str:
-    """Concatenate the body of every section whose heading matches any
-    `keywords` (case-insensitive substring) and matches NONE of `exclude`.
-
-    `exclude` is what lets "Eligible Expenses" match while "Ineligible
-    Expenses" / "Ineligible Costs" do not, even though the latter contain
-    the former as substrings.
-
-    `include_heading` prepends the heading text to each body -- useful when
-    the heading itself carries meaning (e.g. an all-caps 'ELIGIBLE
-    ACTIVITIES' whose list items are the real content) or when a section
-    body is empty because the list was captured as a sub-heading run.
-    """
     exclude = [fold(e) for e in (exclude or [])]
     out = []
     for s in sections:
@@ -791,14 +688,6 @@ def match_section_with_children(
     keywords: list[str],
     exclude: list[str] | None = None,
 ) -> str:
-    """Like match_section, but a matched section also absorbs the shape-only
-    sub-headings that follow it ("Feeding", "Hive Relocation", "Level 1")
-    together with their bodies, up to the next major heading.
-
-    Without this, a list such as "The following items are eligible:" followed
-    by category labels is cut at the first label, leaving only the lead-in.
-    HTML sections carry no "major" key and are treated as major, so the HTML
-    path is unaffected."""
     exclude = [fold(e) for e in (exclude or [])]
     kws = [fold(k) for k in keywords]
     out = []
