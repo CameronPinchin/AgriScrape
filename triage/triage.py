@@ -53,6 +53,10 @@ NOT_A_PROGRAM_PATTERNS = [
     r"^(agricultur(e|al) )?programs and services$",
     # the funding framework itself (its landing page or overall guide)
     r"^sustainable canadian agricultural partnership( \(sustainable cap\))?( program guide)?$",
+    # a department's home page: "Agriculture, Aquaculture and Fisheries -
+    # New Brunswick", "Department of Agriculture and Agri-Food"
+    r"^(department of |ministry of )?agriculture,? aquaculture,? and fisheries( [-–] [a-z .]+)?$",
+    r"^(department of |ministry of )?agriculture and agri-food( [-–] [a-z .]+)?$",
 ]
 NOT_A_PROGRAM_RE = re.compile("|".join(NOT_A_PROGRAM_PATTERNS), re.IGNORECASE)
 

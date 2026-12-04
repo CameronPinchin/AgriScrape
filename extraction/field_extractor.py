@@ -336,6 +336,7 @@ DOCUMENT_SUFFIX = re.compile(
     r"\s+(?:program(?:me)?\s+guide(?:lines)?|guidelines|application\s+guide|guide\s+du\s+programme)\b.*$",
     re.IGNORECASE,
 )
+PROGRAM_DESCRIPTION_HEADING = re.compile(r"\s+Program\s+Description\s*/.*$", re.IGNORECASE)
 NAME_PROGRAM_WORD = re.compile(r"\b(program|programme|initiative|fund|grant|incentive|volet|aide)\b", re.IGNORECASE)
 
 
@@ -350,9 +351,16 @@ def clean_program_name(name: str) -> str:
         stripped = DOCUMENT_PREFIX.sub("", text).strip()
         if stripped != text and NAME_PROGRAM_WORD.search(stripped):
             text = stripped
+        # NB guides: the cover title runs into the first heading,
+        # "Program Description/Objectives" ("Beneficial Management Practices
+        # Program Description/", "... Program Description/Objectives To ...").
+        text = PROGRAM_DESCRIPTION_HEADING.sub(" Program", text).strip()
         stripped = DOCUMENT_SUFFIX.sub("", text).strip()
         if stripped != text and NAME_PROGRAM_WORD.search(stripped):
             text = stripped
+        # After the suffix step, so "X Program Program Guide ..." still
+        # loses "Program Guide ..." first.
+        text = re.sub(r"\b(Program|Programme)\s+\1\b", r"\1", text)
     return _uncap_name(text)
 
 
@@ -386,14 +394,37 @@ LANGUAGE_TOGGLE_PREFIX = re.compile(
 )
 
 
+META_DESCRIPTION_MIN_CHARS = 40
+
+
+def _meta_description(soup: BeautifulSoup) -> str:
+    """The page's own summary (<meta name="description">), used only when no
+    intro paragraph was found. NB services pages carry a full sentence there
+    ("DAAF provides financial assistance for the transportation of ...")."""
+    for attrs in ({"name": "description"}, {"property": "og:description"}, {"name": "dcterms.description"}):
+        tag = soup.find("meta", attrs=attrs)
+        if tag is None:
+            continue
+        text = " ".join(str(tag.get("content") or "").split())
+        if len(text) >= META_DESCRIPTION_MIN_CHARS:
+            return text
+    return ""
+
+
 def _extract_from_html(html_text: str) -> dict:
     soup = BeautifulSoup(html_text, "html.parser")
+    # Site footers (links, copyright, feedback forms) are never program
+    # content, but run on from the last section when left in.
+    for footer in soup.find_all("footer"):
+        footer.decompose()
 
     title_tag = soup.find("h1") or soup.find("title")
     program_name = title_tag.get_text(strip=True) if title_tag else ""
     program_name = clean_program_name(program_name)
 
     description = LANGUAGE_TOGGLE_PREFIX.sub("", extract_html_intro(soup)).strip()
+    if not description:
+        description = _meta_description(soup)
     sections = extract_html_sections(soup)
     full_text = soup.get_text(" ", strip=True)
 
