@@ -810,6 +810,8 @@ MAJOR_HEADING_HINTS = (
     "deadline", "reporting", "requirement", "priorit", "stacking", "ineligible", "objective",
     "overview", "criteria", "eligibility", "eligible applicant", "funding",
     "financial", "expense", "appendix", "definitions", "important dates",
+    # closing sections of NB guides, absorbed into expenses otherwise
+    "administrative guideline", "how to apply", "other requirements", "regional collaboration",
     # French
     "admissib", "demande", "depot", "aide financ", "depense", "objectif", "contact",
     "renseignement", "annexe", "versement", "reddition",

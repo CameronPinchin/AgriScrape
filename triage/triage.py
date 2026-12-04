@@ -28,7 +28,10 @@ NON_GRANT_PATTERNS = [
     # BRM hub pages (AgriInsurance, AgriStability, AgriInvest, AgriRecovery)
     r"business risk management", r"gestion des risques de l['’]entreprise",
     r"\baward(s)?\b", r"recognition", r"century farm", r"hall of fame",
-    r"premises id", r"traceability regist",  # registries, not grants
+    r"premises id", r"traceability regist", r"\bregistry\b",  # registries, not grants
+    # compensation for wildlife losses, delivered through crop insurance
+    # (BC's Agriculture Wildlife Program is caught by its URL instead)
+    r"wildlife (damage )?compensation",
     # French
     # (not bare "assurance": "Quality Assurance" programs are grants)
     r"^assurance\b", r"programme d['’]assurance", r"assurance[- ]r[ée]colte", r"assurance[- ]stabilisation",
@@ -57,6 +60,9 @@ NOT_A_PROGRAM_PATTERNS = [
     # New Brunswick", "Department of Agriculture and Agri-Food"
     r"^(department of |ministry of )?agriculture,? aquaculture,? and fisheries( [-–] [a-z .]+)?$",
     r"^(department of |ministry of )?agriculture and agri-food( [-–] [a-z .]+)?$",
+    # a list of other agencies' incentives (NB "Solar Energy Project
+    # Incentives and Programs": NB Power, Canada Greener Homes)
+    r"project incentives and programs$",
 ]
 NOT_A_PROGRAM_RE = re.compile("|".join(NOT_A_PROGRAM_PATTERNS), re.IGNORECASE)
 

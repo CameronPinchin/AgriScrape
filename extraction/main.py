@@ -129,17 +129,37 @@ DYNAMIC_INCLUDE_RE = re.compile(
     re.IGNORECASE,
 )
 MAX_DYNAMIC_INCLUDES = 3
+INCLUDE_PLACEHOLDER_RE = re.compile(r'<div id="(dynamic_include_filter_div_\d+)"\s*>\s*</div>', re.IGNORECASE)
+# .../services/services_renderer.201573.Name.html
+#   -> .../services/services_renderer/_jcr_content/mainContent_par/serviceinfo.201573.Name.ttl.html
+SERVICES_PAGE_RE = re.compile(r"^(?P<base>.*/services_renderer)\.(?P<selectors>[^/]+?)\.html$", re.IGNORECASE)
+
+
+def _services_fragment_url(page_url: str) -> str:
+    match = SERVICES_PAGE_RE.match(page_url.split("?")[0].split("#")[0])
+    if not match:
+        return ""
+    return f"{match.group('base')}/_jcr_content/mainContent_par/serviceinfo.{match.group('selectors')}.ttl.html"
 
 
 def _expand_dynamic_includes(fetched):
     from urllib.parse import urljoin
 
     text = fetched.text or ""
-    matches = DYNAMIC_INCLUDE_RE.findall(text)[:MAX_DYNAMIC_INCLUDES]
-    if not matches:
+    includes = []
+    for div_id, path in DYNAMIC_INCLUDE_RE.findall(text)[:MAX_DYNAMIC_INCLUDES]:
+        includes.append((div_id, urljoin(fetched.url or "", path.replace("\\/", "/"))))
+    if not includes:
+        # extraction.fetcher strips <script> contents, so the jQuery.get URL
+        # is usually gone and only the placeholder div is left. NB's
+        # fragment URL follows a fixed pattern from the page URL.
+        placeholder_match = INCLUDE_PLACEHOLDER_RE.search(text)
+        fragment_url = _services_fragment_url(fetched.url or "")
+        if placeholder_match and fragment_url:
+            includes.append((placeholder_match.group(1), fragment_url))
+    if not includes:
         return fetched
-    for div_id, path in matches:
-        fragment_url = urljoin(fetched.url or "", path.replace("\\/", "/"))
+    for div_id, fragment_url in includes:
         fragment = _fetch_raw(fragment_url)
         if fragment.error or not fragment.text:
             print(f"           ! include not loaded: {fragment_url}: {fragment.error}")

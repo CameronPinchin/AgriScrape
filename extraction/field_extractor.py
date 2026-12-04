@@ -540,6 +540,31 @@ def _starts_with_table_row(text: str) -> bool:
     return len(MONEY_PATTERN.findall(first)) >= TABLE_ROW_AMOUNTS
 
 
+REPEATED_LINE_MIN_CHARS = 12
+
+
+def _drop_repeated_lines(fields: dict) -> dict:
+    """Guides with several program elements repeat the same list under each
+    ("Eligible Applicants" for Element 1, 2 and 3 of NB's EARI guide), and
+    section matching joins them. Keep each line once per field. Unlike
+    _dedupe_fields (web pages), nothing is removed across fields."""
+    out = dict(fields)
+    for field in ("eligibility_requirements", "financial_assistance", "eligible_expenses"):
+        text = out.get(field) or ""
+        if not text:
+            continue
+        seen: set[str] = set()
+        kept: list[str] = []
+        for line in text.split("\n"):
+            key = " ".join(line.split()).lower().rstrip(".,;")
+            if len(key) >= REPEATED_LINE_MIN_CHARS and key in seen:
+                continue
+            seen.add(key)
+            kept.append(line)
+        out[field] = "\n".join(kept)
+    return out
+
+
 def _extract_from_pdf(pdf_text: str, source_url: str = "") -> dict:
     sections = extract_pdf_sections(pdf_text)
     description = extract_pdf_intro(pdf_text)
@@ -559,7 +584,7 @@ def _extract_from_pdf(pdf_text: str, source_url: str = "") -> dict:
         if not financial or _starts_with_table_row(financial):
             financial = _financial_fallback(preamble_text) or financial
 
-    return {
+    return _drop_repeated_lines({
         "program_name": clean_program_name(extract_pdf_title(pdf_text)),
         "description": description,
         "year": _year_fallback(pdf_text) or _year_from_url(source_url),
@@ -569,7 +594,7 @@ def _extract_from_pdf(pdf_text: str, source_url: str = "") -> dict:
             match_section_with_children(sections, FIELD_KEYWORDS["eligible_expenses"], exclude=FIELD_EXCLUDE["eligible_expenses"])
             or _match_with_absorption(sections, "eligible_expenses")
         ),
-    }
+    })
 
 
 # pdfminer writes glyphs it cannot map as "(cid:131)" -- in Quebec guides,
