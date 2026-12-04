@@ -12,7 +12,7 @@ import re
 import time
 from pathlib import Path
 
-from extraction.fetcher import fetch_document
+from extraction.fetcher import fetch_document as _fetch_raw
 from extraction.field_extractor import (
     extract_fields_from_document,
     fields_from_listing_card,
@@ -113,6 +113,74 @@ def order_and_cap_documents(documents_meta: list[dict], program_url: str = "") -
             else:
                 kept[-1] = page
     return kept, len(ordered) - len(kept)
+
+
+# --- Server-side includes loaded by script --------------------------------
+# NB "services_renderer" pages ship an empty placeholder and load their real
+# content from a fragment URL with jQuery:
+#   <div id="dynamic_include_filter_div_48907"></div>
+#   jQuery.get("\/content\/gnb\/...\/serviceinfo.201573....ttl.html", ...)
+# A plain fetch never runs that script, so the page looks empty. The
+# fragment is ordinary HTML on the same host: fetch it and put it where the
+# placeholder is.
+DYNAMIC_INCLUDE_RE = re.compile(
+    r'<div id="(dynamic_include_filter_div_\d+)"\s*>\s*</div>\s*<script[^>]*>\s*'
+    r'jQuery\.get\(\s*"([^"]+?\.html)"',
+    re.IGNORECASE,
+)
+MAX_DYNAMIC_INCLUDES = 3
+INCLUDE_PLACEHOLDER_RE = re.compile(r'<div id="(dynamic_include_filter_div_\d+)"\s*>\s*</div>', re.IGNORECASE)
+# .../services/services_renderer.201573.Name.html
+#   -> .../services/services_renderer/_jcr_content/mainContent_par/serviceinfo.201573.Name.ttl.html
+SERVICES_PAGE_RE = re.compile(r"^(?P<base>.*/services_renderer)\.(?P<selectors>[^/]+?)\.html$", re.IGNORECASE)
+
+
+def _services_fragment_url(page_url: str) -> str:
+    match = SERVICES_PAGE_RE.match(page_url.split("?")[0].split("#")[0])
+    if not match:
+        return ""
+    return f"{match.group('base')}/_jcr_content/mainContent_par/serviceinfo.{match.group('selectors')}.ttl.html"
+
+
+def _expand_dynamic_includes(fetched):
+    from urllib.parse import urljoin
+
+    text = fetched.text or ""
+    includes = []
+    for div_id, path in DYNAMIC_INCLUDE_RE.findall(text)[:MAX_DYNAMIC_INCLUDES]:
+        includes.append((div_id, urljoin(fetched.url or "", path.replace("\\/", "/"))))
+    if not includes:
+        # extraction.fetcher strips <script> contents, so the jQuery.get URL
+        # is usually gone and only the placeholder div is left. NB's
+        # fragment URL follows a fixed pattern from the page URL.
+        placeholder_match = INCLUDE_PLACEHOLDER_RE.search(text)
+        fragment_url = _services_fragment_url(fetched.url or "")
+        if placeholder_match and fragment_url:
+            includes.append((placeholder_match.group(1), fragment_url))
+    if not includes:
+        return fetched
+    for div_id, fragment_url in includes:
+        fragment = _fetch_raw(fragment_url)
+        if fragment.error or not fragment.text:
+            print(f"           ! include not loaded: {fragment_url}: {fragment.error}")
+            continue
+        placeholder = re.compile(r'<div id="' + re.escape(div_id) + r'"\s*>\s*</div>')
+        text = placeholder.sub(lambda _m: fragment.text, text, count=1)
+    try:
+        fetched.text = text
+        return fetched
+    except Exception:
+        import dataclasses
+        return dataclasses.replace(fetched, text=text)
+
+
+def fetch_document(url: str):
+    """fetch_document from extraction.fetcher, with script-loaded includes
+    (NB services pages) expanded into the HTML."""
+    fetched = _fetch_raw(url)
+    if fetched.error or fetched.content_type != "html":
+        return fetched
+    return _expand_dynamic_includes(fetched)
 
 
 def extract_fields(fetched, pdf_text: str | None, name_hint: str = "") -> dict:

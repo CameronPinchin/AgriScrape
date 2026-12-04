@@ -408,6 +408,9 @@ def _append_body_line(body: list[str], line: str) -> None:
         body.append(line)
 
 
+NUMBERED_SENTENCE_LOWER_WORDS = 3
+
+
 def _numbered_heading(line: str) -> str | None:
     """Return the normalized heading text if `line` is a numbered heading,
     else None."""
@@ -419,6 +422,14 @@ def _numbered_heading(line: str) -> str | None:
     if len(title.split()) > 12:
         return None
     if title.endswith((".", ",", ";")):
+        return None
+    # Several lower-case content words make it a numbered sentence ("2. To
+    # access funding under the On-Farm Energy Efficiency"), not a heading
+    # ("4.1.1. Eligible Activities", "3. Enhanced Pasture and Grassland
+    # Health").
+    lower_words = [w for w in re.findall(r"[^\W\d_][\w'’-]*", title)
+                   if w[0].islower() and w.lower() not in HEADING_JOINING_WORDS]
+    if len(lower_words) >= NUMBERED_SENTENCE_LOWER_WORDS:
         return None
     return f"{number} {title}"
 
@@ -491,6 +502,25 @@ def _document_is_numbered(lines: list[str]) -> bool:
     return sum(1 for l in lines if _numbered_heading(l)) >= 3
 
 
+# A list item on the next line ("a) be a Processor", "ii. the applicant")
+# starts in lower case too, but follows a real heading.
+LIST_ITEM_START = re.compile(r"^\(?([a-z]|[ivx]+)[).]\s")
+
+
+def _continues_as_sentence(lines: list[str], index: int) -> bool:
+    """A numbered line whose next line carries on in lower case is a
+    numbered sentence, not a heading: "2. To access funding under the
+    On-Farm Energy Efficiency" / "Upgrades BMP the applicant must have..."
+    is fine, but "1. Have an approved ... Plan" / "completed in the 4th
+    edition ..." is the wrapped first line of a numbered condition."""
+    if index + 1 >= len(lines):
+        return False
+    nxt = lines[index + 1].strip()
+    if not nxt or LIST_ITEM_START.match(nxt):
+        return False
+    return nxt[0].islower()
+
+
 def extract_pdf_sections(text: str) -> list[dict]:
     lines = strip_page_furniture([_clean(l) for l in text.splitlines() if l.strip()])
     allow_shape = not _document_is_numbered(lines)
@@ -500,8 +530,10 @@ def extract_pdf_sections(text: str) -> list[dict]:
     current_major = True
     current_body: list[str] = []
 
-    for line in lines:
+    for index, line in enumerate(lines):
         heading = _detect_heading(line, allow_shape=allow_shape)
+        if heading and _numbered_heading(line) and _continues_as_sentence(lines, index):
+            heading = None
         if heading is not None:
             if current_heading is not None:
                 sections.append({"heading": current_heading, "body": "\n".join(current_body), "major": current_major})
@@ -778,6 +810,8 @@ MAJOR_HEADING_HINTS = (
     "deadline", "reporting", "requirement", "priorit", "stacking", "ineligible", "objective",
     "overview", "criteria", "eligibility", "eligible applicant", "funding",
     "financial", "expense", "appendix", "definitions", "important dates",
+    # closing sections of NB guides, absorbed into expenses otherwise
+    "administrative guideline", "how to apply", "other requirements", "regional collaboration",
     # French
     "admissib", "demande", "depot", "aide financ", "depense", "objectif", "contact",
     "renseignement", "annexe", "versement", "reddition",
