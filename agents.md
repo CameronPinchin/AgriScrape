@@ -4,6 +4,8 @@
 > Read this top to bottom before changing code. It explains not just *what*
 > the system does but *why* it is built the way it is — the rationale is what
 > keeps you from re-introducing bugs that were already fixed.
+>
+> Last updated: 2026-12-09.
 
 ---
 
@@ -11,114 +13,114 @@
 
 AgriScrape discovers and extracts **Canadian provincial agricultural funding
 program data** from provincial government websites, and turns it into clean,
-structured records. Governments publish these programs with no shared format:
-data lives in HTML pages and/or PDF guidelines, and every province's site is
-different.
+structured records for the IPRESMA team (Strategic Policy Branch, AAFC). The
+records end up in a **SharePoint Excel table** ("Programs"), classified by the
+team's methodology.
 
-The end goal: a maintained, re-runnable dataset of agricultural programs
-across **all ten provinces**, each program described by a fixed set of fields.
+Governments publish these programs with no shared format: data lives in HTML
+pages and/or PDF guidelines, every province's site is different, and Quebec's
+is in French.
 
-**Supported provinces:** Ontario (ON), Nova Scotia (NS),
-British Columbia (BC). Alberta (AB), Saskatchewan (SK),
-New Brunswick (NB), Newfoundland & Labrador (NL).
-**To be added**: Manitoba (MB),  Quebec (QC), Prince Edward Island (PE)
-**Explicitly excluded:** the three territories — Yukon (YT), Northwest
-Territories (NT), Nunavut (NU). Do not add them.
+**Scope:** all ten provinces. **Explicitly excluded:** the three territories
+(YT, NT, NU). Do not add them.
+
+| Province | Code | Config | State (2026-12) |
+|---|---|---|---|
+| Nova Scotia | NS | `nova_scotia.json` | 21/21 clean |
+| Ontario | ON | `ontario.json` | 21 clean, 7 fallback (5 are adaptcouncil card-only) |
+| Quebec | QC | `quebec.json` | 21 clean, 3 fallback |
+| Newfoundland & Labrador | NL | `newfoundland.json` | 14 clean, 0 fallback |
+| Saskatchewan | SK | `saskatchewan.json` | 11 clean, 0 fallback; streams not yet split |
+| Alberta | AB | `alberta.json` | 9/9 clean |
+| British Columbia | BC | `british_columbia.json` | 6 clean, 2 fallback, 9 non-grant |
+| New Brunswick | NB | `newbrunswick.json` | 12 clean, 4 fallback |
+| Prince Edward Island | PE | `pei.json` (draft) | not yet run |
+| Manitoba | MB | `manitoba.json` (draft) | not yet run |
+
+Counts are triage routes (§10) from the latest per-province runs.
 
 ---
 
 ## 2. Hard constraints
 
-1. **The core pipeline is LLM-free.** Discovery and extraction use pure Python
-   (`requests`, `BeautifulSoup`, `pdfplumber`, `re`). There is **no API budget**.
-   A full run must cost nothing and be fully reproducible. An LLM may be added
-   **only** as a gated local fallback (see §9) — never in the default path.
+1. **The core pipeline is LLM-free.** Discovery, extraction and triage are pure
+   Python (`requests`, `BeautifulSoup`, `pdfplumber`, `re`). No API budget; a
+   full run costs nothing and is reproducible. An LLM is used only in the
+   *classification* step (currently Copilot, by hand) and possibly later as a
+   gated fallback (§11) — never in the default extraction path.
 2. **Deterministic and reproducible.** Same input → same output, every run.
-   This is what makes incremental re-runs and change detection correct.
-3. **Config-driven, not province-specific code.** Adding a province should mean
-   adding a JSON config file, not editing application logic. Keep province
-   specifics in `config/provinces/<name>.json`.
-4. **Fail loud and local.** A broken page should produce a flagged/low-confidence
-   record or a logged skip — never a silent wrong value, and never a crash that
-   stops the whole run. See §8.
+3. **Config-driven, not province-specific code.** Adding a province means adding
+   a JSON config. When a province needs new handling, write it as a general
+   rule keyed on page *shape* (e.g. "a page whose content is loaded from a
+   fragment URL"), not on the province, and test it against every province
+   (§14.1).
+4. **Fail loud and local.** A broken page produces a flagged / low-confidence
+   record or a logged skip — never a silent wrong value, never a crash that
+   stops the run.
+5. **Name and Description end up in English.** French is translated at the
+   classification/merge step, not during extraction (§12).
 
 ---
 
-## 3. Architecture — Three stages
+## 3. Architecture
 
 ```
-  DISCOVERY                 EXTRACTION                 CLASSIFICATION
- (manifest_creation)        (agriScrape)               (separate stage)
-        │                        │                            │
-  crawl province           read manifest,               triage records,
-  sites, score links,      pick best doc(s)             LLM fallback on
-  filter dead/junk    ───▶  per program, pull    ───▶   deficient ones
-        │                   fields                       (future)
-        ▼                        ▼                            ▼
-   manifest.json          programs.json / .csv        final dataset
+ DISCOVERY        EXTRACTION         TRIAGE           EXPORT              CLASSIFICATION        INTEGRATION
+ discovery/  ──▶  extraction/  ──▶   triage/   ──▶    export_province.py ──▶ Copilot + merge.py ──▶ SharePoint
+ manifest.json    programs.json       routes per       output/<PROV>/        classified XLSX       (planned, §13)
+                  programs.xlsx       record           programs_<PROV>.xlsx
+                  run_log.json                         programs_<PROV>.csv
 ```
 
-- **Stages communicate only through files** (`manifest.json`, then
-  `programs.json`). This separation is deliberate: each stage evolves and is
-  tested independently.
-- **Discovery and Extraction** are being merged into one orchestrated project
-  (see §11) but remain logically distinct stages.
-- **Classification** stays a *separate* stage the orchestrator calls, never code
-  merged into extraction — it has a different dependency profile (LLM/API) and a
-  different iteration rhythm. The `programs.json` file is the interface.
+- **Stages communicate only through files** (`manifest.json`, `programs.json`,
+  the per-province XLSX/CSV). Each stage is tested independently.
+- `run.py` runs discovery → extraction → triage. Export, classification and
+  merge are run by hand per province (§16).
+- Classification is a separate stage with a different dependency profile (an
+  LLM). It never moves into extraction.
 
 ---
 
-## 4. Repository layout (merged target)
+## 4. Repository layout
 
 ```
-agriScrape/
-├── run.py                    # orchestrator: discovery → extraction → triage → archive
-├── config/
-│   └── provinces/            # ontario.json, nova_scotia.json, british_columbia.json, ...
-├── common/                   # shared by BOTH phases — ONE canonical copy each
-│   ├── models.py             #   ProgramSource, DiscoveredDocument, ALLOWED_DOCUMENT_TYPES,
-│   │                         #   canonicalize_url, content_hash, generate_program_id,
-│   │                         #   generate_document_id, utcnow_iso
-│   ├── idgen.py              #   (if separate) canonicalize_url, generate_program_id
-│   ├── crawler.py            #   fetch() + RawDocument
-│   └── discovery_filters.py  #   domain_allowed, looks_like_dead_page
-├── discovery/                # (formerly manifest_creation)
-│   ├── main.py               #   run()/main(); discover_province, fetch_and_classify
-│   ├── finder.py             #   link discovery + scoring + section scoping
-│   ├── document_classifier.py#   classify a document's ROLE (guidelines/resource/...)
-│   ├── validator.py          #   validate_programs + dead/junk doc pruning
-│   ├── config_loader.py      #   loads province JSON → ProvinceConfig
-│   ├── exporter.py           #   writes manifest.json
-│   └── logging_config.py
-├── extraction/               # (formerly agriScrape)
-│   ├── main.py               #   run()/main(); process_program, build_record
-│   ├── fetcher.py            #   fetch_document + FetchedDocument
-│   ├── pdf_parser.py         #   extract_pdf_text (pdfplumber)
-│   ├── section_extractor.py  #   HTML + PDF section splitting (structure-aware)
-│   ├── field_extractor.py    #   the 6/7 fields + quality_flags QA layer
-│   ├── subprogram_splitter.py#   umbrella/schedule + index/listing page splitting
-│   ├── incremental.py        #   skip-unchanged logic (content_hash diff)
-│   ├── validator.py          #   validate_record (confidence + issues)
-│   └── output_writer.py      #   programs.json / programs.csv / run_log.json
-├── triage/
-│   └── triage.py             #   route records: clean / needs_fallback / non_grant_skip
-├── fallback/                 # (future) local-LLM rescue for needs_fallback records
-└── output/
-    ├── manifest.json         # discovery output = extraction input
-    ├── programs.json         # extraction output (the dataset)
-    ├── programs.csv
-    ├── run_log.json
-    └── prev/                 # archived previous run, for incremental diffing
-        ├── manifest.json
-        └── programs.json
+AgriScrape/
+├── run.py                     # discovery → extraction → triage; archives output/ to output/prev/
+├── export_province.py         # per-province deliverable: triage + XLSX/CSV of chosen routes
+├── config/provinces/          # one JSON per province (§15). Configs not being run live in tmp/
+├── common/                    # shared by discovery AND extraction — one canonical copy
+│   ├── models.py              #   ProgramSource, ALLOWED_DOCUMENT_TYPES, canonicalize_url, hashes
+│   ├── idgen.py               #   canonicalize_url, generate_program_id
+│   ├── crawler.py             #   fetch() + RawDocument (discovery)
+│   └── discovery_filters.py   #   domain_allowed, looks_like_dead_page
+├── discovery/
+│   ├── main.py                #   discover_province; fetches each candidate's related_urls
+│   ├── finder.py              #   link scoring, section scoping, PDF grouping (§7.1)
+│   ├── document_classifier.py #   document ROLE (guidelines / resource / form / ...)
+│   ├── validator.py           #   dead/junk document pruning
+│   ├── config_loader.py, exporter.py, logging_config.py
+├── extraction/
+│   ├── main.py                #   process_program and the page-shape handlers (§6)
+│   ├── fetcher.py             #   fetch_document: strips script/style/nav/header/footer/noscript
+│   ├── pdf_parser.py          #   extract_pdf_text: column-aware pdfplumber reading (§8.1)
+│   ├── section_extractor.py   #   HTML + PDF section splitting, intro/title extraction (§8)
+│   ├── field_extractor.py     #   fields, fallbacks, name cleaning, merge, quality_flags (§9)
+│   ├── shared_guide.py        #   one PDF guide covering several programs (§6.6)
+│   ├── subprogram_splitter.py #   schedule/index/sub-page/partner-link detection (§6)
+│   ├── validator.py           #   validate_record: confidence + issues
+│   ├── output_writer.py       #   programs.json / CSV / SharePoint-layout XLSX (§5.3)
+│   ├── incremental.py         #   NOT WIRED IN — see §17
+│   └── manifest_reader.py
+├── triage/triage.py           # routes: CLEAN / NEEDS_FALLBACK / NON_GRANT_SKIP / NOT_A_PROGRAM
+├── classification/
+│   ├── merge.py               #   puts Copilot's classifications (and translations) into the XLSX
+│   └── copilot/               #   saved Copilot replies
+└── output/                    # manifest.json, programs.json/.csv/.xlsx, run_log.json, <PROV>/, prev/
 ```
 
 > **The `common/` package is load-bearing.** Discovery and extraction MUST
-> compute identical `program_id`/`document_id`/`content_hash` values, or
-> incremental change-detection silently breaks. Keep exactly one copy of the ID
-> and hashing logic, imported by both. Historically these were duplicated across
-> two projects and drifted — do not let that happen again.
+> compute identical `program_id`/`document_id`/`content_hash`, or change
+> detection silently breaks. Keep exactly one copy of the ID/hash logic.
 
 ---
 
@@ -126,411 +128,419 @@ agriScrape/
 
 ### 5.1 `manifest.json` (discovery → extraction)
 
-Program-centric, **not** page-centric: one entry per logical program, holding
-every authoritative document for it.
+Program-centric: one entry per logical program, holding every document for it.
 
 ```jsonc
 {
-  "manifest_version": "2.0",
-  "generated_at": "<iso timestamp>",
-  "program_count": 83,
-  "programs": [
+  "program_id": "bc-d2e3b88bb8",          // province + sha1(canonical_url)[:10]
+  "province": "BC",
+  "program_name_hint": "Agri-Ecosystem Stewardship Initiative",  // the link text
+  "canonical_url": "https://.../agri-ecosystem-stewardship-initiative",
+  "documents": [
     {
-      "program_id": "bc-d2e3b88bb8",          // province + sha1(canonical_url)[:10]
-      "province": "BC",
-      "program_name_hint": "Agri-Ecosystem Stewardship Initiative",
-      "canonical_url": "https://.../agri-ecosystem-stewardship-initiative",
-      "authority": "British Columbia Ministry of Agriculture and Food",
-      "discovery_keywords_matched": ["initiative"],
-      "discovery_score": 0.137,
-      "status": "validated",
-      "crawl_timestamp": "<iso>",
-      "documents": [
-        {
-          "document_id": "bc-d2e3b88bb8-doc-d2e3b88b", // program_id + sha1(canonical)[:8]
-          "url": "https://.../page/",
-          "canonical_url": "https://.../page",
-          "document_type": "guidelines",   // see ALLOWED_DOCUMENT_TYPES
-          "content_type": "html",          // "html" | "pdf" | "unknown"
-          "http_status": 200,
-          "content_hash": "<sha256 of fetched bytes, or null on fetch failure>",
-          "crawl_timestamp": "<iso>",
-          "fetch_error": null
-        }
-      ]
+      "document_id": "bc-d2e3b88bb8-doc-d2e3b88b",
+      "url": "...", "canonical_url": "...",
+      "document_type": "guidelines",       // ALLOWED_DOCUMENT_TYPES
+      "content_type": "html",              // html | pdf | unknown
+      "http_status": 200,
+      "content_hash": "<sha256 or null>"
     }
   ]
 }
 ```
 
-- **`content_hash` is the change-detection signal.** Present iff the fetch
-  succeeded (HTTP 200). Null means 404/error. Incremental mode diffs the set of
-  `(document_id, content_hash)` pairs between runs.
-- **`document_type`** values (`ALLOWED_DOCUMENT_TYPES`): `landing_page`,
-  `program_page`, `guidelines`, `application_form`, `resource`, `faq`,
-  `news_release`, `unknown`. **`resource` must be in this set** or the validator
-  rejects resource-classified docs (see §7, the classifier fix).
+`document_type` values: `landing_page`, `program_page`, `guidelines`,
+`application_form`, `resource`, `faq`, `news_release`, `unknown`.
 
-### 5.2 `programs.json` (extraction output = the dataset)
-
-One record per program (umbrella/index pages expand to several — see §6).
+### 5.2 `programs.json` (extraction output)
 
 ```jsonc
 {
-  "province": "BC",
-  "program_id": "bc-7ef85315d7",
-  "source_url": "https://.../agri-business-planning-program",
-  "program_name": "B.C. Agri-Business Planning Program",
+  "province": "NB",
+  "program_id": "nb-9706c11b57",
+  "source_url": "https://.../aafp-program-guidelines.pdf",
+  "program_name": "Advancing Agri-Food Processing Program",
   "description": "...",
-  "year": "2026",                        // single year, range, or "Ongoing"
+  "year": "Ongoing",                   // single year, range, or "Ongoing"
   "eligibility_requirements": "...",
-  "financial_assistance": "...",         // FREE-TEXT string (decided, not structured)
+  "financial_assistance": "...",       // free text, by decision (not structured)
   "eligible_expenses": "...",
-  "extraction_confidence": 0.8,          // filled_core_fields / 5, halved if flagged
-  "quality_flags": [],                   // list of content-quality problems; [] = clean
-  "parent_program_id": "on-6cf8acda5b"   // present only on schedule/index children
+  "extraction_confidence": 1.0,        // filled core fields / 5, halved when flagged
+  "quality_flags": [],                 // content problems (§9.4); [] = no problem found
+  "parent_program_id": "..."           // only on records split from another (§6)
 }
 ```
 
-### 5.3 The six target fields + the schema rules
+### 5.3 The SharePoint XLSX layout (`output_writer.py`)
 
-The dataset describes each program with six fields (a seventh, dates/`year`, is
-soft):
+Exactly 20 columns, the team's table:
 
-1. **program_name** — REQUIRED (bare-minimum identification)
-2. **province** — REQUIRED (given, not extracted)
-3. **description** — REQUIRED (bare-minimum identification)
-4. **year** / start-end date — OPTIONAL (hard to get; not a failure if missing)
-5. **eligibility_requirements** — expected for grant programs; legitimately
-   absent for non-grant programs (insurance, awards, registries)
-6. **financial_assistance** — FREE-TEXT string. **Decision: kept free-text**
-   (e.g. "up to 70%, $500–$2,000"), NOT structured. Structured extraction was
-   considered and rejected as too failure-prone for a rule-based extractor.
-7. **eligible_expenses** — expected for grant programs; legitimately absent for
-   non-grant programs.
+`NEW, Status, GEID, Location, Release Type, Name, Program Start Date, Program
+End Date, GE Category, GE Type, Framework, GE Sector, OECD Type, OECD
+Classification, WTO, WTO Classification, Direct Payment, Source Link,
+Description, Comments`
 
-**Key distinction the whole system turns on:** a missing field because
-*extraction failed* (fixable, worth an LLM fallback) vs. missing because *the
-data legitimately isn't there* (a non-grant program — insurance/award/registry —
-that has no eligibility/expenses section). Triage (§10) separates these. Do not
-treat every empty field as a failure.
+- Extraction fills Location (full province name), Name, Source Link,
+  Description, and dates where found. Most other columns are **left empty on
+  purpose** — they are filled by classification (§12) or by the team.
+- `XLSX_INCLUDE_HEADER`: `False` writes data rows only (paste into the table);
+  `True` writes a header row and a named Excel table (`XLSX_TABLE_NAME`, must be
+  a valid Excel name — no spaces), which a Power Automate flow needs.
+- Rows triage would send for review get an amber fill and an
+  "AgriScrape: needs review - …" note in Comments.
+- `_save_with_fallback` writes to a temp file and swaps it in; if the target is
+  open in Excel (locked), it writes a timestamped copy instead of failing.
+- JSON is written before CSV/XLSX, so an XLSX error never loses the run.
 
 ### 5.4 Deterministic IDs
 
-- `program_id = "{province_code_lower}-{sha1(canonical_url)[:10]}"`
+- `program_id = "{province_lower}-{sha1(canonical_url)[:10]}"`
 - `document_id = "{program_id}-doc-{sha1(canonical_url)[:8]}"`
-- **Canonicalization** strips fragments, trailing slashes, tracking params, and
-  Ontario's `redirect_id`/`redirect_year` query params. Stable canonical URL →
-  stable ID across runs. This is the backbone of dedup and incremental skipping.
+- Canonicalization strips fragments, trailing slashes, tracking params and
+  Ontario's `redirect_id`/`redirect_year`.
 
 ---
 
-## 6. Special page shapes (extraction)
+## 6. Page shapes (extraction `main.py` + `subprogram_splitter.py`)
 
-Two page shapes expand ONE manifest entry into MANY records. Both are strictly
-**one hop** (a child is never itself expanded — bounds the crawl, prevents loops):
+Most programs are "one page (+ up to 2 PDFs) → one record". These shapes are
+handled specially. All expansion is strictly **one hop**: a child is never
+itself expanded.
 
-- **Umbrella / schedule pages** — a program page linking to "Schedule 1..N"
-  child pages, each a distinct sub-program (e.g. Ontario's Biosecurity
-  Enhancement Initiative → 7 schedules). Each schedule becomes its own record;
-  the umbrella page itself is not emitted. Children carry `parent_program_id`.
-- **Index / listing pages** — a page listing many programs with status markers
-  ("Accepting Applications", "Program Closed") + "Learn More" links (e.g.
-  adaptcouncil.org). Each child program becomes its own record; the listing page
-  is not emitted.
+### 6.1 Schedule / umbrella pages → one record per schedule
+A program page linking to "Schedule 1..N" child pages (Ontario's Biosecurity
+Enhancement Initiative → 7 schedules). The umbrella is not emitted; children
+carry `parent_program_id`. Run log: `umbrella_split`.
 
-Handled in `subprogram_splitter.py`; driven from `process_program()` in
-extraction `main.py`.
+### 6.2 Index / listing pages → one record per listed program
+A page listing programs with status markers + "Learn More" links
+(adaptcouncil.org). Run log: `index_split`.
+**Listing-card fallback:** if the child pages all return the same text (the
+site serves the listing again at each child URL), each child is rebuilt from
+its own card on the listing (`_card_blurb` → `fields_from_listing_card`). Those
+records carry the flag "description: from its listing card only … verify
+details" and log `from_listing_card: true`. Triage never routes them non-grant
+just because the card names no amount.
 
----
+### 6.3 Overview pages with detail sub-pages → one merged record
+An overview page whose eligibility/funding/expenses are on sub-pages
+(Saskatchewan, NL). Only when the program has no PDF; at most
+`MAX_SUBPAGES_PER_PROGRAM` (6) sub-pages are merged. Run log:
+`subpages_found/merged`.
 
-## 7. Document selection — the single biggest quality lever
+### 6.4 Pointer pages → follow the partner's page
+A province page that only says a partner delivers the program and links out
+("administered by the Food Centre … visit the Food Centre Product Development
+Program web page"). When the result is thin (≥2 detail fields empty) and a
+paragraph matching `PARTNER_POINTER_RE` holds a link, that page is fetched
+(one hop, any domain) and merged; the pointer sentence gives way to the
+partner's description. A link to a site's **home page** is never followed
+(its stray figures become bare-number funding). Run log: `partner_page`.
 
-**The #1 source of bad records is selecting the WRONG document, not bad parsing.**
-A program page links to guidelines, forms, sample logs, templates, translations,
-etc. The parser usually works; it just gets pointed at the wrong file.
+### 6.5 Script-loaded content → fetch the fragment
+NB "services_renderer" pages ship an empty `<div id="dynamic_include_filter_div_N">`
+and load their content with `jQuery.get(".../serviceinfo.N.Name.ttl.html")`.
+`fetcher.py` strips `<script>`, so the URL is usually gone; `main.py`'s
+`fetch_document` wrapper rebuilds it from the page URL
+(`_services_fragment_url`) and splices the fragment in. If the fragment cannot
+be loaded, the description falls back to `<meta name="description">`.
 
-Two mechanisms keep the right document primary:
+### 6.6 One guide covering several programs (`shared_guide.py`)
+NL's Sustainable CAP guide has a section per program, marked by a running
+header. For a PDF with ≥2 such sections, the program's section is found by its
+name hint; eligibility comes from the overview table row, funding from the
+shared "funding levels" section, the description from the objective sentence
+naming the program. Returns `None` for ordinary guides.
 
-1. **Classifier (`document_classifier.py`)** assigns a ROLE. Critical history:
-   it used to default *any* unlabeled PDF to `guidelines`, so sample logs and
-   templates outranked the real program page (the infamous
-   `"SAMPLE MEETING AND SERVICES PROVISION LOG"` record). Fixed by adding a
-   **`resource`** type with URL patterns (sample / checklist / template /
-   resource / translated / punjabi / example / guide / worksheet / tool /
-   factsheet / case-study / presentation) checked **before** the
-   pdf→guidelines fallback. Genuine guidelines (filename contains
-   "guideline"/"program guide") still win.
-2. **Ordering + hard cap (extraction `main.py`)** — `DOC_TYPE_PRIORITY` ranks
-   docs: `guidelines=0, landing_page=1, unknown=2, resource=3,
-   application_form=4, faq=5, news_release=6`. `order_and_cap_documents()` sorts
-   then keeps only the top **`MAX_DOCUMENTS_PER_PROGRAM` (=3)**. This bounds
-   worst-case fetches (a 17-PDF program → 3 fetches, ~43% fewer fetches across
-   BC) and makes `documents[0]` — used for both the page-shape probe and primary
-   extraction — reliably a real program document. The cap is safe *because* the
-   classifier now sinks resource docs below real ones; if you weaken the
-   classifier, revisit the cap.
-
----
-
-## 8. Fault tolerance & maintainability (design posture)
-
-This project **will not be maintained by its author forever.** The guiding
-requirement: a stranger should be able to diagnose a break and add/fix a
-province in under an hour, using the docs, without understanding the whole
-system. Concretely:
-
-- **Don't couple to deep page structure.** Match on semantic signals (headings,
-  keywords, URL shape), not fragile CSS/XPath paths. Government sites get
-  redesigned; assume the structure will change.
-- **Every failure is traceable to a specific province / page / rule** via the
-  run log. Large runs must be fully auditable through logs.
-- **Confidence + quality_flags on every record.** The system must *know* when a
-  field is untrustworthy, not silently emit it. `quality_flags` inspects field
-  *content* (form boilerplate, bare-number financial values,
-  header-without-list, generic names, 404/dead-page text); when any fire,
-  confidence is halved so bad records sort to the bottom for review.
-- **Conservative pruning.** The discovery validator drops dead/junk docs only
-  when a live sibling remains; a dead doc that is a program's only source is
-  KEPT and flagged, so the problem is visible rather than the program vanishing.
-- **The three flavors of "fault tolerance against page changes"** — be clear
-  which one a task means: (a) *detect* change (have it, via `content_hash`),
-  (b) *don't crash* on structural change (graceful degradation + flags), (c)
-  *self-heal* selectors (hard; this is the natural job of the LLM fallback, not
-  the rule core).
+### 6.7 Streams / sub-programs — NOT YET HANDLED
+The team wants **one row per stream** (Saskatchewan programs with several
+streams, PEI's numbered sub-programs such as 4.1.3–4.1.5, Manitoba's SAM
+streams with their own guides). Not implemented yet; see §17.
 
 ---
 
-## 9. The LLM fallback (planned, not built)
+## 7. Document selection — the biggest quality lever
 
-A **gated local fallback**, never the default path. Architecture:
+**The #1 source of bad records is the wrong document, not bad parsing.**
 
-```
-scraper → programs.json → triage → clean records ──────────────▶ output
-                                  └ needs_fallback → LLM → re-validate → output
-                                  └ non_grant_skip ─────────────▶ output (as-is)
-```
+### 7.1 Discovery (`finder.py`)
+- PDF links on a program page are **grouped by section heading**: a group with a
+  guide becomes one candidate named by its heading; without a guide, each form
+  becomes its own candidate, with `related_urls` pointing at the nearest guide
+  above it. Reports, translations, payment lists and contact lists are dropped.
+- `discovery/main.py` fetches each candidate's `related_urls` too.
 
-Rules, verified by experiment and non-negotiable for whoever builds this:
+### 7.2 Classification of documents (`document_classifier.py`)
+A `resource` type (sample, checklist, template, translated, worksheet, …) is
+checked **before** the "PDF → guidelines" fallback, so templates and sample
+logs never outrank the program page.
 
-- **Runs only on triage `needs_fallback` records** — the messy tail, never the
-  clean majority. Keeps the expensive stage small.
-- **Feed it the RAW document text** (the best document discovery already
-  identified), not the scraper's already-degraded output — otherwise it inherits
-  the same handicap.
-- **LLM output MUST re-pass `validate_record` + `quality_flags`.** A small model
-  can fail *silently and confidently* — a local test (Qwen 0.8B on the NS "Get
-  Growing" page) had one run return `financial: null` when the real answer was
-  `$30,000`. If LLM output bypasses the gate, you've replaced a *flagged* failure
-  with a *silent* one, which is worse. The LLM is a candidate-improver, not an
-  authority; if its output still fails, the record stays quarantined.
-- **Constrain output to the schema** (Ollama JSON-schema / grammar-constrained
-  generation) to kill structural drift.
-- **Cache LLM results keyed on document `content_hash`** so unchanged pages
-  aren't re-sent every run (cost + determinism).
-- Local model feasibility confirmed: a sub-1B quantized model (Qwen 0.8B via
-  Ollama, `num_ctx 16384 temp 0.0`) extracted the 6 fields well from raw HTML.
-  Hardware target: runs on CPU or ~4GB VRAM for 3B; ~8GB for 7B.
+### 7.3 Ordering and cap (extraction `main.py`)
+`DOC_TYPE_PRIORITY`: guidelines 0, landing/program page 1, unknown 2,
+resource 3, application_form 4, faq 5, news_release 6. Keep the top
+`MAX_DOCUMENTS_PER_PROGRAM` (3) — **but the program's own page is always
+kept** (`_is_program_page`).
 
-**Before building the fallback, shrink its workload upstream.** Every record
-that discovery/extraction fixes is one the LLM never touches. Use triage as a
-measurement loop: fix something, re-run, watch `needs_fallback` drop.
+### 7.4 Merging fields across documents (`merge_field_results`)
+- **Name and description come from the HTML page first** (`PAGE_PREFERRED_FIELDS`),
+  when it has a usable value; detail fields take the highest-priority document
+  that has them.
+- The discovery link text (name hint) beats a PDF title that looks like a
+  document title ("Program Guide", an issuing unit).
+- A **bare-amounts** funding value ("$150.00") from a higher-priority document
+  loses to a real funding sentence from any other document.
+
+---
+
+## 8. Reading pages (`section_extractor.py`, `pdf_parser.py`)
+
+### 8.1 PDF text — column-aware (`pdf_parser.py`)
+pdfplumber's `extract_text()` reads straight across the page and interleaves
+two-column layouts (NB guidelines, some AB terms). Each page is cut into
+horizontal bands; a band is read column by column **only** if it is clearly two
+columns of running text:
+- a clear gutter near the page centre (`GUTTER_SEARCH_FROM/TO` 0.42–0.58)
+  with ≥5 points of white space each side (`GUTTER_HALF_WIDTH`) — a word space
+  sitting on the centre line must not count (NL PAAP p.11);
+- ≥4 lines on each side, a right side of real text lines
+  (`RIGHT_MIN_LINE_SHARE`), and either long left lines or mostly unaligned
+  baselines — tables have aligned rows and short cells and stay row-by-row.
+Everything else is read exactly as before. `COLUMN_AWARE = False` turns it off.
+**Known gap:** a heading right under a two-column block can be read before the
+right column (NB BMP expenses).
+
+### 8.2 PDF sections
+- Heading priority: numbered (`1.`, `4.2.1.`) > `KNOWN_HEADINGS` > shape
+  heuristic. Shape headings allow lower-case joining words ("Eligibility and
+  Program Objectives").
+- A numbered line is **not** a heading when it is a numbered sentence: ≥3
+  lower-case content words ("2. To access funding under the …"), or the next line
+  continues in lower case (unless the next line starts a sub-list like "a)").
+- Page furniture is stripped: page numbers, running headers, TOC lines
+  (including spaced "1 0"), "Page X of Y", "P a g e N", version stamps,
+  `(cid:N)` glyphs (bullets become "•").
+- `match_section_with_children` absorbs shape sub-headings under a matched
+  section, stopping at `MAJOR_HEADING_HINTS` (eligibility, funding, application,
+  administrative guidelines, …). A section whose body is only a lead-in ending
+  in ":" always takes the next block, even when that block's label repeats a
+  keyword (a table header "Expense Category Types of Eligible Expense").
+- **Guide preamble:** when a guide has a long opening before its first heading
+  (NL RALP), the objective sentence, an eligibility lead-in list and funding
+  sentences are read from that opening.
+- Matching is accent-insensitive (`fold()`); French headings and keywords are
+  included throughout.
+
+### 8.3 HTML intro (description)
+`extract_html_intro` starts at the `<h1>` and keeps up to 3 real paragraphs. It
+skips: breadcrumbs, title echoes (only *short* echoes — a sentence naming the
+program is a real intro), site notices (cookies, translation disclaimers such as
+saskatchewan.ca's "Software-based translations…"), page metadata, contact-only
+paragraphs, site-usage instructions ("Download and review…", "For the best
+experience…"), and detail lead-ins ("To be eligible, you must be…").
+- **Intake notices** ("Le dépôt des projets se fait en continu…", "closed to
+  applications on …") are kept but moved **after** the paragraphs that say what
+  the program is, and don't use up the paragraph allowance.
+- A lead-in ending in ":" keeps the list after it ("FRWIP is designed to: …").
+- Footnote links, file-size labels "(PDF 216 Ko)" and language toggles are
+  removed; `<footer>` elements are dropped before extraction.
+
+---
+
+## 9. Fields (`field_extractor.py`)
+
+### 9.1 Funding fallback
+When no funding section matches, `_financial_fallback` takes sentences with an
+amount plus a `FUNDING_CUE` — including price wording for in-kind programs
+("sold … for $2.00 per tray", "Cost to farmers: $25/tonne", rental rates). It
+skips billion-scale framework amounts and sentences ending in ":". Bare numbers
+are used only when no sentence qualifies, and are flagged.
+
+### 9.2 Names (`clean_program_name`, `name_for_generic_page`)
+Strips site-title suffixes, version prefixes, document-type prefixes/suffixes
+("Request for Proposal (RFP) Guidance …", "… Program Guide Newfoundland and
+Labrador", "… Program Description/Objectives …"), collapses "Program Program",
+and title-cases all-capitals cover titles. A generic page title ("Overview")
+is replaced by the program the opening text names, else the URL slug.
+`strip_shared_title_suffix` removes a suffix shared by ≥3 names in a province.
+
+### 9.3 Repeated text
+Web pages: `_dedupe_fields` drops repeated lines and flattened "expand all"
+copies, across fields. PDFs: `_drop_repeated_lines` drops repeats **within**
+a field only (the same applicant list under Element 1, 2 and 3).
+
+### 9.4 `quality_flags`
+Content-wrong markers: bare-number funding, form boilerplate (≥2 markers),
+header-only or lead-in-only fields, text ending mid-sentence (English and
+French), cover/boilerplate text in the name. Triage adds cross-record flags
+(§10). Any flag halves confidence.
 
 ---
 
 ## 10. Triage (`triage/triage.py`)
 
-Routes each `programs.json` record into exactly one of:
+Each record gets exactly one route:
 
-- **CLEAN** — confidence ≥ 0.8, no flags, core fields present → straight through.
-- **NEEDS_FALLBACK** — genuine extraction shortfall on a grant page
-  (content-wrong flag, or ≥2 core fields empty) → LLM candidate.
-- **NON_GRANT_SKIP** — low score is *expected* (insurance / award / registry /
-  AgriStability / Premises ID). Missing grant fields are correct here; do NOT
-  send to the LLM.
+| Route | Meaning |
+|---|---|
+| **CLEAN** | confidence ≥ 0.8, no flags, the 3 core fields (eligibility, funding, expenses) present |
+| **NEEDS_FALLBACK** | content-wrong flag, or ≥2 core fields empty → review / LLM candidate |
+| **NON_GRANT_SKIP** | non-grant by name (insurance, AgriStability, AgriInvest, BRM, awards, registries, Premises ID, wildlife compensation, French equivalents), by URL (`insurance`, `income-protection`), a page saying it gives no direct funding, or **no funding mentioned anywhere** (flagged "verify") |
+| **NOT_A_PROGRAM** | framework pages (Sustainable CAP itself, "policy frameworks"), department home pages, other agencies' incentive lists, and short topic pages with no program word |
 
-**Tuning caveat:** non-grant detection must anchor on the program **name**, not
-the description. An earlier version matched descriptions and false-positived
-real grants (ABPP, Land Matching, Tree Fruit) that merely *mention* insurance.
-`NON_GRANT_PATTERNS` and the confidence/field thresholds are tuning surfaces —
-expect to refine them as new provinces flow through. Latest BC run:
-4 clean / 14 needs_fallback / 5 non_grant_skip (the 60% fallback rate is a
-signal that extraction still has upstream headroom, not a target).
-
----
-
-## 11. Incremental re-runs (`incremental.py`)
-
-`--incremental` mode skips re-extraction of unchanged programs:
-
-- Classifies each program NEW / CHANGED / UNCHANGED by diffing the
-  `(document_id, content_hash)` set between the previous and current manifest.
-- Only NEW + CHANGED are extracted; UNCHANGED reuse their prior record from the
-  previous `programs.json`.
-- Cold start (no previous files) = extract everything (safe default).
-- Edge cases handled: doc 404 in both runs = stable UNCHANGED (not re-extracted
-  forever); 404↔fetched transition = CHANGED; UNCHANGED with no prior record =
-  forced re-extract.
-- **Archive ordering matters:** `output/prev/` must hold the *previous* run
-  during extraction, and be overwritten only *after* a successful run. `run.py`
-  archives at the END. Archiving at the start makes incremental diff against
-  itself.
+- **Cross-record check** (`flag_shared_content`): the same description or name
+  on several programs **within one province** means a site banner was captured.
+  Never compare across provinces — RALP legitimately exists in several.
+- "No funding mentioned" ignores funding described in words ("provides
+  cost-share funding support") and listing-card records.
+- Non-grant detection anchors on the **name**, not the description (descriptions
+  mention insurance in passing).
+- Open decision: **loans** (NB Livestock Incentive Loan, Agriculture Loan and
+  Loan Guarantees) — the team decides whether they belong in the table.
 
 ---
 
-## 12. Per-province config
+## 11. LLM fallback (planned, not built)
+
+Gated, never the default path. Rules for whoever builds it:
+- Runs only on NEEDS_FALLBACK records; feed it the **raw** best document, not
+  the extractor's output.
+- Its output must re-pass `validate_record` + `quality_flags` — a small model
+  can fail silently and confidently (a local Qwen 0.8B test returned
+  `financial: null` where the page said `$30,000`).
+- Constrain output to the schema; cache results by document `content_hash`.
+
+Shrink its workload upstream first: every record fixed in extraction is one the
+LLM never sees.
+
+---
+
+## 12. Classification (Copilot, by hand) and translation
+
+1. `python3 export_province.py <PROV>` → `output/<PROV>/programs_<PROV>.xlsx`
+   (SharePoint layout) and `.csv` (extraction fields).
+2. Give Copilot the classification prompt + the CSV. It replies with **one code
+   block of quoted CSV, Source Link first**, plus optional `English Name` and
+   `English Description` columns for French records.
+3. `python3 -m classification.merge output/<PROV>/programs_<PROV>.xlsx reply.csv`
+   matches rows **by Source Link**, fills the classification columns, writes the
+   English name/description, and (with `KEEP_ORIGINAL_NAME_NOTE`) keeps
+   "Original (FR): …" in Comments. It reports name mismatches, duplicates and odd
+   GE categories, and diagnoses flattened replies (tabs turned to spaces).
+
+> The prompt file (`classification_prompt.md`) is referenced by `merge.py` but is
+> not in the repository yet — add it.
+
+---
+
+## 13. Integration (next phase, not started)
+
+- **Duplicate check against SharePoint:** `crosscheck.py` (delivered, not yet in
+  the repo) compares a province file to a download of the Programs table:
+  same link → duplicate; same province + same name → duplicate; close name /
+  same acronym / same name with a different link → "possible duplicate" for a
+  person. Writes `<file>_new.xlsx` (import file, links rebuilt after row
+  deletion) and `<file>_crosscheck.xlsx` (report). Run it after `merge.py` so
+  Quebec names are English.
+- **Automation (planned):** Windows Task Scheduler → run → OneDrive-synced
+  SharePoint folder → Power Automate adds rows (needs `XLSX_INCLUDE_HEADER = True`).
+
+---
+
+## 14. Working on this code
+
+### 14.1 Every rule change is tested against every province
+Most fixes here are general rules triggered by one province's page. Several
+first drafts broke another province (a joining-word heading rule turned
+PAAP's "Stacking of Government Funding" into the funding section; a column
+rule split a single-column PAAP page; a name rule broke NL RALP's name). Before
+accepting a change:
+- run all locally available guide PDFs through `extract_fields_from_document`
+  with the old and new code and diff the fields;
+- run old vs new `triage.classify_record` over every saved `programs.json`;
+- re-run at least one already-clean province (NS is the baseline) and compare
+  its `programs.json` field by field.
+
+### 14.2 Version drift
+Patches were repeatedly delivered but not deployed. After any change, verify
+the running file is the patched one (`grep` for a name the change added).
+
+### 14.3 Other lessons
+- **Section filters can drop programs:** a program's heading may sit in the page
+  header that is stripped before filtering. Start new provinces with
+  `"section_filters": []` and add one only if a run picks up too much noise
+  (Quebec needs one; Alberta and NL broke with one).
+- **NS malformed PDF URLs were a `urljoin` trailing-slash bug,** not dead links
+  (`_resolve_href` in `finder.py`).
+- **`eligible` vs `ineligible`** — matching must exclude "ineligible" or the
+  negative section shadows the positive one.
+- **openpyxl `delete_rows` moves values but not hyperlinks** — rebuild links
+  after deleting rows (done in `crosscheck.py`).
+- A wide entry page (Manitoba's general funding page) can yield hundreds of
+  candidates; point entry points at the program section instead.
+
+---
+
+## 15. Per-province config
 
 `config/provinces/<name>.json`:
 
 ```jsonc
 {
-  "province_name": "British Columbia",
-  "province_code": "BC",
-  "authority": "British Columbia Ministry of Agriculture and Food",
-  "entry_points": ["https://.../agriculture-seafood/programs"],
-  "discovery_keywords": ["program","funding","grant","cost-share",...],
+  "province_name": "New Brunswick",
+  "province_code": "NB",                // must match PROVINCE_NAMES in output_writer.py
+  "authority": "...",
+  "entry_points": ["https://.../agriculture_programs.html"],
+  "discovery_keywords": ["program", "funding", "grant", ...],
   "document_type_keywords": {
-    "guidelines": ["guideline","guidelines","program-guide"],
-    "application_form": ["application","apply","intake"],
-    "faq": ["faq"], "news_release": ["news-release","news"]
+    "guidelines": ["guideline", "program-guide", "lignes-directrices", ...],
+    "application_form": ["application", "formulaire-de-demande", ...],
+    "faq": ["faq"], "news_release": ["news", "news-release"]
   },
-  "section_filters": ["Agriculture","Programs and Services"],
-  "excluded_document_types": ["faq","news_release"],
-  "allowed_domains": ["gov.bc.ca","www2.gov.bc.ca"]
+  "section_filters": [],                // see §14.3 before adding any
+  "excluded_document_types": ["faq", "news_release"],
+  "allowed_domains": ["www2.gnb.ca", "www.gnb.ca", "gnb.ca"]   // hostnames only, no paths
 }
 ```
 
-- **`section_filters`** restricts discovery to links under a matching heading —
-  essential on pages (e.g. NS `/programs/`) that list many departments' programs
-  side by side. Empty = whole page.
-- **`allowed_domains`** drops off-domain links (stale `agr.gc.ca` / `canada.ca`
-  links on a BC index page). Empty = no restriction. **Must be enforced in
-  `finder.py`** — it was dead config for a while; confirm `domain_allowed` is
-  actually called.
-- **`excluded_document_types`** — a province declares which doc types are out of
-  scope for the manifest entirely.
+### Add-a-province runbook
+1. Copy a config; set code, authority, entry points (the program list page, not
+   a general ministry page). Add French document keywords for bilingual sites.
+2. Run discovery for that province; expect roughly the province's program
+   count. Hundreds of candidates = the entry page is too broad.
+3. Run extraction + triage. Read NEEDS_FALLBACK and the empty-field records —
+   the cause is usually a page shape (§6) or a document-selection problem (§7),
+   not parsing.
+4. Spot-check clean records against the live pages before exporting.
 
 ---
 
-## 13. Add-a-province runbook (the path to all ten)
-
-Adding a province should be config + verification, not code:
-
-1. Create `config/provinces/<name>.json` (copy an existing one). Set
-   `province_code`, `authority`, `entry_points` (the ministry's programs page).
-2. Seed `discovery_keywords` from the pilot set; add province-specific terms.
-3. Run discovery for just that province; inspect the manifest with
-   `analyze_manifest.py` (reports dead %, junk-URL %, off-domain, doc-type mix).
-4. Fix the config against what the report shows: set `section_filters` if the
-   programs page mixes departments; set `allowed_domains` if off-domain links
-   leak; add `document_type_keywords` for that province's URL conventions.
-5. Run extraction; run triage. Read the `needs_fallback` list — if it's large,
-   the problem is usually the config (keywords/filters) or a page shape the
-   splitter doesn't recognize, not the extractor.
-6. Spot-check a handful of records against the live pages before accepting.
-
-QC (Quebec) will be the hardest: French-language pages. The keyword lists and
-section filters need French terms; the structure-aware parsing should otherwise
-transfer.
-
----
-
-## 14. Gotchas & hard-won lessons
-
-- **VERSION DRIFT is the recurring failure mode.** Patches were repeatedly
-  delivered but not deployed, so the running code lagged the fixes (old
-  `section_extractor.py` without the description fix; missing `quality_flags`;
-  missing numbered-heading logic). **After any change, verify the running file
-  is the patched one.** Quick greps:
-  `grep -c "quality_flags" extraction/field_extractor.py` (≥1),
-  `grep -c "NUMBERED_HEADING\|_numbered_heading" extraction/section_extractor.py` (≥1),
-  `grep -c "allowed_domains" discovery/finder.py` (≥2),
-  `grep -c "resource" common/models.py` (≥1, in ALLOWED_DOCUMENT_TYPES).
-- **NS malformed PDF URLs = a `urljoin` trailing-slash bug, NOT dead links.**
-  Program pages served without a trailing slash (`.../limestone-trucking-assistance`)
-  caused `urljoin(base, "docs/x.pdf")` to drop the program-slug segment →
-  `.../programs/docs/x.pdf` (404). Real file is
-  `.../limestone-trucking-assistance/docs/x.pdf`. Fixed with `_resolve_href()` in
-  `finder.py` which adds a trailing slash to directory-style bases before
-  joining. Fixing the URL also fixed the "PDF misidentified as HTML" symptom (the
-  404 returned an HTML error page). The discovery validator flags this pattern
-  (`kept_flagged_truncated_pdf_url`) as a regression canary — if it reappears,
-  URL resolution regressed.
-- **PDF section parsing is priority-ordered:** numbered headings (`1.`, `4.2.1.`)
-  > known-heading whitelist > fuzzy shape heuristic. The fuzzy heuristic is
-  disabled on documents that have numbered headings (it only produces false
-  positives there). ON PDFs are numbered; NS PDFs use clean Title-Case headings.
-- **PDF title extraction** skips logo/running-header boilerplate ("Sustainable
-  Canadian Agricultural Partnership") and collapses NS's repeated cover title.
-- **`financial_assistance` bare-numbers** ("$50,000; 35%") means the regex
-  fallback fired because no section heading matched — it's flagged, not trusted.
-- **`eligible_expenses` vs `ineligible_expenses`** — matching must *exclude*
-  "ineligible" or the negative section shadows the positive one (substring trap).
-- **BC descriptions** need breadcrumb/sidebar-list/title-echo skipping
-  (`extract_html_intro` in `section_extractor.py`), or they come back as title
-  fragments. BC pages put nav between the H1 and the real intro.
-- **`record_gate.py`** (a quarantine layer) exists in history but was never
-  deployed; it overlaps functionally with triage. Left OUT of the merged tree by
-  decision. Don't resurrect it without reconciling against triage first.
-- **`window.print()`, file downloads, and device APIs do not matter here** — this
-  is a backend data pipeline, not a web app. Ignore any UI-framework instinct.
-
----
-
-## 15. How to run
+## 16. How to run
 
 ```bash
-# Full pipeline (merged project)
-python run.py                              # all configured provinces
-python run.py --provinces BC               # one province
-python run.py --incremental                # skip unchanged programs
-python run.py --no-triage                  # stop after extraction
+python3 run.py                          # all configs in config/provinces/
+python3 run.py --provinces NB           # one province
+python3 run.py --no-triage              # stop after extraction
 
-# Stages standalone (each still has its own main())
-python -m discovery.main  --config-dir config/provinces --out output/manifest.json
-python -m extraction.main --manifest output/manifest.json --out-json output/programs.json
-python triage/triage.py output/programs.json
-
-# Health check on a manifest
-python analyze_manifest.py output/manifest.json
+python3 export_province.py NB                                   # clean only
+python3 export_province.py ON --include clean non_grant_skip    # add routes
+python3 -m classification.merge output/NB/programs_NB.xlsx reply.csv
+python3 triage/triage.py output/programs.json                   # triage report only
 ```
 
-Each phase exposes a `run(...)` function (explicit params, returns a summary
-dict) plus a thin `main()` CLI wrapper. `run.py` imports and calls the `run()`
-functions.
-
 ---
 
-## 16. Operating envelope for an autonomous agent
+## 17. Current status and next steps (2026-12-09)
 
-If an agent is run against this project autonomously:
+Extraction is being finished before integration. In order:
 
-- **Confine it to its own working copy** of the project directory.
-- It may add files and code, and modify configs — but **not delete** configs.
-- **Config changes must be validated before they're kept:** the config must
-  still parse and still produce ≥1 candidate on a test discovery run. Prefer
-  editing a *copy* of a config and promoting it only after its check passes — a
-  badly narrowed keyword list that silently finds nothing is as destructive as a
-  deletion.
-- **Never overwrite the last-known-good `programs.json`** in place; write a new
-  one and let a check decide if it's an improvement (compare triage counts
-  against the prior baseline).
-- The agent's progress loop: make a change → run the pipeline on a fixed test
-  set → compute metrics (triage counts, mean confidence, flag counts) → compare
-  to baseline → keep or revert. That loop is what makes it *agentic* rather than
-  a blind to-do executor.
-
----
-
-## 17. Current status (as of 2026-10)
-
-- Working end-to-end: ON, NS, BC.
-- Discovery + extraction merged under one parent with a `common/` package and a
-  `run.py` orchestrator (`run()`/`main()` split done on both phases).
-- Incremental re-runs, quality flags, confidence scoring, triage: built.
-- Latest BC run: 23 programs, ~43% high-confidence, mean confidence 0.64,
-  100% have name/province/description.
-- Next priorities, in order: (1) deploy any un-deployed extraction fixes and
-  re-measure; (2) push remaining BC `needs_fallback` down via config +
-  section-parsing; (3) add provinces 4–10 via the §13 runbook; (4) build the
-  gated local-LLM fallback (§9) once the fallback workload is small.
+1. **Run PEI and Manitoba** (draft configs exist; Manitoba should use only the
+   Sustainable CAP index as entry point).
+2. **One row per stream** (§6.7) — Saskatchewan, PEI, Manitoba.
+3. **Remaining gaps:** ON adaptcouncil (card-only), QC Services-conseils (funding
+   cut at a page break), BC KTT expenses / New Entrant, NB BMP reading order,
+   NB Environmental Farm name/funding, NB Indigenous Agriculture funding.
+4. **A regression fixture set:** a few saved pages/PDFs per province with
+   expected fields, run before every change (§14.1).
+5. **Repo hygiene:** add `crosscheck.py` and the classification prompt;
+   decide on `extraction/incremental.py` — it exists but `run.py` does not call
+   it (there is no `--incremental` flag), so every run is a full run.
