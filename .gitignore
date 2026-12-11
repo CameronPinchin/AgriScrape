@@ -1,4 +1,7 @@
 # Directories 
 output/
 output/* 
-
+sharepoint/
+sharepoint/*
+classification/
+classification/*
