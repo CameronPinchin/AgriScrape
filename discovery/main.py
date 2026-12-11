@@ -28,7 +28,7 @@ from discovery import finder
 from discovery import document_classifier
 from discovery.config_loader import ProvinceConfig, load_all_province_configs
 from common.crawler import RawDocument
-from common.discovery_filters import looks_like_dead_page
+from common.discovery_filters import looks_like_blocked_page, looks_like_dead_page
 from discovery.exporter import export_manifest
 from discovery.logging_config import setup_logging
 from common.models import (
@@ -96,6 +96,9 @@ def discover_province(province_config: ProvinceConfig, logger) -> list[ProgramSo
         if not entry_doc.ok:
             logger.warning(f"  ! could not fetch entry point: {entry_doc.error}")
             continue
+        if looks_like_blocked_page(full_text=(entry_doc.text or "")):
+            logger.warning(f"  ! entry point is a bot-protection page; no links taken from it: {entry_url}")
+            continue
 
         candidates = finder.find_candidate_links(
             entry_doc, province_config.discovery_keywords,
@@ -129,6 +132,9 @@ def discover_province(province_config: ProvinceConfig, logger) -> list[ProgramSo
         # body is a 'Page not found' error page, common on gov sites).
         if primary_doc.http_status is not None and primary_doc.http_status >= 400:
             logger.info(f"  skip: {candidate.url} returned HTTP {primary_doc.http_status}")
+            continue
+        if primary_raw.ok and looks_like_blocked_page(full_text=(primary_raw.text or "")):
+            logger.warning(f"  skip: {candidate.url} returned a bot-protection page (site blocks automated access)")
             continue
         if primary_raw.ok and looks_like_dead_page(full_text=(primary_raw.text or "")):
             logger.info(f"  skip: {candidate.url} looks like a 404/error page (soft 404)")

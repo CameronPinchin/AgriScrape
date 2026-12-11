@@ -31,6 +31,23 @@ DEAD_PAGE_PATTERNS = [
 ]
 DEAD_PAGE_RE = re.compile("|".join(DEAD_PAGE_PATTERNS), re.IGNORECASE)
 
+# Bot-protection / challenge pages. The site has refused automated access;
+# the page is not the program. Kept separate from dead pages because the fix
+# is different (use another source for the programs, never try to get past
+# the block), so it is logged with its own reason.
+BLOCKED_PAGE_PATTERNS = [
+    r"made us think (that )?you are a bot",
+    r"are you a robot",
+    r"verify (that )?you are (a )?human",
+    r"checking (if the site connection is secure|your browser before accessing)",
+    r"verifying (that you are human|your browser before proceeding)",   # Radware (princeedwardisland.ca)
+    r"<title>\s*radware page\s*</title>",
+    r"enable javascript and cookies to continue",
+    r"request (has been |was )?blocked by",
+    r"automated (queries|requests|access) (are|is) not (allowed|permitted)",
+]
+BLOCKED_PAGE_RE = re.compile("|".join(BLOCKED_PAGE_PATTERNS), re.IGNORECASE)
+
 
 def domain_allowed(url: str, allowed_domains: list[str]) -> bool:
     """True if `url`'s host ends with one of `allowed_domains`. Empty
@@ -53,3 +70,11 @@ def looks_like_dead_page(program_name: str = "", description: str = "", full_tex
     program that merely contains 'not found' in prose is not flagged."""
     blob = f"{program_name}\n{description}\n{full_text}".strip()
     return bool(DEAD_PAGE_RE.search(blob))
+
+
+def looks_like_blocked_page(program_name: str = "", description: str = "", full_text: str = "") -> bool:
+    """True if content is a bot-protection / challenge page ("your activity
+    and behavior on this site made us think that you are a bot") instead of
+    the requested page."""
+    blob = f"{program_name}\n{description}\n{full_text}".strip()
+    return bool(BLOCKED_PAGE_RE.search(blob))
