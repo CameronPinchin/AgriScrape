@@ -5,3 +5,6 @@ sharepoint/
 sharepoint/*
 classification/
 classification/*
+
+# Files
+mb_links.py

@@ -389,6 +389,33 @@ def write_import_file(scraped_path: str, out_path: Path, rows_to_drop: list[int]
     wb.save(out_path)
 
 
+def write_new_csv(source_csv: Path, out_path: Path, dropped_links: set[str]) -> str:
+    """The province CSV (what goes to Copilot) without the programs already in
+    the list, so only new programs get classified. Rows are matched to the
+    XLSX by source link. Returns "" when there is no CSV next to the XLSX."""
+    import csv
+
+    if not source_csv.exists():
+        return ""
+    with open(source_csv, newline="", encoding="utf-8-sig") as f:
+        reader = csv.DictReader(f)
+        fieldnames = reader.fieldnames or []
+        rows = list(reader)
+    link_field = ""
+    for candidate in ("source_url", "Source Link"):
+        if candidate in fieldnames:
+            link_field = candidate
+            break
+    if not link_field:
+        return ""
+    kept = [r for r in rows if url_key(r.get(link_field, "")) not in dropped_links]
+    with open(out_path, "w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(kept)
+    return str(out_path)
+
+
 STATUS_FILLS = {
     STATUS_LINK: "D9D9D9",
     STATUS_NAME: "D9D9D9",
@@ -463,11 +490,14 @@ def crosscheck(existing_path: str, scraped_path: str, out_dir: str | None = None
     report_path = target_dir / f"{source.stem}_crosscheck.xlsx"
     write_import_file(scraped_path, import_path, rows_to_drop, header_row)
     write_report(results, report_path)
+    dropped_links = {url_key(s["link"]) for s in scraped_rows if s["row"] in set(rows_to_drop)}
+    csv_new_path = write_new_csv(source.with_suffix(".csv"), target_dir / f"{source.stem}_new.csv", dropped_links)
 
     counts = {status: 0 for status in (STATUS_NEW, STATUS_POSSIBLE, STATUS_NAME, STATUS_LINK)}
     for _, status, _, _ in results:
         counts[status] += 1
     return {
+        "csv_new_path": csv_new_path,
         "existing_rows": len(existing_rows), "scraped_rows": len(scraped_rows),
         "counts": counts, "dropped": len(rows_to_drop),
         "import_path": str(import_path), "report_path": str(report_path),
@@ -495,6 +525,8 @@ def main() -> None:
     for scraped_name, existing_name, note in summary["possible"]:
         print(f"    ? {scraped_name}  ~  {existing_name}  ({note})")
     print(f"Import file : {summary['import_path']}")
+    if summary["csv_new_path"]:
+        print(f"For Copilot : {summary['csv_new_path']}")
     print(f"Report      : {summary['report_path']}")
 
 
