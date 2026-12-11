@@ -38,6 +38,7 @@ BODY_TAGS = ("p", "li", "td", "dd")
 # line. Requires the title to start with a capital letter so we don't match
 # list items like "1. the applicant must..." mid-sentence.
 NUMBERED_HEADING = re.compile(r"^(\d+\.(?:\d+\.)*)\s*([A-Z][^.]*.*)$")
+SECTION_WORD_HEADING = re.compile(r"^section\s+(\d+(?:\.\d+)*)\s*[-\u2013\u2014:]\s*([A-Z].*)$", re.IGNORECASE)
 
 # Exact section titles we care about, for unnumbered PDFs (Nova Scotia).
 # Matched case-insensitively against a whole line (after light cleanup).
@@ -175,7 +176,7 @@ def _is_real_intro_paragraph(text: str, title: str) -> bool:
         return False
     if PAGE_METADATA.match(text):
         return False
-    if CONTACT_PARAGRAPH.match(text) or HOW_TO_PARAGRAPH.search(text):
+    if CONTACT_PARAGRAPH.match(text) or HOW_TO_PARAGRAPH.search(text) or PROMO_PARAGRAPH.search(text):
         return False
     if DETAIL_LEAD_IN.match(text):
         return False
@@ -199,6 +200,31 @@ def _is_real_intro_paragraph(text: str, title: str) -> bool:
 
 
 INTRO_LIST_MAX_ITEMS = 8
+
+
+# Tags that end a paragraph's own text. html.parser nests everything after an
+# unclosed <p> inside it (Manitoba's Food Safety page), so the "paragraph"
+# held the whole page: every section, then the description again.
+PARAGRAPH_STOP_TAGS = HEADING_TAGS + ("p", "div", "section", "ul", "ol", "table", "dl")
+
+
+def _paragraph_text(paragraph) -> str:
+    """The paragraph's text up to the first heading or block element nested
+    inside it. For a well-formed <p> this is all of its text."""
+    if paragraph.find(PARAGRAPH_STOP_TAGS) is None:
+        return paragraph.get_text(" ", strip=True)
+    parts: list[str] = []
+    for child in paragraph.children:
+        name = getattr(child, "name", None)
+        if name in PARAGRAPH_STOP_TAGS:
+            break
+        if name is None:
+            parts.append(str(child))
+            continue
+        if child.find(PARAGRAPH_STOP_TAGS) is not None:
+            break
+        parts.append(child.get_text(" ", strip=True))
+    return " ".join(" ".join(parts).split())
 
 
 def _with_following_list(paragraph, text: str) -> str:
@@ -226,7 +252,8 @@ INTAKE_NOTICE = re.compile(
     r"\b(d[ée]p[oô]ts? (des|de) (projets|demandes)|p[ée]riode d['’]inscription|date limite pour d[ée]poser|(projets|demandes) peuvent [eê]tre d[ée]pos[ée]s|"
     r"appel de projets|enveloppe budg[ée]taire .{0,80}[ée]puis[ée]e|aucune nouvelle demande|"
     r"[ée]puisement des cr[ée]dits|applications? (are|is) (now )?(open|closed|being accepted)|"
-    r"intake (is|has) (now )?(open|closed)|(budget|funding) (has been|is) (fully )?(exhausted|allocated|committed)|"
+    r"intake (is|has) (now )?(open|closed)|intake for this (program|stream|funding stream) is (now )?(open|closed)|"
+    r"accepting applications (until|through)|(budget|funding) (has been|is) (fully )?(exhausted|allocated|committed)|"
     r"no (new|further) applications|(is )?(now )?closed to (new )?applications|"
     r"(applications|funding) (are|is) no longer (being )?accepted|no longer accepting applications)\b",
     re.IGNORECASE,
@@ -247,6 +274,21 @@ HOW_TO_PARAGRAPH = re.compile(
     r"^\s*(download|click|watch|log ?in|sign ?in|go to)\b|\bfor the best experience\b",
     re.IGNORECASE,
 )
+# Site promotion that closes many program pages ("For the most up-to-date
+# information ... subscribe to the Growing Manitoba Ag newsletter ... and
+# follow us on X"). Never part of the description.
+PROMO_PARAGRAPH = re.compile(
+    r"\bsubscribe to (the|our)\b.{0,80}\bnewsletter\b|\bfollow us on (x|twitter|facebook|instagram|linkedin)\b|"
+    r"\bplease ensure that you are checking back\b",
+    re.IGNORECASE,
+)
+# Headings that open the other fields; the description never runs past one.
+FIELD_SECTION_HEADING = re.compile(
+    r"^(who (is|can be) eligible|eligib|eligible (applicants|expenses|costs|activities|projects)|"
+    r"(cost[- ]share|program) funding|funding (available|amount|levels?)|financial assistance|"
+    r"how (much|to apply)|admissibilit|d[ée]penses admissibles|aide financi[eè]re)",
+    re.IGNORECASE,
+)
 # A paragraph that only says whom to contact.
 CONTACT_PARAGRAPH = re.compile(
     r"^\s*(pour (toute question|toutes questions|plus d['’]information|obtenir de l['’]aide)|"
@@ -257,6 +299,49 @@ CONTACT_PARAGRAPH = re.compile(
 # quebec.ca footnote links: "Lire le contenu de la note numéro 1".
 FOOTNOTE_LINK = re.compile(r"\s*lire le contenu de la note num[ée]ro\s*\d+", re.IGNORECASE)
 FILE_SIZE_NOTE = re.compile(r"\s*\((pdf|docx?|xlsx?)[,\s\u00a0]+[\d.,\s\u00a0\u202f]+\s*(k[ob]|m[ob]|go|gb)\)", re.IGNORECASE)
+
+
+# Separators between parts of a page <title>: "Province of Manitoba | Building Sector ..."
+TITLE_PART_SPLIT_RE = re.compile(r"\s+[|\u2013\u2014-]\s+")
+# Headings that are page furniture, never a program's name.
+UTILITY_HEADING_RE = re.compile(
+    r"^(apply( now| online)?|how to apply|contact( us)?|menu|search|news|related (links|programs)|"
+    r"on this page|share( this page)?|sign in|log ?in)$",
+    re.IGNORECASE,
+)
+
+
+def _normalized(text: str) -> str:
+    return " ".join(text.split()).lower()
+
+
+def main_heading(soup: BeautifulSoup):
+    """The page's main heading: its <h1>, or None.
+
+    Some sites put the site section in an <h1> above the program's own
+    <h1> (Manitoba's SCAP pages: "Building Sector Capacity, Growth and
+    Competitiveness", then "Capital Infrastructure and Investments"). That
+    section heading is one part of the page <title> ("Province of Manitoba |
+    Building Sector ..."), so an <h1> that is exactly a title part is skipped
+    for the next <h1> that is not -- unless that one is page furniture
+    ("Apply now"). Pages with one <h1> are unaffected."""
+    h1s = [h for h in soup.find_all("h1") if h.get_text(strip=True)]
+    if not h1s:
+        return None
+    if len(h1s) == 1 or soup.title is None:
+        return h1s[0]
+    parts = TITLE_PART_SPLIT_RE.split(soup.title.get_text(" ", strip=True))
+    if len(parts) < 2:
+        return h1s[0]
+    title_parts = {_normalized(part) for part in parts}
+    if _normalized(h1s[0].get_text(" ", strip=True)) not in title_parts:
+        return h1s[0]
+    for heading in h1s[1:]:
+        text = _normalized(heading.get_text(" ", strip=True))
+        if text in title_parts or UTILITY_HEADING_RE.match(text):
+            continue
+        return heading
+    return h1s[0]
 
 
 def extract_html_intro(soup: BeautifulSoup, max_paragraphs: int = 3) -> str:
@@ -270,10 +355,12 @@ def extract_html_intro(soup: BeautifulSoup, max_paragraphs: int = 3) -> str:
     headings = soup.find_all(HEADING_TAGS)
     # Start at the page's main heading (h1) when it has one: site-wide
     # notices, translation disclaimers and header blocks sit above it.
-    main_heading = soup.find("h1")
-    if main_heading is None and headings:
-        main_heading = headings[0]
-    title = main_heading.get_text(" ", strip=True) if main_heading else ""
+    page_heading = main_heading(soup)
+    if page_heading is None and headings:
+        page_heading = headings[0]
+    title = ""
+    if page_heading is not None:
+        title = " ".join(page_heading.get_text(" ", strip=True).split())
 
     # First choice: substantial paragraphs after the main heading. Intake
     # notices ("Le dépôt des projets se fait en continu jusqu'au...", "The
@@ -281,13 +368,18 @@ def extract_html_intro(soup: BeautifulSoup, max_paragraphs: int = 3) -> str:
     # the program is, and do not use up the paragraph allowance.
     candidates: list[str] = []
     notices: list[str] = []
-    start = main_heading
+    start = page_heading
     iterator = start.find_all_next() if start is not None else soup.find_all(True)
     for element in iterator:
+        # Once the description has started, a heading that opens another
+        # field ("Eligible Applicants", "Cost Share Funding") ends it.
+        if candidates and element.name in HEADING_TAGS and element is not page_heading:
+            if FIELD_SECTION_HEADING.search(" ".join(element.get_text(" ", strip=True).split())):
+                break
         if element.name == "p":
             # Judge a lead-in ("FRWIP is designed to:") together with its
             # list: on its own it is too short to count as an intro.
-            text = _with_following_list(element, " ".join(element.get_text(" ", strip=True).split()))
+            text = _with_following_list(element, " ".join(_paragraph_text(element).split()))
             text = FOOTNOTE_LINK.sub("", FILE_SIZE_NOTE.sub("", text)).strip()
             if _is_real_intro_paragraph(text, title):
                 if INTAKE_NOTICE.search(text):
@@ -335,9 +427,17 @@ PAGE_FOOTER = re.compile(r"\bpage\s+\d{1,3}\s+of\s+\d{1,3}\s*$", re.IGNORECASE)
 PAGE_FOOTER_MAX_CHARS = 150
 # Spaced-out page labels used by some Alberta PDFs: "OFEP ver 25.04 | P a g e 3".
 SPACED_PAGE_FOOTER = re.compile(r"\bp\s?a\s?g\s?e\s+\d{1,3}\s*$", re.IGNORECASE)
+# Manitoba guides number pages before the label, with stray spaces inside
+# it, sometimes after a version stamp: "3 | P a ge", "MD v04.0 6 | P age".
+# pdfplumber can glue the label to the next line's text, so it is removed
+# wherever it appears, not only as a whole line.
+PIPE_PAGE_LABEL = re.compile(
+    r"(?:\b[A-Z]{1,8}\s+v(?:er(?:sion)?)?\.?\s*\d+(?:\.\d+)+\s+)?\b\d{1,3}\s*\|\s*P\s?a\s?g\s?e\b",
+    re.IGNORECASE,
+)
 # A line that is only a document version stamp, optionally with a short
 # acronym: "Ver. 26.3.31", "ver.25.04.03", "Ver 2025.12", "OFEP ver 25.04".
-VERSION_LINE = re.compile(r"^([A-Z]{2,8}\s+)?ver(sion)?\.?\s*\d+(\.\d+)+$", re.IGNORECASE)
+VERSION_LINE = re.compile(r"^([A-Z]{2,8}\s+)?(ver(sion)?\.?|v)\s*\d+(\.\d+)+$", re.IGNORECASE)
 # The same stamp glued to the end of a content line ("...systems ver.25.04.03").
 TRAILING_VERSION = re.compile(r"\s+ver(sion)?\.?\s*\d+(\.\d+)+\s*$", re.IGNORECASE)
 TERMINAL_PUNCT = (".", ",", ";", ":", "?", "!")
@@ -345,7 +445,10 @@ TERMINAL_PUNCT = (".", ",", ";", ":", "?", "!")
 
 def _clean(line: str) -> str:
     # NFC: PDFs sometimes store accented letters as letter + combining mark.
-    return unicodedata.normalize("NFC", line).strip()
+    line = unicodedata.normalize("NFC", line)
+    if "|" in line:
+        line = " ".join(PIPE_PAGE_LABEL.sub(" ", line).split())
+    return line.strip()
 
 
 def _is_running_header_candidate(line: str) -> bool:
@@ -415,9 +518,14 @@ def _numbered_heading(line: str) -> str | None:
     """Return the normalized heading text if `line` is a numbered heading,
     else None."""
     m = NUMBERED_HEADING.match(line.strip())
-    if not m:
-        return None
-    number, title = m.group(1), m.group(2).strip()
+    if m:
+        number, title = m.group(1), m.group(2).strip()
+    else:
+        # Manitoba guides: "Section 3 - Cost Share Funding".
+        m = SECTION_WORD_HEADING.match(line.strip())
+        if not m:
+            return None
+        number, title = m.group(1) + ".", m.group(2).strip()
     # A real heading title is short and doesn't read like a sentence.
     if len(title.split()) > 12:
         return None
@@ -522,7 +630,7 @@ def _continues_as_sentence(lines: list[str], index: int) -> bool:
 
 
 def extract_pdf_sections(text: str) -> list[dict]:
-    lines = strip_page_furniture([_clean(l) for l in text.splitlines() if l.strip()])
+    lines = strip_page_furniture([c for c in (_clean(l) for l in text.splitlines()) if c])
     allow_shape = not _document_is_numbered(lines)
 
     sections = []
@@ -698,7 +806,7 @@ def pdf_preamble_lines(text: str) -> list[str]:
     """The body lines before the PDF's first heading. Single-program guides
     (NL's RALP) put the program's objective, funding rule and eligibility
     there, ahead of numbered sections that each cover one practice."""
-    lines = strip_page_furniture([_clean(l) for l in text.splitlines() if l.strip()])
+    lines = strip_page_furniture([c for c in (_clean(l) for l in text.splitlines()) if c])
     allow_shape = not _document_is_numbered(lines)
     out = []
     for line in lines:

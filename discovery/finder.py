@@ -165,6 +165,68 @@ GENERIC_SECTION_HEADING_RE = re.compile(
 )
 
 
+# Link text that says nothing about where the link goes. Tiles on index
+# pages (Manitoba's SCAP page) often link with "Learn more" or a bare image
+# while the program name sits in a heading inside the tile.
+GENERIC_LINK_TEXT_RE = re.compile(
+    r"^(learn more|read more|more|more info(rmation)?|find out more|details|view( details)?|"
+    r"visit|go|click here|here|apply( now)?|en savoir plus|plus)( about.*)?[\s.:!+>»›→\-]*$",
+    re.IGNORECASE,
+)
+# How many levels up from a generic link to look for the tile's heading.
+TILE_SEARCH_DEPTH = 3
+
+
+def _anchor_text(anchor) -> str:
+    """Visible text, or for an image-only link its alt text / aria-label / title."""
+    text = anchor.get_text(separator=" ", strip=True)
+    if text:
+        return text
+    for attribute in ("aria-label", "title"):
+        value = (anchor.get(attribute) or "").strip()
+        if value:
+            return value
+    for image in anchor.find_all("img"):
+        alt = (image.get("alt") or "").strip()
+        if alt:
+            return alt
+    return ""
+
+
+def _is_generic_link_text(text: str) -> bool:
+    if not text:
+        return True
+    return bool(GENERIC_LINK_TEXT_RE.match(text))
+
+
+def _tile_heading(anchor) -> str:
+    """Text of the heading in the same tile/card as the link. Walks up from
+    the link; the first ancestor that holds a heading is the tile. If that
+    ancestor holds several headings (the link sits in a wider block of
+    tiles), the heading just before the link is the one that names it.
+    "" if none."""
+    current = anchor
+    for _ in range(TILE_SEARCH_DEPTH):
+        current = current.parent
+        if current is None or current.name in ("body", "html"):
+            return ""
+        headings = [h for h in current.find_all(list(HEADING_TAGS)) if h.get_text(strip=True)]
+        if not headings:
+            continue
+        if len(headings) == 1:
+            return _heading_text(headings[0])
+        earlier = {id(h) for h in anchor.find_all_previous(list(HEADING_TAGS))}
+        before = [h for h in headings if id(h) in earlier]
+        if before:
+            return _heading_text(before[-1])
+        return _heading_text(headings[0])
+    return ""
+
+
+def _heading_text(heading) -> str:
+    return " ".join(heading.get_text(" ", strip=True).split())
+
+
 def _is_pdf_url(url: str) -> bool:
     return url.lower().split("?")[0].endswith(".pdf")
 
@@ -259,8 +321,15 @@ def find_candidate_links(
     anchors = _anchors_within_sections(soup, section_filters or [])
 
     candidates: list[CandidateLink] = []
-    seen_urls = set()
+    seen_pdf_urls = set()
     pdf_links: list = []
+    # A page is often linked more than once (an image link, then a named
+    # link, in the same tile), so web-page links are gathered per URL and
+    # scored once on everything said about them -- not on whichever link
+    # came first.
+    page_order: list[str] = []
+    page_texts: dict[str, list[str]] = {}
+    page_names: dict[str, str] = {}
 
     for anchor in anchors:
         href = anchor["href"].strip()
@@ -268,25 +337,44 @@ def find_candidate_links(
             continue
 
         full_url = _resolve_href(entry_doc.url, href)
-        if full_url in seen_urls:
-            continue
-        seen_urls.add(full_url)
 
         # Drop off-domain links per the province config's allowed_domains.
         if not domain_allowed(full_url, allowed_domains or []):
             continue
 
-        link_text = anchor.get_text(separator=" ", strip=True)
+        link_text = _anchor_text(anchor)
 
         # PDFs are grouped by section heading after the loop (see above).
         if _is_pdf_url(full_url):
+            if full_url in seen_pdf_urls:
+                continue
+            seen_pdf_urls.add(full_url)
             pdf_links.append((_section_heading(anchor), full_url, link_text))
             continue
 
-        combined_text = f"{link_text} {full_url}"
+        if full_url not in page_texts:
+            page_order.append(full_url)
+            page_texts[full_url] = []
+            page_names[full_url] = ""
+        texts = page_texts[full_url]
+        if _is_generic_link_text(link_text):
+            # "Learn more" / image link: the tile's heading names the program.
+            name = _tile_heading(anchor)
+        else:
+            name = link_text
+        for text in (link_text, name):
+            if text and text not in texts:
+                texts.append(text)
+        if name and not page_names[full_url]:
+            page_names[full_url] = name
 
+    for full_url in page_order:
+        combined_text = " ".join(page_texts[full_url] + [full_url])
         score, matched = _score_text(combined_text, discovery_keywords)
         if score > 0:
+            link_text = page_names[full_url]
+            if not link_text and page_texts[full_url]:
+                link_text = page_texts[full_url][0]
             candidates.append(CandidateLink(url=full_url, link_text=link_text, score=score, matched_keywords=matched))
 
     candidates.extend(_group_pdf_candidates(pdf_links, discovery_keywords))

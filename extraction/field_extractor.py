@@ -36,6 +36,7 @@ from extraction.section_extractor import (
     preamble_objective,
     match_section,
     match_section_with_children,
+    main_heading,
 )
 
 FIELD_KEYWORDS = {
@@ -117,6 +118,20 @@ SUPPLIER_RULE = re.compile(
     r"program funding will only be offered on transactions.*?reimbursement\.?",
     re.IGNORECASE | re.DOTALL,
 )
+
+# "see Appendix A", "Schedule B": a letter label, not the article "a".
+LETTER_LABEL_END = re.compile(
+    r"\b(appendix|appendices|schedule|annex|annexe|part|section|table|figure|stream|phase|option|tier)\s+[a-z]\s*$",
+    re.IGNORECASE,
+)
+
+
+def _dangling(text: str) -> bool:
+    """Ends in a function word, so it was cut off mid-sentence."""
+    if LETTER_LABEL_END.search(text):
+        return False
+    return bool(DANGLING_END.search(text))
+
 
 # A field ending in a function word was cut off mid-sentence.
 DANGLING_END = re.compile(
@@ -418,8 +433,14 @@ def _extract_from_html(html_text: str) -> dict:
     for footer in soup.find_all("footer"):
         footer.decompose()
 
-    title_tag = soup.find("h1") or soup.find("title")
-    program_name = title_tag.get_text(strip=True) if title_tag else ""
+    title_tag = main_heading(soup)
+    if title_tag is None:
+        title_tag = soup.find("title")
+    program_name = ""
+    if title_tag is not None:
+        # As a browser shows it: "Agri<span>Stability</span>" stays one word,
+        # line breaks inside the heading become single spaces.
+        program_name = " ".join(title_tag.get_text().split())
     program_name = clean_program_name(program_name)
 
     description = LANGUAGE_TOGGLE_PREFIX.sub("", extract_html_intro(soup)).strip()
@@ -811,7 +832,7 @@ def quality_flags(record: dict) -> list[str]:
     for fname, val in (("description", desc), ("eligibility_requirements", elig),
                        ("financial_assistance", fa), ("eligible_expenses", exp)):
         v = val.strip()
-        if v and fname not in header_only and (DANGLING_END.search(v) or v.endswith(":")):
+        if v and fname not in header_only and (_dangling(v) or v.endswith(":")):
             flags.append(f"{fname}: ends mid-sentence (truncated)")
 
     # 4. Program name that's a known boilerplate fragment.
