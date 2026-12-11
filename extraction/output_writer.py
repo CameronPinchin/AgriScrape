@@ -72,7 +72,22 @@ SHAREPOINT_COLUMNS = [
 # Value put in "NEW" for every scraped row. Empty string leaves it blank.
 NEW_MARKER = ""
 
-# "Location" is written as the province's full name.
+# "Location" is written as the province's code, the way the team's
+# SharePoint table records it: the standard two-letter codes, except PEI
+# and NFLD. PROVINCE_NAMES is kept for reading full names (crosscheck.py).
+LOCATION_CODES = {
+    "AB": "AB",
+    "BC": "BC",
+    "MB": "MB",
+    "NB": "NB",
+    "NL": "NFLD",
+    "NS": "NS",
+    "ON": "ON",
+    "PE": "PEI",
+    "QC": "QC",
+    "SK": "SK",
+}
+
 PROVINCE_NAMES = {
     "AB": "Alberta",
     "BC": "British Columbia",
@@ -265,7 +280,7 @@ def _split_years(year) -> tuple[str, str]:
 
 def _location(record: dict) -> str:
     code = str(record.get("province") or "").upper()
-    return PROVINCE_NAMES.get(code, code)
+    return LOCATION_CODES.get(code, code)
 
 
 def _flag_list(record: dict) -> list[str]:

@@ -24,7 +24,7 @@ import re
 from bs4 import BeautifulSoup
 
 from extraction.fetcher import FetchedDocument
-from common.discovery_filters import looks_like_dead_page
+from common.discovery_filters import looks_like_blocked_page, looks_like_dead_page
 from extraction.section_extractor import (
     extract_html_intro,
     extract_html_sections,
@@ -767,6 +767,8 @@ def quality_flags(record: dict) -> list[str]:
     #    first -- if this fires, the other field checks are moot.
     if looks_like_dead_page(name, desc):
         flags.append("page appears to be a 404/error page, not a real program")
+    if looks_like_blocked_page(name, desc):
+        flags.append("page is a bot-protection page (site blocked the scraper), not the program")
 
     # 1. Form boilerplate anywhere in a substantive field = wrong document
     #    was scraped (application form instead of guidelines).

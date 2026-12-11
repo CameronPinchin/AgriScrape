@@ -1,0 +1,82 @@
+{
+  "province_name": "Prince Edward Island",
+  "province_code": "PE",
+  "authority": "Prince Edward Island Department of Agriculture",
+  "entry_points": [
+    "https://www.princeedwardisland.ca/en/information/agriculture/sustainable-canadian-agricultural-partnership"
+  ],
+  "discovery_keywords": [
+    "program",
+    "programs",
+    "sub-program",
+    "funding",
+    "grant",
+    "grants",
+    "cost-share",
+    "cost share",
+    "application",
+    "eligibility",
+    "agriculture",
+    "agri-food",
+    "farm",
+    "farmer",
+    "livestock",
+    "crop",
+    "tillage",
+    "soil",
+    "land",
+    "water",
+    "research",
+    "innovation",
+    "technology",
+    "business development",
+    "market development",
+    "training",
+    "labour",
+    "public trust",
+    "awareness",
+    "resiliency",
+    "emergency preparedness",
+    "future farmer",
+    "perennial crop",
+    "stewardship",
+    "resilient agricultural landscape",
+    "sustainable cap",
+    "sustainable canadian agricultural partnership"
+  ],
+  "document_type_keywords": {
+    "guidelines": [
+      "guideline",
+      "guidelines",
+      "program-guidelines",
+      "program-guide",
+      "program guide"
+    ],
+    "application_form": [
+      "application",
+      "application-form",
+      "apply",
+      "form"
+    ],
+    "faq": [
+      "faq",
+      "frequently-asked-questions"
+    ],
+    "news_release": [
+      "news",
+      "news-release",
+      "media-release",
+      "success-stories",
+      "telling-the-story"
+    ]
+  },
+  "section_filters": [],
+  "excluded_document_types": [
+    "faq",
+    "news_release"
+  ],
+  "allowed_domains": [
+    "www.princeedwardisland.ca",
+    "princeedwardisland.ca"
+  ]
+}

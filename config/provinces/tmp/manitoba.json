@@ -1,0 +1,89 @@
+{
+  "province_name": "Manitoba",
+  "province_code": "MB",
+  "authority": "Manitoba Agriculture",
+  "entry_points": [
+    "https://www.gov.mb.ca/scap/index.html"
+  ],
+  "discovery_keywords": [
+    "program",
+    "programs",
+    "funding",
+    "grant",
+    "grants",
+    "rebate",
+    "cost-share",
+    "cost share",
+    "application",
+    "eligibility",
+    "intake",
+    "agriculture",
+    "agri-food",
+    "agri-processing",
+    "farm",
+    "producer",
+    "livestock",
+    "crop",
+    "cropland",
+    "manure",
+    "water",
+    "predation",
+    "guardian dog",
+    "beneficial management practices",
+    "bmp",
+    "sustainable agriculture manitoba",
+    "sustainable agri-processing",
+    "climate change",
+    "environment",
+    "market development",
+    "trade",
+    "research",
+    "innovation",
+    "indigenous",
+    "public trust",
+    "workforce",
+    "veterinary",
+    "disaster financial assistance",
+    "resilient agricultural landscape",
+    "sustainable cap",
+    "sustainable canadian agricultural partnership"
+  ],
+  "document_type_keywords": {
+    "guidelines": [
+      "guide",
+      "guideline",
+      "guidelines",
+      "program-guide",
+      "program guide"
+    ],
+    "application_form": [
+      "application",
+      "application-form",
+      "worksheet",
+      "applicant-information",
+      "apply"
+    ],
+    "faq": [
+      "faq",
+      "frequently-asked-questions"
+    ],
+    "news_release": [
+      "news",
+      "news-release",
+      "media-release",
+      "webinar",
+      "video"
+    ]
+  },
+  "section_filters": [],
+  "excluded_document_types": [
+    "faq",
+    "news_release"
+  ],
+  "allowed_domains": [
+    "www.gov.mb.ca",
+    "gov.mb.ca",
+    "www.manitoba.ca",
+    "manitoba.ca"
+  ]
+}
